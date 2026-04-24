@@ -2,6 +2,12 @@
 
 A full-stack web application for learning algorithms and data structures through interactive lessons, guided problem-solving, step-by-step visualizations, and adaptive quiz systems.
 
+<p align="center">
+  <a href="https://algorithm-techniques.vercel.app" target="_blank">
+    <img src="https://img.shields.io/badge/🚀%20Live%20Demo-algorithm--techniques.vercel.app-6366f1?style=for-the-badge&logoColor=white" alt="Live Demo" />
+  </a>
+</p>
+
 ---
 
 ## Overview
