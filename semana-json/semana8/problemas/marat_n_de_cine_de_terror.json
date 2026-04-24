@@ -1,0 +1,36 @@
+{
+  "semana": 8,
+  "tipo": "problema",
+  "archivo": "prob-Maratón de cine de terror.pdf",
+  "id": "maraton_de_cine_de_terror",
+  "titulo": "Maratón de cine de terror",
+  "tema": "Greedy I",
+  "dificultad": 3,
+  "enunciado": "La filmoteca ha organizado un maratón de cine de terror. Durante varios días se proyectarán películas (todas diferentes) en las diversas salas disponibles. Deborah Cinema, gran aficionada a este género de películas, ha conseguido la programación completa donde aparecen todas las películas que se van a proyectar durante el maratón; junto con el título, nombre del director, sala de proyección y otros datos de interés, se indica el día y hora de comienzo de la película y su duración. ¿Puedes ayudar a Deborah a planificar su maratón de cine, teniendo en cuenta que su único objetivo es ver el máximo número posible de películas? Obviamente, cuando Deborah comienza a ver una película la ve completa, hasta que en la pantalla aparece “FIN”.",
+  "entrada": "La entrada consta de una serie de casos de prueba. Cada uno comienza con una línea con el número N de películas que se proyectarán (0 < N ≤500.000). A continuación aparecerán N líneas con la información de cada película: el día D de proyección (1 ≤D ≤100.000), la hora de comienzo dentro de ese día, en el formato HH:MM, y la duración en minutos de la película. La entrada terminará con un caso sin películas, que no debe procesarse.",
+  "salida": "Para cada caso de prueba se escribirá una línea con el máximo número de películas que puede ver Deborah Cinema, suponiendo que siempre necesita 10 minutos libres (para comprar palomitas, cambiar de sala, etc.) entre película y película.",
+  "restricciones": "0 < N ≤500.000, 1 ≤D ≤100.000",
+  "ejemplo": {
+    "input": "4\n1 09:30 90\n1 12:00 80\n1 16:00 120\n1 17:30 100\n3\n1 10:30 90\n1 16:00 110\n1 12:00 70\n2\n1 23:30 90\n2 01:10 70\n0",
+    "output": "3\n2\n2"
+  },
+  "tags": ["Greedy", "Interval Scheduling", "Cine", "Optimización"],
+  "como_reconocerlo": "Problemas que requieren maximizar el número de actividades no solapadas con tiempos de inicio y fin.",
+  "idea_clave": "Usar un enfoque greedy para seleccionar las películas que terminan más temprano y permiten ver el máximo número de películas.",
+  "estrategia": [
+    "Ordenar las películas por hora de finalización.",
+    "Iterar sobre las películas, seleccionando aquellas que no se solapan con la última seleccionada.",
+    "Asegurarse de dejar un margen de 10 minutos entre películas."
+  ],
+  "plantilla_codigo": "struct Pelicula {\n    int dia;\n    int inicio;\n    int duracion;\n};\n\nint maxPeliculas(vector<Pelicula>& peliculas) {\n    // Ordenar películas por hora de finalización\n    // Implementar algoritmo greedy\n    return 0; // número máximo de películas\n}\n\nint main() {\n    // Leer entrada\n    // Llamar a maxPeliculas para cada caso de prueba\n    // Imprimir resultados\n    return 0;\n}",
+  "pistas": [
+    "Piensa en cómo ordenar las películas para facilitar la selección.",
+    "Considera el tiempo de finalización de cada película y el tiempo de descanso necesario."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo ordena las películas por su hora de finalización y selecciona aquellas que no se solapan con la última seleccionada, asegurando un tiempo de descanso de 10 minutos entre películas. Esto maximiza el número de películas vistas. La complejidad es O(N log N) debido al ordenamiento inicial.",
+  "errores_comunes": [
+    "No considerar el tiempo de descanso entre películas.",
+    "Ordenar incorrectamente las películas por hora de inicio en lugar de hora de finalización."
+  ]
+}

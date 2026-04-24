@@ -1,0 +1,36 @@
+{
+  "semana": 5,
+  "tipo": "problema",
+  "archivo": "prob-Ordenando tareas.pdf",
+  "id": "ordenando_tareas",
+  "titulo": "Ordenando tareas",
+  "tema": "Grafos Dirigidos",
+  "dificultad": 3,
+  "enunciado": "A la vuelta de las vacaciones mi jefe tenía preparada una larga lista de tareas que tengo que hacer. Las tareas no son totalmente independientes entre sí, por lo que algunas tareas solamente pueden ser realizadas cuando se hayan terminado ya otras. Primero he analizado todas las tareas, y he descubierto las relaciones de precedencia directa entre algunos pares de tareas, es decir, cuándo una tarea A tiene que ser realizada antes que otra tarea B. Ahora me falta decidir un orden en el que hacer todas las tareas de forma que se respeten esas precedencias. O quejarme a mi jefe si eso es imposible.",
+  "entrada": "La entrada está formada por una serie de casos de prueba. Cada caso ocupa varias líneas. La primera contiene el número 1 ≤N ≤10.000 de tareas a realizar (las tareas están numeradas de 1 a N). La segunda línea contiene el número 0 ≤M ≤100.000 de relaciones directas de dependencia existentes. A continuación aparecen M líneas cada una con dos números A y B entre 1 y N, indicando que la tarea A debe realizarse antes que la tarea B.",
+  "salida": "La salida contendrá una línea por cada caso de prueba. Si es posible ordenar las tareas de forma que se respeten todas las dependencias, se escribirá una posible ordenación. En caso contrario, se escribirá Imposible.",
+  "restricciones": "1 ≤ N ≤ 10.000, 0 ≤ M ≤ 100.000",
+  "ejemplo": {
+    "input": "7\n8\n1 2\n2 3\n2 4\n3 5\n2 5\n4 5\n5 6\n7 4\n2\n2\n1 2\n2 1",
+    "output": "1 2 7 3 4 5 6\nImposible"
+  },
+  "tags": ["ordenación topológica", "grafos dirigidos", "dependencias", "ciclo en grafo"],
+  "como_reconocerlo": "Problema de ordenación de tareas con dependencias directas entre ellas.",
+  "idea_clave": "Usar ordenación topológica para determinar un orden válido de tareas o detectar ciclos.",
+  "estrategia": [
+    "Construir el grafo dirigido a partir de las relaciones de dependencia.",
+    "Aplicar un algoritmo de ordenación topológica.",
+    "Detectar ciclos para determinar si la ordenación es imposible."
+  ],
+  "plantilla_codigo": "void ordenarTareas(int N, int M, vector<pair<int, int>>& dependencias) {\n    // Crear el grafo\n    vector<vector<int>> grafo(N + 1);\n    vector<int> indegree(N + 1, 0);\n    for (auto& dep : dependencias) {\n        int A = dep.first, B = dep.second;\n        grafo[A].push_back(B);\n        indegree[B]++;\n    }\n    // Implementar la ordenación topológica\n    queue<int> q;\n    for (int i = 1; i <= N; ++i) {\n        if (indegree[i] == 0) {\n            q.push(i);\n        }\n    }\n    vector<int> orden;\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        orden.push_back(u);\n        for (int v : grafo[u]) {\n            if (--indegree[v] == 0) {\n                q.push(v);\n            }\n        }\n    }\n    // Verificar si se pudo ordenar todas las tareas\n    if (orden.size() == N) {\n        // Imprimir el orden\n    } else {\n        // Imprimir \"Imposible\"\n    }\n}",
+  "pistas": [
+    "Considera usar una cola para manejar los nodos con grado de entrada cero.",
+    "Si al final quedan nodos sin procesar, significa que hay un ciclo."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo construye un grafo dirigido a partir de las relaciones de dependencia. Luego, aplica una ordenación topológica usando una cola para manejar los nodos con grado de entrada cero. Si al final del proceso todos los nodos han sido ordenados, se imprime el orden. Si no, significa que hay un ciclo y se imprime 'Imposible'. La complejidad es O(N + M), donde N es el número de tareas y M el número de dependencias.",
+  "errores_comunes": [
+    "No manejar correctamente los ciclos en el grafo.",
+    "Olvidar inicializar el grado de entrada de los nodos."
+  ]
+}

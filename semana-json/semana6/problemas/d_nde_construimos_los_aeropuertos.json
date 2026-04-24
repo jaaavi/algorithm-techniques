@@ -1,0 +1,39 @@
+{
+  "semana": 6,
+  "tipo": "problema",
+  "archivo": "prob-¿Dónde construimos los aeropuertos?.pdf",
+  "id": "donde_construimos_los_aeropuertos",
+  "titulo": "¿Dónde construimos los aeropuertos?",
+  "tema": "Union-Find/ARM",
+  "dificultad": 4,
+  "enunciado": "El gobierno de cierta nación en desarrollo quiere mejorar el transporte en una de sus zonas más inaccesibles, en un intento de atraer inversiones. La región consta de varias localidades importantes que deben tener acceso a un aeropuerto. Por supuesto, una opción es construir un aeropuerto en cada uno de estos lugares, pero puede resultar más barato construir menos aeropuertos y conectar mediante carreteras los lugares que no tengan aeropuerto. Se considera que un lugar tiene acceso a un aeropuerto si contiene un aeropuerto o si es posible viajar desde allí por carretera a otro lugar que tenga un aeropuerto. Dado que se trata de carreteras de larga distancia que conectan los principales lugares del país (por ejemplo, ciudades, pueblos grandes, zonas industriales), todas las carreteras son de doble sentido. Además, puede haber más de una carretera directa entre dos zonas. Esto se debe a que puede haber varias formas de unir dos zonas (por ejemplo, una carretera atraviesa una montaña mientras que la otra la rodea, etc.) con costes posiblemente diferentes. Dados el coste de la construcción de un aeropuerto y una lista de posibles carreteras entre pares de localidades y sus correspondientes costes, el gobierno necesita ahora tu ayuda para decidir cuál es la forma más barata de garantizar que todas las localidades tengan acceso a un aeropuerto. El objetivo es que el acceso al aeropuerto sea lo más fácil posible, así que si hay varias formas de conseguir el coste mínimo, elige la que tenga más aeropuertos.",
+  "entrada": "La entrada está formada por una serie de casos de prueba. Cada caso comienza con una línea con tres enteros: N (entre 1 y 1.000) es el número de localidades, M (entre 0 y 10.000) es el número de carreteras posibles que se pueden construir y A (entre 1 y 1.000.000) es el coste de construir un aeropuerto. Las siguientes M líneas describen las posibles carreteras: cada línea contiene tres enteros X, Y y C (1 ≤X,Y ≤N; 1 ≤C ≤100.000), donde X e Y son dos lugares y C es el coste de construir una carretera entre X e Y.",
+  "salida": "El programa escribirá una línea por cada caso de prueba, con dos números: el coste mínimo de construir las carreteras y aeropuertos necesarios para que todas las localidades tengan acceso al menos a un aeropuerto, y el número de aeropuertos a construir. Como ya se ha dicho, si hay varias respuestas con un coste mínimo, se eligirá la que maximice el número de aeropuertos.",
+  "restricciones": "1 ≤ N ≤ 1000, 0 ≤ M ≤ 10000, 1 ≤ A ≤ 1000000, 1 ≤ X, Y ≤ N, 1 ≤ C ≤ 100000",
+  "ejemplo": {
+    "input": "4 4 100\n1 2 10\n2 3 30\n4 1 40\n4 3 20\n5 3 1000\n4 5 10\n1 2 20\n3 2 30",
+    "output": "160 1\n2060 2"
+  },
+  "tags": ["Union-Find", "Árbol de Recubrimiento Mínimo", "Grafos", "Optimización de Costes", "Greedy"],
+  "como_reconocerlo": "Problemas que requieren conectar componentes minimizando el coste total, con una opción de construcción fija.",
+  "idea_clave": "Usar un algoritmo de Árbol de Recubrimiento Mínimo (ARM) para conectar localidades y decidir estratégicamente dónde construir aeropuertos.",
+  "estrategia": [
+    "Inicializar un conjunto disjunto para las localidades.",
+    "Evaluar el coste de construir un aeropuerto en cada localidad.",
+    "Usar un algoritmo de ARM (como Kruskal) para conectar localidades con carreteras más baratas que construir aeropuertos.",
+    "Comparar el coste de conectar con carreteras versus construir aeropuertos y elegir la opción más barata.",
+    "Maximizar el número de aeropuertos si hay varias soluciones de coste mínimo."
+  ],
+  "plantilla_codigo": "struct Edge {\n    int u, v, cost;\n};\n\nint main() {\n    int N, M, A;\n    while (cin >> N >> M >> A) {\n        vector<Edge> edges(M);\n        for (int i = 0; i < M; ++i) {\n            cin >> edges[i].u >> edges[i].v >> edges[i].cost;\n        }\n        // Implementar algoritmo de ARM\n        // Comparar costes y decidir\n        cout << \"<coste mínimo> <número de aeropuertos>\" << endl;\n    }\n    return 0;\n}",
+  "pistas": [
+    "Considera el coste de construir un aeropuerto en cada localidad como una opción inicial.",
+    "Usa un algoritmo de ARM para evaluar si conectar localidades con carreteras es más barato que construir aeropuertos."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo busca minimizar el coste total de conectar todas las localidades a un aeropuerto, ya sea mediante la construcción de aeropuertos o carreteras. Utiliza un enfoque greedy para seleccionar las conexiones más baratas, asegurando que cada localidad esté conectada directa o indirectamente a un aeropuerto. La complejidad está dominada por el algoritmo de ARM, típicamente O(M log M) para Kruskal.",
+  "errores_comunes": [
+    "No considerar el coste de construir un aeropuerto en cada localidad.",
+    "No maximizar el número de aeropuertos cuando hay múltiples soluciones de coste mínimo.",
+    "Olvidar que las carreteras son bidireccionales."
+  ]
+}

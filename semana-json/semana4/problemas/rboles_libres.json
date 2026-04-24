@@ -1,0 +1,37 @@
+{
+  "semana": 4,
+  "tipo": "problema",
+  "archivo": "prob-Árboles libres.pdf",
+  "id": "arboles_libres",
+  "titulo": "Árboles libres",
+  "tema": "Grafos No Dirigidos",
+  "dificultad": 3,
+  "enunciado": "Se dice que un grafo no dirigido es un árbol libre si es acíclico y conexo (o dicho de otra manera, todo par de vértices está conectado por exactamente un camino). De los dos grafos siguientes, solamente el de la izquierda es árbol libre. El problema consiste en decidir si un grafo no dirigido es árbol libre o no.",
+  "entrada": "La entrada está compuesta por diversos casos de prueba. Para cada caso, la primera línea contiene el número de vértices del grafo, V (entre 1 y 10.000), y la segunda el número de aristas, A (entre 0 y 100.000). A continuación aparecen A líneas, cada una con dos enteros que representan los extremos de cada una de las aristas (valores entre 0 y V −1). Los grafos no contienen aristas de un vértice a sí mismo ni más de una arista que conecte un mismo par de vértices.",
+  "salida": "Para cada caso de prueba se escribirá SI si el grafo es árbol libre y NO en caso contrario.",
+  "restricciones": "1 <= V <= 10,000; 0 <= A <= 100,000",
+  "ejemplo": {
+    "input": "6\n5\n0 5\n0 2\n2 1\n2 3\n4 3\n6\n5\n0 1\n1 2\n2 3\n3 0\n4 5",
+    "output": "SI\nNO"
+  },
+  "tags": ["grafos", "árboles", "conectividad", "ciclos"],
+  "como_reconocerlo": "Problemas que piden verificar si un grafo es un árbol, es decir, acíclico y conexo.",
+  "idea_clave": "Verificar que el grafo es conexo y no tiene ciclos.",
+  "estrategia": [
+    "Comprobar que el número de aristas es exactamente V-1.",
+    "Verificar que el grafo es conexo usando BFS o DFS.",
+    "Asegurarse de que no hay ciclos durante la búsqueda."
+  ],
+  "plantilla_codigo": "bool esArbolLibre(int V, int A, vector<pair<int, int>>& aristas) {\n    // Crear estructura de datos para representar el grafo\n    // Comprobar si el número de aristas es V-1\n    // Usar BFS o DFS para verificar conectividad y ausencia de ciclos\n    return false; // Cambiar según la verificación\n}",
+  "pistas": [
+    "Un árbol libre tiene exactamente V-1 aristas.",
+    "Usa una búsqueda en profundidad para verificar la conectividad y detectar ciclos."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo verifica primero que el número de aristas es V-1, lo cual es necesario para que el grafo sea un árbol. Luego, utiliza una búsqueda en profundidad o amplitud para asegurarse de que el grafo es conexo y no contiene ciclos. La complejidad es O(V + A) debido a la exploración de todos los vértices y aristas.",
+  "errores_comunes": [
+    "No verificar la conectividad del grafo.",
+    "No comprobar que el número de aristas es exactamente V-1.",
+    "No detectar ciclos correctamente durante la búsqueda."
+  ]
+}

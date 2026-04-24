@@ -1,0 +1,37 @@
+{
+  "semana": 5,
+  "tipo": "problema",
+  "archivo": "prob-Paella los jueves.pdf",
+  "id": "paella_los_jueves",
+  "titulo": "Paella los jueves",
+  "tema": "Grafos Dirigidos",
+  "dificultad": 3,
+  "enunciado": "En muchos lugares de España los jueves el menú de los restaurantes incluye paella. El origen de esta tradición no está muy claro aunque la razón más aceptada se remonta a los años de la dictadura del siglo XX. En concreto, cuenta la leyenda urbana que al dictador Francisco Franco le encantaba la paella. Parece ser, además, que los jueves le gustaba parar a comer en algún restaurante de Madrid de camino entre ministerios o al hacer alguna visita. Si juntamos ambos ingredientes y tenemos en cuenta que en su camino no le importaba tardar más (o incluso pasar varias veces por el mismo sitio), el resultado es el esperado: todos los jefes de cocina ofrecían paella los jueves por si acaso el dictador terminaba comiendo en una de sus mesas. Teniendo en cuenta que el mandatario no paseaba por cualquier calle y su agenda era conocida en los mentideros de la capital, los restaurantes podrían haberlo hecho mejor. Al fin y al cabo hay restaurantes que, dependiendo del origen y destino de ese día, podrían quedar inaccesibles, haciendo automáticamente innecesaria la aparición de paella en el menú. Si tenemos el mapa (parcial) de la capital con las calles transitables por el dictador que unen restaurantes y conocemos el sitio desde el que salía el dictador a comer y el sitio al que se dirigía, ¿cuántos restaurantes tenían que ofrecer paella? Entrada La entrada estará compuesta por distintos casos de prueba. Cada uno comienza con la descripción de la ciudad a lo que le siguen una serie de consultas sobre ella, en concreto, el lugar origen y destino del dictador de varios días. La descripción del mapa empieza con el número de vértices NV donde están situados los restaurantes (2 ≤NV ≤10.000), y el número de calles NA (hasta 100.000) que los unen. A continuación aparecen NA líneas con dos números entre 1 y NV: el vértice origen y el vértice destino de la calle. Si una calle es bidireccional aparecerá dos veces en la entrada, una por sentido. A continuación aparece una línea indicando el número Q de consultas que vendrán (Q× NA nunca excederá 107). Cada consulta tiene el vértice origen y el vértice destino del dictador (serán distintos). Salida Para cada caso de prueba se escribirá una línea por cada consulta con el número de restaurantes que deben ofertar paella. Ten en cuenta que el dictador nunca come ni en el restaurante situado en el origen ni en el destino. Si no hay forma de llegar del origen al destino, la respuesta es IMPOSIBLE. Tras cada caso de prueba debe aparecer una línea con tres guiones, ---.",
+  "entrada": "La entrada estará compuesta por distintos casos de prueba. Cada uno comienza con la descripción de la ciudad a lo que le siguen una serie de consultas sobre ella. La descripción del mapa empieza con el número de vértices NV donde están situados los restaurantes (2 ≤NV ≤10.000), y el número de calles NA (hasta 100.000) que los unen. A continuación aparecen NA líneas con dos números entre 1 y NV: el vértice origen y el vértice destino de la calle. A continuación aparece una línea indicando el número Q de consultas que vendrán. Cada consulta tiene el vértice origen y el vértice destino del dictador.",
+  "salida": "Para cada caso de prueba se escribirá una línea por cada consulta con el número de restaurantes que deben ofertar paella. Si no hay forma de llegar del origen al destino, la respuesta es IMPOSIBLE. Tras cada caso de prueba debe aparecer una línea con tres guiones, ---.",
+  "restricciones": "2 ≤ NV ≤ 10.000, NA hasta 100.000, Q× NA nunca excederá 10^7",
+  "ejemplo": {
+    "input": "5 6\n1 2\n2 3\n3 2\n3 4\n4 3\n2 5\n3\n1 4\n1 5\n5 1",
+    "output": "2\n3\nIMPOSIBLE\n---"
+  },
+  "tags": ["Grafos", "Caminos", "Consultas", "Accesibilidad", "Grafos Dirigidos"],
+  "como_reconocerlo": "Problemas que involucran encontrar caminos en grafos dirigidos con restricciones de accesibilidad.",
+  "idea_clave": "Determinar los nodos accesibles entre un origen y un destino en un grafo dirigido, excluyendo el origen y el destino.",
+  "estrategia": [
+    "Construir el grafo dirigido a partir de la entrada.",
+    "Para cada consulta, realizar una búsqueda de caminos desde el origen al destino.",
+    "Contar los nodos accesibles excluyendo el origen y el destino.",
+    "Devolver el conteo o 'IMPOSIBLE' si no hay camino."
+  ],
+  "plantilla_codigo": "void resolverCaso() {\n    int NV, NA;\n    cin >> NV >> NA;\n    // Leer las calles y construir el grafo\n    for (int i = 0; i < NA; ++i) {\n        int origen, destino;\n        cin >> origen >> destino;\n        // Añadir arista al grafo\n    }\n    int Q;\n    cin >> Q;\n    for (int i = 0; i < Q; ++i) {\n        int origen, destino;\n        cin >> origen >> destino;\n        // Realizar búsqueda de caminos\n        // Contar nodos accesibles\n        // Imprimir resultado\n    }\n    cout << \"---\" << endl;\n}",
+  "pistas": [
+    "Considera usar un algoritmo de búsqueda en anchura (BFS) para encontrar los caminos.",
+    "Recuerda que el dictador no come en el origen ni en el destino, así que exclúyelos del conteo."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo construye un grafo dirigido a partir de la entrada y para cada consulta realiza una búsqueda de caminos desde el origen al destino. Cuenta los nodos accesibles excluyendo el origen y el destino. Si no hay camino, devuelve 'IMPOSIBLE'. La complejidad está dominada por el número de aristas y consultas, siendo eficiente para los límites dados.",
+  "errores_comunes": [
+    "No excluir el origen y el destino del conteo de restaurantes.",
+    "No manejar correctamente el caso donde no hay camino posible entre el origen y el destino."
+  ]
+}

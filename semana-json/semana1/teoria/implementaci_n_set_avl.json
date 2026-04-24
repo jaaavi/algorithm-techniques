@@ -1,0 +1,78 @@
+{
+  "semana": 1,
+  "tipo": "teoria",
+  "archivo": "Implementación_Set_AVL.pdf",
+  "titulo": "Tad conjunto mediante AVL",
+  "resumen": "Este tema aborda la implementación de un TAD de conjuntos utilizando árboles AVL, una estructura de datos balanceada que permite operaciones eficientes. Se detallan las operaciones básicas del TAD y su implementación en C++.",
+  "conceptos_clave": ["TAD de conjuntos", "árbol AVL", "auto-equilibrado", "rotación simple", "rotación doble"],
+  "secciones": [
+    {
+      "id": "tad-conjuntos",
+      "titulo": "TAD de conjuntos",
+      "contenido": "El TAD de conjuntos permite manejar un conjunto de elementos ordenables con operaciones como insertar, eliminar, verificar pertenencia, comprobar si está vacío, obtener el tamaño y recorrer el conjunto de forma ordenada.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "implementacion-avl",
+      "titulo": "Implementación mediante un árbol AVL",
+      "contenido": "La implementación del TAD de conjuntos se realiza mediante un árbol AVL, que es una estructura de datos auto-balanceada. Se utiliza una clase templada en C++ que define nodos con elementos y punteros a subárboles izquierdo y derecho.",
+      "codigo": "template <class T, class Comparator = std::less<T>>\nclass Set {\nprotected:\nstruct TreeNode;\nusing Link = TreeNode *;\nstruct TreeNode {\nT elem;\nLink iz, dr;\nTreeNode(T const& e, Link i = nullptr, Link d = nullptr) : elem(e), iz(i), dr(d) {}\n};\nint altura;\nint alt = 1, altura(alt);\nTreeSet_AVL.h",
+      "complejidad": null
+    },
+    {
+      "id": "insercion-elemento",
+      "titulo": "Inserción de un elemento",
+      "contenido": "La inserción de un elemento en el árbol AVL se realiza de manera recursiva. Si el nodo es nulo, se inserta el nuevo elemento. Si no, se compara el elemento a insertar con el nodo actual para decidir si se inserta en el subárbol izquierdo o derecho. Tras la inserción, se verifica si es necesario reequilibrar el árbol.",
+      "codigo": "bool insert(T const& e) {  // O(log N)\nreturn inserta(e, raiz);\n}\nbool inserta(T const& e, Link & a) {  // O(log N)\nbool crece;\nif (a == nullptr) {\na = new TreeNode(e);\n++nelems;\ncrece = true;\n} else if (menor(e, a->elem)) {\ncrece = inserta(e, a->iz);\n} else if (menor(a->elem, e)) {\ncrece = inserta(e, a->dr);\n} else\ncrece = false;\nreturn crece;\n}\nif (crece) reequilibraDer(a);\nif (crece) reequilibraIzq(a);\nTreeSet_AVL.h",
+      "complejidad": "O(log N)"
+    },
+    {
+      "id": "autoequilibrado",
+      "titulo": "Autoequilibrado",
+      "contenido": "El autoequilibrado del árbol AVL se realiza mediante rotaciones. Si la diferencia de altura entre los subárboles izquierdo y derecho es mayor que uno, se realizan rotaciones simples o dobles para mantener el balance del árbol.",
+      "codigo": "void reequilibraDer(Link & a) {  // O(1)\nif (altura(a->iz) - altura(a->dr) > 1) {\nif (altura(a->iz->dr) > altura(a->iz->iz))\nrotaIzqDer(a);\nelse rotaDer(a);\n}\nelse a->altura = std::max(altura(a->iz), altura(a->dr)) + 1;\n}\nint altura(Link a) {  // O(1)\nif (a == nullptr) return 0;\nelse return a->altura;\n}\nTreeSet_AVL.h",
+      "complejidad": "O(1)"
+    },
+    {
+      "id": "rotacion-simple",
+      "titulo": "Rotación simple a la derecha",
+      "contenido": "La rotación simple a la derecha es una operación que se realiza para reequilibrar el árbol AVL cuando el subárbol izquierdo es más alto que el derecho. Se ajustan los punteros de los nodos involucrados para mantener el orden.",
+      "codigo": "void rotaDer(Link & r2) {  // O(1)\nLink r1 = r2->iz;\nr2->iz = r1->dr;\nr1->dr = r2;\nr2->altura = std::max(altura(r2->iz), altura(r2->dr)) + 1;\nr1->altura = std::max(altura(r1->iz), altura(r1->dr)) + 1;\nr2 = r1;\n}\nTreeSet_AVL.h",
+      "complejidad": "O(1)"
+    },
+    {
+      "id": "rotacion-doble",
+      "titulo": "Rotación doble izquierda-derecha",
+      "contenido": "La rotación doble izquierda-derecha se utiliza cuando el subárbol izquierdo del nodo derecho es más alto que el subárbol derecho. Se realiza una rotación izquierda seguida de una rotación derecha para equilibrar el árbol.",
+      "codigo": "void rotaIzqDer(Link & r3) {  // O(1)\nrotaIzq(r3->iz);\nrotaDer(r3);\n}\nTreeSet_AVL.h",
+      "complejidad": "O(1)"
+    },
+    {
+      "id": "eliminacion-elemento",
+      "titulo": "Eliminación de un elemento",
+      "contenido": "La eliminación de un elemento en un árbol AVL se realiza buscando el nodo que contiene el elemento, eliminándolo y luego reequilibrando el árbol si es necesario. Se utilizan rotaciones para mantener el balance del árbol.",
+      "codigo": "bool borra(T const& e, Link & a) {  // O(log N)\nbool decrece = false;\nif (a != nullptr) {\nif (menor(e, a->elem)) {\ndecrece = borra(e, a->iz);\n}\nelse if (menor(a->elem, e)) {\ndecrece = borra(e, a->dr);\n}\nelse { // e == a->elem\nif (decrece) reequilibraDer(a);\nif (decrece) reequilibraIzq(a);\nTreeSet_AVL.h",
+      "complejidad": "O(log N)"
+    }
+  ],
+  "complejidades": {
+    "insert": "O(log N)",
+    "inserta": "O(log N)",
+    "reequilibraDer": "O(1)",
+    "altura": "O(1)",
+    "rotaDer": "O(1)",
+    "rotaIzqDer": "O(1)",
+    "borra": "O(log N)"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué es un árbol AVL?", "a": "Es una estructura de datos auto-balanceada que permite operaciones eficientes de inserción, eliminación y búsqueda."},
+    {"q": "¿Cuál es la complejidad de insertar un elemento en un árbol AVL?", "a": "O(log N)"},
+    {"q": "¿Qué operación se realiza para mantener el balance en un árbol AVL?", "a": "Rotaciones simples o dobles."},
+    {"q": "¿Cómo se implementa la rotación simple a la derecha en un árbol AVL?", "a": "Se ajustan los punteros de los nodos involucrados para mantener el orden y el balance."},
+    {"q": "¿Qué sucede si la diferencia de altura entre los subárboles de un nodo AVL es mayor que uno?", "a": "Se realizan rotaciones para reequilibrar el árbol."}
+  ],
+  "errores_frecuentes": ["No actualizar correctamente las alturas de los nodos tras una rotación.", "Olvidar reequilibrar el árbol después de una inserción o eliminación."],
+  "aplicaciones": ["Sistemas de bases de datos para mantener índices balanceados.", "Implementaciones de conjuntos en bibliotecas estándar de programación."]
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "id": "semana5_autoevaluacion_q001",
+    "semana": 5,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "¿Cuál es el coste de añadir una arista en un grafo dirigido con V vértices y A aristas, representado mediante listas de adyacentes?",
+    "opciones": {
+      "a": "O(V)",
+      "b": "O(V+A)",
+      "c": "O(V*A)",
+      "d": "O(1)"
+    },
+    "correcta": "d",
+    "explicacion": "Para añadir la arista u → v basta con añadir v a la lista de adyacentes de u, por ejemplo al principio o al final de la lista, lo que puede hacerse en tiempo constante.",
+    "fuente": "Cuestionario de autoevaluación (semana 5)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana5_autoevaluacion_q002",
+    "semana": 5,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "Para el recorrido en anchura de un grafo dirigido se utiliza una pila.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Para garantizar que los vértices se visitan por distancias crecientes desde el origen se utiliza una cola para almacenar los vértices alcanzados cuyos adyacentes aún no han sido explorados, no una pila.",
+    "fuente": "Cuestionario de autoevaluación (semana 5)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana5_autoevaluacion_q003",
+    "semana": 5,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "¿Qué complejidad tendría un algoritmo para calcular el grado de salida de cada uno de los vértices de un grafo dirigido representado mediante matriz de adyacencia si el grafo tiene V vértices y A aristas?",
+    "opciones": {
+      "a": "O(V*A)",
+      "b": "O(V+A)",
+      "c": "O(V)",
+      "d": "O(V^2)"
+    },
+    "correcta": "d",
+    "explicacion": "Para calcular el grado de salida de un vértice u hay que recorrer la fila u de la matriz contando cuántas posiciones son cierto, lo que tiene un coste en O(V). Y esta operación se repite para cada vértice. El coste total está en O(V^2).",
+    "fuente": "Cuestionario de autoevaluación (semana 5)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana5_autoevaluacion_q004",
+    "semana": 5,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "¿Qué complejidad tendría un algoritmo para calcular el grafo traspuesto de un grafo dirigido representado mediante listas de adyacentes si el grafo tiene V vértices y A aristas?",
+    "opciones": {
+      "a": "O(V+A)",
+      "b": "O(V^2)",
+      "c": "O(V)",
+      "d": "O(V*A)"
+    },
+    "correcta": "a",
+    "explicacion": "Para calcular el grafo traspuesto podemos recorrer las listas de adyacentes de G y si encontramos el vértice u en la lista de adyacentes a_v, añadir u a los adyacentes a u en el grafo G'. Como hay V listas y el número total de elementos en todas ellas es A, el coste total está en O(V+A).",
+    "fuente": "Cuestionario de autoevaluación (semana 5)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana5_autoevaluacion_q005",
+    "semana": 5,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "¿Qué complejidad tendría un algoritmo para calcular el grafo complementario de un grafo dirigido representado mediante matriz de adyacencia si el grafo tiene V vértices y A aristas?",
+    "opciones": {
+      "a": "O(V)",
+      "b": "O(V+A)",
+      "c": "O(V*A)",
+      "d": "O(V^2)"
+    },
+    "correcta": "d",
+    "explicacion": "Para calcular el grafo traspuesto hay que recorrer completamente la matriz de G haciendo G'[u][v] = ¬G[u][v] (invirtiendo los booleanos), por lo que el coste total está en O(V^2).",
+    "fuente": "Cuestionario de autoevaluación (semana 5)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana5_autoevaluacion_q006",
+    "semana": 5,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "El postorden inverso de un grafo dirigido acíclico es siempre una ordenación topológica.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. Si el grafo no tiene ciclos entonces el postorden inverso es siempre ordenación topológica.",
+    "fuente": "Cuestionario de autoevaluación (semana 5)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  }
+]

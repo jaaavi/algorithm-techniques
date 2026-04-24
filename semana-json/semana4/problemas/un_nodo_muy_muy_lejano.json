@@ -1,0 +1,38 @@
+{
+  "semana": 4,
+  "tipo": "problema",
+  "archivo": "prob-Un nodo muy muy lejano.pdf",
+  "id": "un_nodo_muy_muy_lejano",
+  "titulo": "Un nodo muy muy lejano",
+  "tema": "Grafos No Dirigidos",
+  "dificultad": 3,
+  "enunciado": "En redes, para evitar el posible problema de que un mensaje (un paquete) esté dando vueltas indefinidamente dentro de la red buscando su destino, cada mensaje incluye un campo Time To Live (TTL). Este campo contiene el número de nodos (estaciones, computadoras, etc.) que pueden retransmitir el mensaje, reenviándolo hacia su destino a través de todos los nodos adyacentes, antes de que el mensaje sea descartado sin muchas ceremonias. Cada vez que una estación recibe un mensaje, disminuye el campo TTL en 1. Si el destino del mensaje es la estación actual, se ignora el valor del campo TTL, y el mensaje no se reenvía. Sin embargo, si el mensaje debe reenviarse pero el campo TTL decrementado vale cero, entonces el mensaje no se reenvía. En este problema, te dan la descripción de varias redes, y para cada red se te pide que determines la cantidad de nodos a los que no se puede acceder dado un nodo inicial y un valor del campo TTL. Por ejemplo, considera la siguiente red: 1 2 3 4 5 6 7 8 9 10 11 12 13 Si se envía un mensaje con un campo TTL de valor 2 desde el nodo 6, podría alcanzar los nodos 5, 1, 7, 4, 9, 8 y 10. No puede alcanzar, sin embargo, los nodos 2, 3, 11, 12 o 13, ya que el TTL se habría reducido a cero al llegar el mensaje a los nodos 1, 8, 4 o 10. Si aumentamos el valor inicial del campo TTL a 3, a partir del nodo 6, un mensaje podría llegar a todos los nodos excepto al nodo 12.",
+  "entrada": "En la entrada aparecerán múltiples configuraciones de red. Cada descripción de red comienza con dos números enteros: el número N de nodos de la red (entre 1 y 10.000), y el número C de conexiones entre nodos (entre 0 y 50.000). Después aparecerán C líneas, cada una con dos enteros entre 1 y N, que identifican los nodos que están conectados por una línea de comunicación (que puede utilizarse para enviar mensajes en los dos sentidos). No habrá más de una línea de comunicación (directa) entre cualquier par de nodos. Después de la configuración de la red, habrá múltiples consultas sobre cuántos nodos no son accesibles dado un nodo inicial y una configuración de campo TTL. Primero aparece el número K de consultas (entre 1 y 10), seguido de estas consultas, que consisten en un par de enteros, el primero identifica el nodo inicial (origen del mensaje) y el segundo proporciona el valor inicial del campo TTL (un valor entre 0 y 20.000).",
+  "salida": "Para cada configuración de red se escribirán tantas líneas como consultas. La respuesta a cada consulta es el número de nodos inalcanzables desde el nodo origen con el valor inicial del campo TTL. Tras contestar todas las consultas de una configuración, se escribirá una línea con --- a modo de separación.",
+  "restricciones": "N entre 1 y 10.000, C entre 0 y 50.000, TTL entre 0 y 20.000, K entre 1 y 10",
+  "ejemplo": {
+    "input": "7\n7\n1 2\n2 3\n1 4\n4 5\n5 6\n4 6\n6 7\n4\n4 2\n4 3\n7 3\n1 0\n6\n5\n1 3\n3 5\n5 1\n2 4\n2 6\n2\n1 2\n2 1",
+    "output": "1\n0\n2\n6\n---\n3\n3\n---"
+  },
+  "tags": ["Grafos", "BFS", "TTL", "Conectividad", "Redes"],
+  "como_reconocerlo": "Problemas que involucran la propagación de mensajes en una red con restricciones de distancia o saltos.",
+  "idea_clave": "Utilizar un algoritmo de búsqueda en anchura (BFS) para determinar los nodos alcanzables desde un nodo inicial con un límite de saltos (TTL).",
+  "estrategia": [
+    "Leer la configuración de la red y construir el grafo.",
+    "Para cada consulta, realizar una búsqueda en anchura (BFS) desde el nodo inicial.",
+    "Contar los nodos alcanzables dentro del límite de TTL.",
+    "Calcular los nodos inalcanzables restando los alcanzables del total de nodos."
+  ],
+  "plantilla_codigo": "void resolverConsulta(int nodoInicial, int TTL) {\n    // Inicializar estructuras de datos para BFS\n    // Cola para nodos por visitar\n    // Vector para marcar nodos visitados\n    // Realizar BFS desde nodoInicial\n    // Contar nodos alcanzables\n    // Calcular nodos inalcanzables\n}\n\nint main() {\n    // Leer número de nodos y conexiones\n    // Construir grafo\n    // Leer y resolver cada consulta\n    return 0;\n}",
+  "pistas": [
+    "Considera usar una cola para implementar el BFS y llevar un registro del TTL restante para cada nodo.",
+    "Asegúrate de no visitar un nodo más de una vez para evitar ciclos y contar correctamente los nodos alcanzables."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza BFS para explorar el grafo desde un nodo inicial, respetando el límite de saltos impuesto por el TTL. La BFS es adecuada porque explora nodos por niveles, lo que se alinea con la idea de TTL como un límite de profundidad. La complejidad es O(N + C) por consulta, donde N es el número de nodos y C el número de conexiones.",
+  "errores_comunes": [
+    "No restar correctamente el TTL al visitar un nodo.",
+    "No manejar correctamente el caso en que el TTL inicial es cero.",
+    "Olvidar restablecer las estructuras de datos entre consultas."
+  ]
+}

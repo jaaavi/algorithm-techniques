@@ -1,0 +1,66 @@
+{
+  "semana": 1,
+  "tipo": "teoria",
+  "archivo": "ÁrbolesAVL.pdf",
+  "titulo": "Árboles AVL",
+  "resumen": "Los árboles AVL son árboles binarios de búsqueda que mantienen un equilibrio en sus nodos para asegurar una altura logarítmica. Se utilizan rotaciones simples y dobles para mantener este equilibrio durante las operaciones de inserción y eliminación.",
+  "conceptos_clave": ["Árboles AVL", "Equilibrio de nodos", "Rotación simple", "Rotación doble", "Altura logarítmica"],
+  "secciones": [
+    {
+      "id": "introduccion",
+      "titulo": "Árboles AVL",
+      "contenido": "Los árboles AVL, introducidos por Adelson-Velskii y Landis en 1962, son árboles binarios de búsqueda (ABB) que mantienen una condición de equilibrio: la diferencia de alturas entre los dos hijos de cualquier nodo es como mucho 1.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "altura-logaritmica",
+      "titulo": "Árboles AVL: altura logarítmica",
+      "contenido": "La altura de un árbol AVL con N nodos está en O(log N). El mínimo número de nodos, S(h), en un árbol AVL de altura h se calcula con la fórmula S(h) = S(h – 1) + S(h – 2) + 1, donde S(0) = 0 y S(1) = 1.",
+      "codigo": null,
+      "complejidad": "O(log N)"
+    },
+    {
+      "id": "autoequilibrado",
+      "titulo": "Árboles AVL: autoequilibrado",
+      "contenido": "La inserción de un nodo en un árbol AVL puede desbalancear el árbol, violando la condición de equilibrio. Para restaurar el equilibrio, se utilizan rotaciones.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "rotaciones-simples",
+      "titulo": "Rotaciones simples",
+      "contenido": "Las rotaciones simples, como la rotación a la derecha y a la izquierda, son operaciones que se utilizan para reequilibrar el árbol AVL cuando un nodo provoca un desbalance.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "rotaciones-dobles",
+      "titulo": "Rotaciones dobles",
+      "contenido": "Las rotaciones dobles, como la rotación izquierda-derecha y derecha-izquierda, se aplican cuando las rotaciones simples no son suficientes para restaurar el equilibrio del árbol.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "eliminacion",
+      "titulo": "Eliminación de nodos en AVL",
+      "contenido": "La eliminación de nodos en un árbol AVL puede desbalancear el árbol, requiriendo rotaciones para restaurar el equilibrio. Este proceso es similar al de inserción, pero puede ser más complejo debido a la necesidad de encontrar un sucesor o predecesor para el nodo eliminado.",
+      "codigo": null,
+      "complejidad": null
+    }
+  ],
+  "complejidades": {
+    "insercion": "O(log N)",
+    "eliminacion": "O(log N)"
+  },
+  "formulas_importantes": ["S(h) = S(h – 1) + S(h – 2) + 1"],
+  "flashcards_extra": [
+    {"q": "¿Qué es un árbol AVL?", "a": "Es un árbol binario de búsqueda que mantiene un equilibrio en sus nodos."},
+    {"q": "¿Cuál es la complejidad de la altura de un árbol AVL?", "a": "O(log N)"},
+    {"q": "¿Qué operación se utiliza para mantener el equilibrio en un árbol AVL?", "a": "Rotaciones simples y dobles."},
+    {"q": "¿Qué garantiza la condición de equilibrio en un árbol AVL?", "a": "Que la diferencia de alturas entre los hijos de cualquier nodo sea como mucho 1."},
+    {"q": "¿Qué es una rotación doble en un árbol AVL?", "a": "Es una combinación de dos rotaciones simples para restaurar el equilibrio."}
+  ],
+  "errores_frecuentes": ["No realizar las rotaciones necesarias tras una inserción o eliminación.", "Confundir las rotaciones simples con las dobles."],
+  "aplicaciones": ["Sistemas de bases de datos", "Sistemas de archivos", "Aplicaciones que requieren búsquedas rápidas y eficientes"]
+}

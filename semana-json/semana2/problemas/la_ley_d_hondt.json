@@ -1,0 +1,39 @@
+{
+  "semana": 2,
+  "tipo": "problema",
+  "archivo": "prob-La ley D'Hondt.pdf",
+  "id": "la_ley_dhondt",
+  "titulo": "La ley D’Hondt",
+  "tema": "Heaps",
+  "dificultad": 3,
+  "enunciado": "En cada jornada electoral, cuando cierran los colegios y termina el recuento de los votos en las mesas, los resultados se envían al centro de datos donde se suman y se calculan los escaños que corresponden a cada candidatura. Lejos de contar con la última tecnología, este centro de datos es un oscuro sótano en el paseo de la Castellana con un par de ordenadores IBM 7094, edición de 1978, y el reparto de escaños está programado en una colección de ya mugrientas tarjetas perforadas. Las sucesivas olas de calor de este verano han provocado un pequeño incendio que ha terminado de estropear las preciadas antiguallas y ha reducido a cenizas sus tarjetas. El Ministerio del Interior ha comprado un par de Pentium 4 y está buscando programadores avezados para desarrollar desde cero un nuevo programa que sustituya al anterior. Tu tarea consiste en programar eficientemente el módulo que, dado el número N de escaños a repartir y el número 𝑣𝑘de votos a cada candidatura, determine el número 𝑒𝑘de escaños que les corresponden. Según la ley electoral, este reparto se rige por el llamado método D’Hondt, que consiste en los siguientes pasos: 1. se asignan inicialmente cero escaños a cada candidatura, 𝑒𝑘= 0; 2. mientras queden escaños por repartir, se asigna el escaño siguiente al partido k con mayor coeficiente 𝑐𝑘= 𝑣𝑘 / (1 + 𝑒𝑘). Si hubiera dos o más candidaturas con el coeficiente máximo se escogerá la que haya recibido más votos, y si hubiera también empate a votos se elegirá la de índice menor (la que aparece antes en la entrada). Cuando no queden más escaños por repartir, el valor de cada 𝑒𝑘será el número de escaños finalmente asignados a la candidatura k.",
+  "entrada": "La entrada estará compuesta por distintos casos de prueba, cada uno de ellos representando unas elecciones. Cada caso de prueba consta de dos líneas. La primera contiene el número C de candidaturas presentadas y el número N de escaños a repartir. A continuación viene una línea con C números naturales que indican el número de votos recibidos por cada candidatura. Al último caso de prueba le siguen dos ceros, 0 0.",
+  "salida": "Para cada caso de prueba se escribirá una línea con el número de escaños asignados a cada candidatura, en el orden en el que aparecen sus votos en la entrada.",
+  "restricciones": "No especificadas",
+  "ejemplo": {
+    "input": "5 4\n100 226 20 80 170\n3 3\n60 28 60\n0 0",
+    "output": "1 2 0 0 1\n2 0 1"
+  },
+  "tags": ["Heaps", "Elecciones", "Asignación de escaños", "Método D'Hondt", "Algoritmos de reparto"],
+  "como_reconocerlo": "Problemas que requieren asignar recursos de manera proporcional según un criterio de prioridad.",
+  "idea_clave": "Utilizar un heap para mantener los coeficientes de cada candidatura y asignar escaños al máximo.",
+  "estrategia": [
+    "Inicializar un array de escaños a cero.",
+    "Calcular coeficientes iniciales y almacenarlos en un heap.",
+    "Mientras queden escaños, extraer el máximo del heap y asignar un escaño.",
+    "Actualizar el coeficiente del partido que recibió el escaño y reinsertar en el heap.",
+    "Repetir hasta que no queden escaños."
+  ],
+  "plantilla_codigo": "void asignarEscanos(int C, int N, vector<int>& votos) {\n    vector<int> escanos(C, 0);\n    priority_queue<pair<double, int>> heap;\n    // Inicializar heap con coeficientes iniciales\n    for (int i = 0; i < C; ++i) {\n        heap.push({(double)votos[i], i});\n    }\n    // Asignar escaños\n    while (N > 0) {\n        auto [coef, partido] = heap.top(); heap.pop();\n        escanos[partido]++;\n        N--;\n        // Recalcular coeficiente y reinsertar\n        double nuevoCoef = (double)votos[partido] / (1 + escanos[partido]);\n        heap.push({nuevoCoef, partido});\n    }\n    // Imprimir resultado\n    for (int e : escanos) {\n        cout << e << ' ';\n    }\n    cout << endl;\n}",
+  "pistas": [
+    "Piensa en cómo mantener el seguimiento del partido con el mayor coeficiente.",
+    "Considera cómo actualizar eficientemente los coeficientes después de asignar un escaño."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza un heap para mantener los coeficientes de cada candidatura, permitiendo extraer el máximo de manera eficiente. Cada vez que se asigna un escaño, se actualiza el coeficiente del partido correspondiente y se reinserta en el heap. Esto asegura que siempre se asigna el escaño al partido con el mayor coeficiente actual. La complejidad es O(N log C) debido a las operaciones de heap.",
+  "errores_comunes": [
+    "No actualizar correctamente el coeficiente después de asignar un escaño.",
+    "No manejar correctamente los empates en coeficientes.",
+    "Olvidar reiniciar el heap para cada caso de prueba."
+  ]
+}

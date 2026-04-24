@@ -1,0 +1,37 @@
+{
+  "semana": 5,
+  "tipo": "problema",
+  "archivo": "prob-La máquina calculadora.pdf",
+  "id": "la_maquina_calculadora",
+  "titulo": "La máquina calculadora",
+  "tema": "Grafos Dirigidos",
+  "dificultad": 3,
+  "enunciado": "A Javier le gusta la electrónica y cacharrear para construir máquinas que tengan cierto propósito. Ahora que su hijo Luis está aprendiendo a calcular le ha construido una máquina con un marcador, en el que aparecen cuatro dígitos y tres botones marcados con etiquetas +1, *2 y ÷3, que al ser pulsados actualizan el marcador realizando la operación correspondiente (sumar uno, multiplicar por dos o dividir entre tres). Como el marcador solamente tiene cuatro dígitos, las operaciones se realizan módulo 10.000 y la división es entera. Luis ha entendido perfectamente el funcionamiento de la máquina y la utiliza para comprobar que los cálculos que hace mentalmente antes de pulsar un botón son correctos. Ahora Javier le ha retado con un juego: él configura el marcador para que aparezca un número concreto y le pide a Luis que consiga llegar a otro número pulsando los botones el menor número de veces. ¿Puedes ayudarles calculando cuál es el menor número de pulsaciones que hay que realizar para conseguir que aparezca el número final a partir del original?",
+  "entrada": "El programa dará respuesta a una serie de casos de prueba. Cada caso consiste en una única línea con dos números (entre 0 y 9.999), el que aparece originalmente en el marcador y el que Luis debe conseguir pulsando los botones de la máquina calculadora.",
+  "salida": "Para cada caso de prueba, se escribirá en una línea el menor número de pulsaciones necesarias para conseguir el número final a partir del original.",
+  "restricciones": "0 <= número <= 9.999",
+  "ejemplo": {
+    "input": "0 1024\n5000 0\n9999 6666",
+    "output": "11\n1\n2"
+  },
+  "tags": ["grafos", "búsqueda en anchura", "operaciones modulares", "transformaciones numéricas"],
+  "como_reconocerlo": "Problemas que involucran transformaciones numéricas con operaciones limitadas y buscan el mínimo número de pasos.",
+  "idea_clave": "Modelar el problema como un grafo donde cada número es un nodo y cada operación es una arista.",
+  "estrategia": [
+    "Modelar el problema como un grafo dirigido donde cada número es un nodo.",
+    "Usar BFS para encontrar el camino más corto desde el número inicial al número objetivo.",
+    "Aplicar las operaciones +1, *2, ÷3 en cada nodo y considerar el módulo 10.000."
+  ],
+  "plantilla_codigo": "int minPulsations(int start, int target) {\n    // Cola para BFS\n    queue<int> q;\n    // Vector para marcar visitados\n    vector<bool> visited(10000, false);\n    // Inicializar cola y visitados\n    q.push(start);\n    visited[start] = true;\n    int steps = 0;\n    while (!q.empty()) {\n        int size = q.size();\n        for (int i = 0; i < size; ++i) {\n            int current = q.front(); q.pop();\n            if (current == target) return steps;\n            // Generar vecinos\n            int next1 = (current + 1) % 10000;\n            int next2 = (current * 2) % 10000;\n            int next3 = current / 3;\n            // Añadir vecinos no visitados a la cola\n            if (!visited[next1]) { q.push(next1); visited[next1] = true; }\n            if (!visited[next2]) { q.push(next2); visited[next2] = true; }\n            if (!visited[next3]) { q.push(next3); visited[next3] = true; }\n        }\n        ++steps;\n    }\n    return -1; // No debería llegar aquí si la entrada es válida\n}",
+  "pistas": [
+    "Piensa en cada número como un nodo en un grafo y cada operación como una arista.",
+    "Usa un algoritmo de búsqueda en anchura (BFS) para encontrar el camino más corto."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo modela el problema como un grafo donde cada número es un nodo y las operaciones son aristas. Utiliza BFS para explorar el grafo desde el número inicial, buscando el camino más corto al número objetivo. La complejidad es O(n) donde n es el número de nodos (10.000 en este caso), ya que BFS explora cada nodo una vez.",
+  "errores_comunes": [
+    "No considerar el módulo 10.000 en cada operación.",
+    "No manejar correctamente la división entera por 3.",
+    "Olvidar marcar los nodos como visitados, lo que lleva a ciclos infinitos."
+  ]
+}

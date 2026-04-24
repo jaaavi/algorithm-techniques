@@ -1,0 +1,134 @@
+[
+  {
+    "id": "semana6_autoevaluacion_q001",
+    "semana": 6,
+    "tipo": "autoevaluacion",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "Un árbol de recubrimiento de un grafo conexo con V vértices tiene exactamente V + 1 aristas.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Son V − 1 las aristas que hacen falta, y son suficientes, para conectar un grafo con V vértices.",
+    "fuente": "Cuestionario de autoevaluación (semana 6)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana6_autoevaluacion_q002",
+    "semana": 6,
+    "tipo": "autoevaluacion",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "En una estructura de partición con N elementos distintos, ¿cuántas operaciones de unión se pueden realizar a lo sumo que modifiquen la estructura?",
+    "opciones": {
+      "a": "N",
+      "b": "N + 1",
+      "c": "N − 1",
+      "d": "N/2"
+    },
+    "correcta": "c",
+    "explicacion": "Cada unión que modifique la estructura reduce en 1 el número de conjuntos disjuntos, ya que se unen dos conjuntos en uno solo. Inicialmente hay N conjuntos unitarios, y podemos llegar a tener solamente un conjunto con todos los elementos. El número máximo de uniones es N − 1.",
+    "fuente": "Cuestionario de autoevaluación (semana 6)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana6_autoevaluacion_q003",
+    "semana": 6,
+    "tipo": "autoevaluacion",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "¿Cuáles de los siguientes podrían ser el resultado de realizar uniones rápidas por tamaño en una partición de 10 elementos?",
+    "opciones": {
+      "a": "0 1 2 3 4 5 6 7 8 9",
+      "b": "0 1 2 4 4 5 7 8 9 9",
+      "c": "0 1 2 1 1 1 6 7 8 9",
+      "d": "0 1 2 1 1 1 6 6 7 9"
+    },
+    "correcta": "c",
+    "explicacion": "Falso. Utilizando uniones rápidas por tamaño un subárbol de tres elementos siempre tendrá altura 2 y no 3. En este caso hay un subárbol de tres elementos con altura 3, el formado por los elementos 8, 6 y 7.",
+    "fuente": "Cuestionario de autoevaluación (semana 6)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana6_autoevaluacion_q004",
+    "semana": 6,
+    "tipo": "autoevaluacion",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "Supón que añadimos una arista que una los vértices 5 y 6. ¿Qué valores de esa arista harían que perteneciera con seguridad al árbol de recubrimiento mínimo?",
+    "opciones": {
+      "a": "Todos los mayores que 120",
+      "b": "Solo los valores entre 70 y 120",
+      "c": "Solo los menores que 120",
+      "d": "Solo los menores que 10"
+    },
+    "correcta": "c",
+    "explicacion": "Cualquier valor menor que 120 haría que el vértice 5 se uniera al resto del ARM mediante esta nueva arista, en vez de la arista 3 — 5.",
+    "fuente": "Cuestionario de autoevaluación (semana 6)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana6_autoevaluacion_q005",
+    "semana": 6,
+    "tipo": "autoevaluacion",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "Supongamos un grafo no dirigido completoG con V > 2 vértices y todas las aristas con valor 1. ¿Cuál de las siguientes afirmaciones es cierta?",
+    "opciones": {
+      "a": "G no tiene árbol de recubrimiento mínimo (ARM).",
+      "b": "G tiene múltiples ARMs con costes diferentes.",
+      "c": "G tiene un único ARM con coste V − 1.",
+      "d": "G tiene múltiples ARMs, todos con coste V − 1."
+    },
+    "correcta": "d",
+    "explicacion": "La respuesta correcta es: G tiene múltiples ARMs, todos con coste V − 1.",
+    "fuente": "Cuestionario de autoevaluación (semana 6)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana6_autoevaluacion_q006",
+    "semana": 6,
+    "tipo": "autoevaluacion",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "El árbol de recubrimiento de un grafo conexo es único.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. A no ser que sea acíclico, árboles de recubrimiento hay varios (de cada ciclo puede quitarse, al menos, una cualquiera de las aristas).",
+    "fuente": "Cuestionario de autoevaluación (semana 6)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana6_autoevaluacion_q007",
+    "semana": 6,
+    "tipo": "autoevaluacion",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "Si el TAD de conjuntos disjuntos se implementa con la versión de unión rápida por tamaños, ¿cuál es el coste de la operación buscar en el caso peor si el conjunto tiene N elementos?",
+    "opciones": {
+      "a": "O(N^2)",
+      "b": "O(1)",
+      "c": "O(N)",
+      "d": "O(log N)"
+    },
+    "correcta": "d",
+    "explicacion": "Si los tamaños de los árboles se tienen en cuenta al unirlos, la altura máxima de un árbol es logarítmica respecto al número N de elementos en la partición. Buscar la raíz del árbol donde se encuentra un elemento tiene un coste en O(log N).",
+    "fuente": "Cuestionario de autoevaluación (semana 6)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana6_autoevaluacion_q008",
+    "semana": 6,
+    "tipo": "autoevaluacion",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "Si el TAD de conjuntos disjuntos se implementa con la versión de búsqueda rápida, ¿cuál es el coste de la operación unir en el caso peor si el conjunto tiene N elementos?",
+    "opciones": {
+      "a": "O(log N)",
+      "b": "O(N)",
+      "c": "O(1)",
+      "d": "O(N^2)"
+    },
+    "correcta": "b",
+    "explicacion": "Al unir dos conjuntos hay que buscar en todo el vector para mover los elementos de un conjunto al otro.",
+    "fuente": "Cuestionario de autoevaluación (semana 6)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  }
+]

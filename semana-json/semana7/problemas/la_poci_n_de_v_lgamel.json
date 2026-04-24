@@ -1,0 +1,39 @@
+{
+  "semana": 7,
+  "tipo": "problema",
+  "archivo": "prob-La poción de Válgamel.pdf",
+  "id": "la_pocion_de_valgamel",
+  "titulo": "La poción de Válgamel",
+  "tema": "Caminos Mínimos",
+  "dificultad": 4,
+  "enunciado": "En una ermita abandonada, escondida en medio de un espeso bosque, habita un hombre huraño y avaricioso que responde al nombre de Válgamel. Solo le acompañan su áspera gata Maribel y una obsesión a la que hace lustros que dedica sus horas, encontrar la fórmula de la piedra filosofal y convertir toda su vajilla en oro. Junto a su caldero, más de una ceja se ha chamuscado el perseverante alquimista mezclando sin éxito toda suerte de sustancias, pero nunca antes ha estado tan cerca de la solución. En uno de sus tratados acaba de descubrir que todo lo que le falta es ajustar el grado de acidez de su poción a un valor determinado y esto lo puede lograr mezclando algunos exóticos ingredientes. Normalizado, el grado de acidez de la posición se mide en el intervalo de 0 a 9.999 y se puede incrementar en uno, multiplicar por dos o dividir entre tres añadiendo a la mezcla uno de los siguientes ingredientes. El nuevo grado se calcula módulo 10.000 porque cuando se sobrepasa esta cantidad se produce una evaporación que recompone la acidez. Ingrediente Efecto Tiempo de cocción Calidad del caldero Larvas de gusano de fuego + 1 3 * (x mod 4) + 5 5 * (x mod 7) + 6 Vinagre de drosera muscipula * 2 2 * (x mod 6) + 7 3 * (x mod 8) + 15 Lejía de escaramujo ÷ 3 3 * (x mod 5) + 4 2 * (x mod 10) + 20 Cada vez que se añade un ingrediente es necesario esperar el tiempo de cocción que se indica en la tabla para añadir el siguiente ingrediente o dar la poción por concluida. Además, para que la reacción tenga lugar sin incidentes, la calidad del caldero tendrá que ser al menos la indicada en la tabla. Ambas cantidades dependen del grado de acidez actual x. Por comodidad, el brujo utilizará el mismo caldero durante toda la preparación de la pócima. Los ingredientes se pueden añadir en cualquier orden y el objetivo principal del impaciente Válgamel es tener lista la poción con el grado de acidez deseado lo más pronto posible. Además, no quiere gastar mucho dinero en comprar el caldero, así que cuanto peor sea, sin que por ello pierda tiempo, mejor.",
+  "entrada": "Cada caso de prueba consiste en una única línea con dos números enteros entre 0 y 9.999: el grado de acidez inicial de la poción y el valor que Válgamel desea alcanzar.",
+  "salida": "Para cada caso de prueba, se escribirá en una línea y separados por un espacio el tiempo mínimo necesario para concluir el elixir alcanzando el grado de acidez apropiado y la mínima calidad del caldero que se requiere para tal fin.",
+  "restricciones": "No especificadas",
+  "ejemplo": {
+    "input": "7 22\n0 9999\n90 60",
+    "output": "55 24\n198 36\n11 21"
+  },
+  "tags": ["Caminos Mínimos", "Grafos", "Búsqueda en Anchura", "Optimización", "Módulo"],
+  "como_reconocerlo": "Problema que involucra transformar un estado inicial a un estado objetivo usando operaciones con costos asociados.",
+  "idea_clave": "Modelar el problema como un grafo donde cada nodo representa un grado de acidez y las aristas representan la aplicación de un ingrediente.",
+  "estrategia": [
+    "Modelar cada grado de acidez como un nodo en un grafo.",
+    "Usar BFS para encontrar el camino mínimo desde el grado inicial al deseado.",
+    "Calcular el tiempo y la calidad del caldero en cada paso.",
+    "Elegir el camino que minimice el tiempo y luego la calidad del caldero."
+  ],
+  "plantilla_codigo": "int main() {\n    int initial_acidity, target_acidity;\n    while (cin >> initial_acidity >> target_acidity) {\n        // Implementar BFS o Dijkstra para encontrar el camino mínimo\n        // Considerar las operaciones +1, *2, /3\n        // Calcular tiempo y calidad del caldero\n        // Imprimir resultado\n    }\n    return 0;\n}",
+  "pistas": [
+    "Considera cada grado de acidez como un nodo en un grafo.",
+    "Usa una cola para implementar una búsqueda en anchura (BFS) que explore todos los caminos posibles.",
+    "Asegúrate de calcular correctamente el tiempo y la calidad del caldero en cada paso."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo modela el problema como un grafo donde cada nodo es un grado de acidez. Se utiliza BFS para explorar todos los posibles caminos desde el grado inicial al deseado, calculando el tiempo y la calidad del caldero en cada paso. La solución es el camino que minimiza el tiempo y luego la calidad del caldero. La complejidad es O(n) donde n es el número de grados de acidez posibles.",
+  "errores_comunes": [
+    "No considerar el módulo 10.000 al calcular el nuevo grado de acidez.",
+    "Olvidar calcular correctamente el tiempo y la calidad del caldero en cada paso.",
+    "No usar una estructura adecuada para almacenar y comparar los caminos explorados."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "semana": 6,
+  "tipo": "problema",
+  "archivo": "prob-Petroleros hundidos.pdf",
+  "id": "petroleros_hundidos",
+  "titulo": "Petroleros hundidos",
+  "tema": "Union-Find/ARM",
+  "dificultad": 4,
+  "enunciado": "Desgraciadamente, las asociaciones ecologistas se ven obligadas a hacer frente, periódicamente, a las llamadas “mareas negras”. En ellas, grandes cantidades de crudo son vertidas al mar, dejando enormes superficies de agua con petróleo flotando a la deriva. Para estimar los daños medioambientales, se realizan fotografías de las zonas afectadas utilizando satélites geoestacionarios. La superficie del mar queda dividida en una rejilla de celdas, cada una marcada como zona contaminada o como zona limpia (al menos de momento). Las imágenes obtenidas son también usadas para organizar los trabajos de limpieza, para los que no es importante la superficie total contaminada, sino la superficie contigua más grande (mancha más grande). Dada una fotografía del satélite, dos celdas contaminadas de petróleo (negras) se consideran pertenecientes a la misma mancha si se puede llegar de una a otra atravesando solo celdas contaminadas realizando desplazamientos en cualquiera de las 8 direcciones (horizontal, vertical, y dos diagonales). Cuando el petrolero se hunde, muchas veces sigue derramando crudo que, al emerger, aumenta la zona contaminada y puede hacer que cambie cual es la mayor mancha. Por ejemplo, en el siguiente esquema se muestra la primera imagen que se tomó, y la evolución horaria al ir subiendo más crudo desde las profundidades del mar. En cada una, se marca con puntos blancos las celdas de la mancha más grande (con su tamaño en el pie de la imagen), y con una cruz la última celda que ha pasado a estar contaminada.",
+  "entrada": "La entrada estará compuesta por diversos casos de prueba. Para cada caso, la primera línea contendrá el número F de filas y el número C de columnas de la rejilla (números entre 1 y 1.000). A continuación aparecerán F líneas, cada una con C caracteres. El caracter ‘-’ representa una celda azul (mar) y el carácter ‘#’ representa una celda contaminada de negro petróleo. En la siguiente línea aparecerá un número no negativo N (no mayor de 100.000) indicando el número de imágenes adicionales tomadas (en cada una aparece una nueva celda de petróleo), seguido de N líneas cada una con dos enteros que indicarán la fila (entre 1 y F) y columna (entre 1 y C) donde aparecerá esa celda contaminada.",
+  "salida": "Para cada caso de prueba se escribirá una línea con el tamaño de la mancha de petróleo más grande inicialmente, seguido de los tamaños tras añadir cada una de las nuevas celdas contaminadas, separados por espacios. Las superficies se miden en número de celdas.",
+  "restricciones": "F y C entre 1 y 1.000, N no mayor de 100.000",
+  "ejemplo": {
+    "input": "8 8\n-#-#---#\n-###--##\n-----###\n-#------\n-#-#----\n-###-##-\n###--##-\n--#-----\n3\n6 8\n2 5\n6 5",
+    "output": "10 10 12 16"
+  },
+  "tags": ["Union-Find", "Conjuntos disjuntos", "Grafos", "Conectividad", "Algoritmos de búsqueda"],
+  "como_reconocerlo": "Problemas que requieren encontrar componentes conectados en una rejilla o grafo.",
+  "idea_clave": "Usar una estructura de datos Union-Find para gestionar la conectividad de las celdas contaminadas.",
+  "estrategia": [
+    "Inicializar una estructura Union-Find para las celdas contaminadas.",
+    "Recorrer la rejilla inicial para unir celdas adyacentes contaminadas.",
+    "Calcular el tamaño de la mancha más grande inicialmente.",
+    "Para cada nueva celda contaminada, actualizar la estructura Union-Find y recalcular el tamaño de la mancha más grande."
+  ],
+  "plantilla_codigo": "class PetrolerosHundidos {\npublic:\n    void resolverCaso() {\n        // Leer dimensiones de la rejilla\n        // Inicializar estructuras de datos\n        // Procesar rejilla inicial\n        // Leer y procesar nuevas celdas contaminadas\n        // Imprimir resultados\n    }\n};",
+  "pistas": [
+    "Considera cómo podrías usar una estructura Union-Find para gestionar las celdas contaminadas.",
+    "Recuerda que las celdas pueden conectarse en 8 direcciones diferentes."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza una estructura Union-Find para gestionar las celdas contaminadas, permitiendo unir componentes conectados eficientemente. Al añadir nuevas celdas, se actualiza la conectividad y se recalcula el tamaño de la mancha más grande. La complejidad está dominada por las operaciones de unión y búsqueda en la estructura Union-Find.",
+  "errores_comunes": [
+    "No considerar todas las direcciones posibles para la conectividad.",
+    "No actualizar correctamente el tamaño de la mancha más grande al añadir nuevas celdas."
+  ]
+}

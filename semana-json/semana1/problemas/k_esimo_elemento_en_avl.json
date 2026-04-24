@@ -1,0 +1,36 @@
+{
+  "semana": 1,
+  "tipo": "problema",
+  "archivo": "prob-k-esimo elemento en AVL.pdf",
+  "id": "k-esimo_menor_elemento",
+  "titulo": "k-ésimo menor elemento",
+  "tema": "AVL",
+  "dificultad": 3,
+  "enunciado": "El objetivo de este ejercicio es extender el TAD de los conjuntos con una nueva operación kesimo que, dado un entero k, devuelva (si existe) el k-ésimo menor elemento del conjunto, es decir, el elemento que ocuparía la posición k si los elementos del conjunto se ordenaran. Por ejemplo, si k es 1, devolverá el menor elemento del conjunto; si k es 2, devolverá el segundo menor elemento del conjunto; y si k es igual al número de elementos del conjunto, devolverá su mayor elemento. Con nuestra implementación actual solamente podríamos implementar esta operación con un coste lineal en el número de elementos del conjunto, en el caso peor. Para poder conseguir una implementación más eficiente, antes vamos a modificar la representación de los conjuntos mediante árboles AVL, añadiendo a cada nodo del árbol un nuevo atributo, tam_i, que almacene el número de nodos en el hijo izquierdo más 1. Es decir, ese valor dirá qué posición ocuparía la raíz del subárbol si sus elementos se ordenaran. En la siguiente figura, en cada nodo del árbol AVL aparece en negro el elemento en ese nodo y en rojo el valor del nuevo atributo tam_i: Modificad la implementación de la clase Set (fichero TreeSet_AVL.h) para añadir este nuevo atributo y haced los cambios necesarios para que las funciones que modifican los árboles mantengan coherente el valor de dicho atributo. Para simplificar, podéis suponer que no hay operación de eliminación. A continuación, extended la clase Set con un nuevo método T const &kesimo(int k) const que devuelva el k-ésimo menor elemento del conjunto, si existe. Si no existe, la operación lanzará una excepción. El coste de esta nueva operación debe ser logarítmico respecto al número de elementos en el conjunto.",
+  "entrada": "La entrada está formada por diversos casos de prueba. Cada caso ocupa cuatro líneas. En la primera aparece el número N de valores (entre 1 y 50.000), no necesariamente distintos, a insertar en el conjunto. A continuación, en una misma línea, aparecen esos valores (números enteros entre 1 y 1.000.000), separados por espacios, en el orden en que deben ser insertados. En la siguiente línea aparece el número M de elementos que se van a consultar (entre 1 y N). Y en la última línea aparecen, separadas por espacios, las M posiciones (ordinales) de los elementos a consultar (números entre 1 y N). La entrada termina cuando un árbol no tiene elementos (N es 0).",
+  "salida": "Para cada caso de prueba se escribirán, en líneas separadas, los valores consultados, si existen. Si no existe la posición consultada, se escribirá ?? en su lugar. Tras procesar cada caso se escribirá una línea más con tres guiones, ---.",
+  "restricciones": "1 <= N <= 50,000; 1 <= valor <= 1,000,000; 1 <= M <= N",
+  "ejemplo": {
+    "input": "4\n15 20 25 30\n2\n1 3\n5\n16 8 4 4 32\n3\n2 4 5\n0",
+    "output": "15\n25\n---\n8\n32\n??\n---"
+  },
+  "tags": ["AVL", "k-ésimo elemento", "TAD", "logarítmico", "excepción"],
+  "como_reconocerlo": "Problemas que requieren encontrar el k-ésimo menor elemento en un conjunto de datos.",
+  "idea_clave": "Usar un árbol AVL modificado para mantener el tamaño del subárbol izquierdo y permitir búsquedas logarítmicas.",
+  "estrategia": [
+    "Modificar la estructura del nodo AVL para incluir el tamaño del subárbol izquierdo.",
+    "Actualizar este tamaño en cada operación de inserción.",
+    "Implementar el método kesimo que navega el árbol usando el tamaño del subárbol izquierdo para encontrar el k-ésimo elemento."
+  ],
+  "plantilla_codigo": "class Set {\npublic:\n    // Constructor y otros métodos\n    T const &kesimo(int k) const {\n        // Implementación del método\n    }\nprivate:\n    struct Node {\n        T value;\n        int tam_i;\n        Node* left;\n        Node* right;\n        // Constructor del nodo\n    };\n    Node* root;\n    // Métodos auxiliares\n};",
+  "pistas": [
+    "Piensa en cómo podrías usar el tamaño del subárbol izquierdo para determinar la posición de un nodo.",
+    "Recuerda actualizar el tamaño del subárbol izquierdo en cada inserción para mantener la coherencia."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo modifica un árbol AVL para incluir el tamaño del subárbol izquierdo en cada nodo, lo que permite encontrar el k-ésimo menor elemento en tiempo logarítmico. Esto se logra navegando el árbol y comparando k con el tamaño del subárbol izquierdo más uno. La complejidad es O(log N) debido a la estructura balanceada del AVL.",
+  "errores_comunes": [
+    "No actualizar correctamente el tamaño del subárbol izquierdo durante las inserciones.",
+    "No manejar correctamente el caso en que k es mayor que el número de elementos en el conjunto."
+  ]
+}

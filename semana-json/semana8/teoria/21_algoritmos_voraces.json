@@ -1,0 +1,56 @@
+{
+  "semana": 8,
+  "tipo": "teoria",
+  "archivo": "21 Algoritmos voraces.pdf",
+  "titulo": "Algoritmos voraces",
+  "resumen": "Los algoritmos voraces construyen soluciones a problemas mediante una serie de decisiones locales óptimas. Sin embargo, no siempre garantizan una solución global óptima. Se exploran ejemplos como el problema del cambio de monedas y la maximización del número de ficheros en disco.",
+  "conceptos_clave": ["algoritmos voraces", "óptimo local", "irrevocable", "problema del cambio de monedas", "maximización de ficheros en disco"],
+  "secciones": [
+    {
+      "id": "problema-cambio-monedas",
+      "titulo": "Problema del cambio de monedas",
+      "contenido": "El objetivo es pagar una cantidad exacta utilizando el menor número de monedas. El método voraz construye una solución a través de una secuencia de pasos, donde cada elección debe ser factible, óptima localmente e irrevocable. Sin embargo, esta estrategia no siempre funciona para cualquier sistema monetario.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "metodo-voraz",
+      "titulo": "Método voraz",
+      "contenido": "Para construir la solución, se dispone de un conjunto de candidatos que se dividen en seleccionados y rechazados. Una función de selección indica el candidato más prometedor, y un test de factibilidad comprueba la compatibilidad con la solución parcial. Un test de solución determina si la solución parcial es completa.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "demostracion-correccion",
+      "titulo": "Demostración de corrección",
+      "contenido": "El método de reducción de diferencias compara una solución óptima con la obtenida por el algoritmo voraz. Si no son iguales, se transforma la solución óptima para que sea más parecida a la voraz, manteniendo su optimalidad.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "maximizar-ficheros-disco",
+      "titulo": "Maximizar número de ficheros en disco",
+      "contenido": "Se busca maximizar el número de ficheros almacenados en un disco de capacidad D. Se considera almacenar los ficheros de menor a mayor tamaño. El algoritmo voraz selecciona ficheros mientras haya espacio disponible.",
+      "codigo": "vector<bool> ficheros_en_disco(vector<int> const& S, int D) {\n  vector<bool> solucion(S.size(), false);\n  int acumula = 0;\n  for (int i = 0; acumula + S[i] <= D; ++i) {\n    solucion[i] = true;\n    acumula += S[i];\n  }\n  return solucion;\n}",
+      "complejidad": null
+    },
+    {
+      "id": "maximizar-ocupacion-disco",
+      "titulo": "Maximizar ocupación del disco",
+      "contenido": "No existe una estrategia voraz que funcione para maximizar la ocupación del disco en todos los casos. Se presentan contraejemplos para estrategias que consideran programas de mayor a menor tamaño y viceversa.",
+      "codigo": null,
+      "complejidad": null
+    }
+  ],
+  "complejidades": {},
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué es un algoritmo voraz?", "a": "Un algoritmo que construye soluciones mediante decisiones locales óptimas."},
+    {"q": "¿Cuáles son las características de una elección en un algoritmo voraz?", "a": "Debe ser factible, óptima localmente e irrevocable."},
+    {"q": "¿Por qué el método voraz no siempre es óptimo?", "a": "Porque las decisiones locales óptimas no garantizan una solución global óptima."},
+    {"q": "¿Qué es el método de reducción de diferencias?", "a": "Un método para demostrar la corrección de un algoritmo voraz comparando su solución con una óptima."},
+    {"q": "¿Por qué no hay una estrategia voraz para maximizar la ocupación del disco?", "a": "Porque no hay una estrategia que funcione en todos los casos, como demuestran los contraejemplos."}
+  ],
+  "errores_frecuentes": ["Asumir que una solución voraz siempre es óptima.", "No considerar contraejemplos para estrategias voraces."],
+  "aplicaciones": ["Optimización de recursos en sistemas de archivos.", "Problemas de cambio de monedas en sistemas monetarios específicos."]
+}

@@ -1,0 +1,51 @@
+{
+  "semana": 8,
+  "tipo": "teoria",
+  "archivo": "22 Ruta en carretera.pdf",
+  "titulo": "Ruta en carretera",
+  "resumen": "El problema aborda la planificación de un viaje en coche desde Valencia a Lisboa, minimizando las paradas para repostar. Se utiliza un enfoque voraz para decidir cuándo parar, asegurando que el coche nunca se quede sin combustible entre gasolineras.",
+  "conceptos_clave": ["viajante de comercio", "estrategia voraz", "optimalidad", "distancias entre gasolineras"],
+  "secciones": [
+    {
+      "id": "introduccion",
+      "titulo": "Ruta en carretera",
+      "contenido": "Un viajante de comercio debe viajar en coche desde Valencia a Lisboa. Con el depósito lleno, su coche puede recorrer un máximo de K kilómetros. El objetivo es realizar el mínimo número de paradas para repostar, utilizando un mapa de carreteras que muestra las distancias entre las gasolineras en la ruta.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "estrategia-voraz",
+      "titulo": "Estrategia voraz",
+      "contenido": "Las gasolineras se numeran de 0 a n, siendo g0 la de Valencia y gn la de Lisboa. Se utiliza un vector D[0..n) para representar las distancias entre gasolineras consecutivas. La estrategia voraz consiste en no parar mientras no sea necesario, asegurando que D[i] ≤ K para todo i.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "demostracion-optimalidad",
+      "titulo": "Demostración de la optimalidad",
+      "contenido": "Se demuestra que la solución voraz es óptima al mostrar que cualquier desviación de esta estrategia no cumpliría el test de factibilidad. La solución óptima no puede parar en puntos adicionales sin violar las restricciones de distancia.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "implementacion",
+      "titulo": "Implementación",
+      "contenido": "Se presenta una implementación en C++ que calcula el número mínimo de paradas necesarias. El algoritmo recorre las gasolineras y decide si parar o no en función de la distancia acumulada desde la última parada.",
+      "codigo": "int gasolineras(vector<int> const& D, int K, vector<bool> & g) {\n  g[0] = true; // sale con el depósito lleno\n  int paradas = 0;\n  int km = D[0]; // kilómetros andados desde la última parada\n  for (int i = 1; i < D.size(); ++i) { // estamos en gi\n    if (km + D[i] <= K) {\n      g[i] = false;\n      // no paramos\n    } else {\n      g[i] = true; \n      // hay que parar\n      ++paradas;\n      km = 0;\n    }\n    km += D[i];\n    // seguimos hasta gi+1\n  }\n  return paradas;\n}",
+      "complejidad": null
+    }
+  ],
+  "complejidades": {
+    "parada": "O(n)"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Cuál es el objetivo del problema de la ruta en carretera?", "a": "Minimizar el número de paradas para repostar combustible."},
+    {"q": "¿Qué representa el vector D en el problema?", "a": "Las distancias entre gasolineras consecutivas."},
+    {"q": "¿Qué condición debe cumplirse para que haya solución?", "a": "D[i] ≤ K para todo i."},
+    {"q": "¿En qué consiste la estrategia voraz en este problema?", "a": "No parar mientras no sea necesario."},
+    {"q": "¿Cómo se determina si se debe parar en una gasolinera?", "a": "Si la distancia acumulada desde la última parada más la distancia a la siguiente gasolinera supera K."}
+  ],
+  "errores_frecuentes": ["No considerar todas las distancias entre gasolineras.", "Parar innecesariamente cuando aún hay suficiente combustible."],
+  "aplicaciones": ["Planificación de rutas de transporte y logística, optimización de viajes largos en carretera."]
+}

@@ -1,0 +1,37 @@
+{
+  "semana": 10,
+  "tipo": "problema",
+  "archivo": "prob-¿Por dónde hay que subir?.pdf",
+  "id": "por_donde_hay_que_subir",
+  "titulo": "¿Por dónde hay que subir?",
+  "tema": "Programación Dinámica",
+  "dificultad": 3,
+  "enunciado": "Queremos jugar a un juego en el que tenemos un tablero N × N donde en cada casilla aparece un número natural. El juego consiste en elegir una casilla de la última fila (la N) y subir desde ella hasta una casilla de la primera fila (la 1), donde los únicos movimientos legales consisten en moverse, sin salirse del tablero, de una casilla a una de las tres casillas de la fila superior alcanzables en vertical o en diagonal (a izquierda o derecha). La cantidad ganada será la suma de los valores en las casillas del tablero por las que pasamos en este recorrido ascendente. Dado un tablero, queremos saber cuál es la máxima cantidad que se puede conseguir y cuál es la casilla por la que habría que comenzar.",
+  "entrada": "La entrada está formada por una serie de casos de prueba. Para cada caso, en la primera línea aparece un número N (entre 3 y 500) indicando la dimensión del tablero. Luego aparecen N líneas, cada una con N números (entre 1 y 10.000) separados por espacios, que representan el contenido del tablero.",
+  "salida": "Para cada caso de prueba, el programa escribirá una línea que contendrá el máximo valor que se puede obtener y la columna (numeradas de 1 a N) de la celda de la última fila desde donde hay que comenzar el recorrido. En caso de que haya varias preferimos la que esté más a la izquierda (con un número menor).",
+  "restricciones": "N entre 3 y 500, valores del tablero entre 1 y 10.000",
+  "ejemplo": {
+    "input": "4\n2 5 8 3\n1 4 2 9\n9 2 8 5\n3 5 2 1\n\n3\n1 1 1\n1 1 1\n1 1 1",
+    "output": "30 2\n3 1"
+  },
+  "tags": ["Programación Dinámica", "Tablero", "Recorrido", "Máxima suma", "Movimientos"],
+  "como_reconocerlo": "Problemas que implican encontrar un camino óptimo en un tablero con restricciones de movimiento.",
+  "idea_clave": "Utilizar programación dinámica para calcular la máxima suma posible desde la última fila a la primera, considerando movimientos permitidos.",
+  "estrategia": [
+    "Inicializar una matriz de DP con las mismas dimensiones que el tablero.",
+    "Rellenar la última fila de la matriz DP con los valores de la última fila del tablero.",
+    "Iterar desde la penúltima fila hasta la primera, calculando el máximo posible para cada celda considerando los movimientos permitidos.",
+    "Determinar el máximo valor en la primera fila de la matriz DP y su posición para obtener la solución."
+  ],
+  "plantilla_codigo": "int main() {\n    int N;\n    while (cin >> N) {\n        vector<vector<int>> tablero(N, vector<int>(N));\n        vector<vector<int>> dp(N, vector<int>(N));\n        for (int i = 0; i < N; ++i) {\n            for (int j = 0; j < N; ++j) {\n                cin >> tablero[i][j];\n            }\n        }\n        // Rellenar la última fila de dp\n        // Calcular dp para el resto del tablero\n        // Encontrar el máximo en la primera fila de dp\n        // Imprimir el resultado\n    }\n    return 0;\n}",
+  "pistas": [
+    "Piensa en cómo podrías calcular la suma máxima desde la última fila hacia la primera usando una estructura de datos que almacene resultados parciales.",
+    "Considera cómo los movimientos permitidos afectan las decisiones de programación dinámica en cada celda."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza programación dinámica para calcular la suma máxima posible desde cualquier celda de la última fila hasta la primera fila, permitiendo movimientos verticales y diagonales. La complejidad es O(N^2) debido a que se evalúa cada celda del tablero una vez.",
+  "errores_comunes": [
+    "No considerar correctamente los límites del tablero al calcular movimientos diagonales.",
+    "Olvidar inicializar correctamente la última fila de la matriz de DP."
+  ]
+}

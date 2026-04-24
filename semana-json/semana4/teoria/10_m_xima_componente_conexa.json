@@ -1,0 +1,59 @@
+{
+  "semana": 4,
+  "tipo": "teoria",
+  "archivo": "10 Máxima componente conexa.pdf",
+  "titulo": "Máxima componente conexa",
+  "resumen": "Este tema aborda la identificación de la máxima componente conexa en un grafo no dirigido, representando relaciones de amistad. Se utiliza un recorrido en profundidad para determinar el tamaño de cada componente conexa y encontrar la mayor. También se presenta un problema similar de detección de manchas en un bitmap.",
+  "conceptos_clave": ["Grafo no dirigido", "Componente conexa", "Recorrido en profundidad", "Complejidad O(N + M)"],
+  "secciones": [
+    {
+      "id": "introduccion",
+      "titulo": "Los amigos de mis amigos son mis amigos",
+      "contenido": "En una ciudad, algunas personas son amigas entre sí. Según el refrán 'Los amigos de mis amigos son mis amigos', si A y B son amigos y B y C son amigos, entonces A y C también lo son. La misión es contar las personas en el grupo de amigos más grande.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "entrada",
+      "titulo": "Entrada",
+      "contenido": "La entrada consiste en un número N de personas y un número M de pares de personas que son amigas entre sí, seguido por los pares de personas.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "solucion",
+      "titulo": "Solución",
+      "contenido": "Los datos se representan mediante un grafo donde los vértices son personas y las aristas representan amistades. Cada componente conexa es un grupo de amigos, y se recorre con un DFS para contar sus vértices. La complejidad es O(N + M).",
+      "codigo": null,
+      "complejidad": "O(N + M)"
+    },
+    {
+      "id": "implementacion",
+      "titulo": "Implementación",
+      "contenido": "La clase MaximaCompConexa utiliza un vector de visitados y un DFS para encontrar el tamaño de la componente conexa más grande. La función resuelveCaso lee los datos, construye el grafo y utiliza MaximaCompConexa para obtener el resultado.",
+      "codigo": "class MaximaCompConexa {\npublic:\nMaximaCompConexa(Grafo const& g) : visit(g.V(), false), maxim(0) {\nfor (int v = 0; v < g.V(); ++v) {\nif (!visit[v]) { // se recorre una nueva componente conexa\nint tam = dfs(g, v);\nmaxim = max(maxim, tam);\n}\n}\n}\n// tamaño máximo de una componente conexa\nint maximo() const {\nreturn maxim;\n}\nprivate:\nvector<bool> visit;\n// visit[v] = se ha visitado el vértice v?\nint maxim;           // tamaño de la componente mayor\nint dfs(Grafo const& g, int v) {\nvisit[v] = true;\nint tam = 1;\nfor (int w : g.ady(v)) {\nif (!visit[w])\ntam += dfs(g, w);\n}\nreturn tam;\n}\n};\n\nvoid resuelveCaso() {  // O(N + M)\nint N, M;\ncin >> N >> M;\nGrafo amigos(N);\nint v,w;\nfor (int i = 0; i < M; ++i) {\ncin >> v >> w;\namigos.ponArista(v-1, w-1);\n}\nMaximaCompConexa mcc(amigos);\ncout << mcc.maximo() << '\\n';\n}",
+      "complejidad": "O(N + M)"
+    },
+    {
+      "id": "deteccion_manchas",
+      "titulo": "Detección de manchas negras",
+      "contenido": "Se presenta un problema similar donde se busca el número de manchas negras en un bitmap y el tamaño de la mayor. Se utiliza un DFS para recorrer las manchas, similar al problema de componentes conexas.",
+      "codigo": "using Mapa = vector<string>;\n// grafo implícito en el mapa\nclass Manchas {\npublic:\nManchas(Mapa const& M) : F(M.size()), C(M[0].size()),\nvisit(F, vector<bool>(C, false)), num(0), maxim(0) {\nfor (int i = 0; i < F; ++i) {\nfor (int j = 0; j < C; ++j) {\nif (!visit[i][j] && M[i][j] == '#') { // se recorre una nueva mancha\n++num;\nint nuevotam = dfs(M, i, j);\nmaxim = max(maxim, nuevotam);\n}\n}\n}\n}\n\nint numero() const { return num; }\nint maximo() const { return maxim; }\nprivate:\nint F, C; // tamaño del mapa\nvector<vector<bool>> visit;\n// visit[i][j] = se ha visitado el píxel <i,j>?\nint num;\n// número de manchas\nint maxim;\n// tamaño de la mancha más grande\nbool correcta(int i, int j) const {\nreturn 0 <= i && i < F && 0 <= j && j < C;\n}\n\nconst vector<pair<int,int>> dirs = {{1,0},{0,1},{-1,0},{0,-1}};\nint dfs(Mapa const& M, int i, int j) {\nvisit[i][j] = true;\nint tam = 1;\nfor (auto d : dirs) {\nint ni = i + d.first, nj = j + d.second;\nif (correcta(ni,nj) && M[ni][nj] == '#' && !visit[ni][nj]) {\ntam += dfs(M, ni, nj);\n}\n}\nreturn tam;\n}\n};\n\nbool resuelveCaso() {  // O(F*C)\nint F, C;\ncin >> F >> C; // número de filas y columnas\nif (!cin) return false;\nMapa mapa(F);\n// leemos la imagen\nfor (string & linea : mapa)\ncin >> linea;\n// la analizamos\nManchas manchas(mapa);\ncout << manchas.numero() << ' ' << manchas.maximo() << '\\n';\nreturn true;\n}",
+      "complejidad": "O(F*C)"
+    }
+  ],
+  "complejidades": {
+    "DFS en grafo": "O(N + M)",
+    "DFS en bitmap": "O(F*C)"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué representa una componente conexa en un grafo de amistades?", "a": "Un grupo de amigos donde todos están conectados directa o indirectamente."},
+    {"q": "¿Cuál es la complejidad del algoritmo para encontrar la máxima componente conexa?", "a": "O(N + M), donde N es el número de personas y M el número de relaciones."},
+    {"q": "¿Cómo se representa un grafo en el problema de la máxima componente conexa?", "a": "Con vértices como personas y aristas como relaciones de amistad."},
+    {"q": "¿Qué técnica se utiliza para recorrer las componentes conexas?", "a": "Recorrido en profundidad (DFS)."},
+    {"q": "¿Qué problema similar se presenta relacionado con bitmaps?", "a": "Detección de manchas negras y cálculo del tamaño de la mayor."}
+  ],
+  "errores_frecuentes": ["No marcar los vértices como visitados en el DFS.", "No considerar todas las componentes conexas en el grafo."],
+  "aplicaciones": ["Análisis de redes sociales para encontrar comunidades de usuarios conectados.", "Procesamiento de imágenes para detectar regiones conectadas."]
+}

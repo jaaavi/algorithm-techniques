@@ -1,0 +1,37 @@
+{
+  "semana": 5,
+  "tipo": "problema",
+  "archivo": "prob-Sistema de inecuaciones.pdf",
+  "id": "sistema_de_inecuaciones",
+  "titulo": "Sistema de inecuaciones",
+  "tema": "Grafos Dirigidos",
+  "dificultad": 3,
+  "enunciado": "Una inecuación es una desigualdad algebraica en la que sus dos miembros aparecen relacionados por alguno de estos operadores: < (menor), ≤(menor o igual), > (mayor) o ≥(mayor o igual). Por ejemplo, 3𝑥−1 ≤8. Las soluciones de una inecuación son los conjuntos de valores de sus variables que verifican la inecuación. Dado un conjunto de variables enteras 𝑥1, 𝑥2, … , 𝑥𝑛 y un conjunto de inecuaciones de la forma 𝑥𝑖< 𝑥𝑗, queremos saber si existe o no una asignación de valores enteros a las variables de tal forma que se satisfagan todas las inecuaciones, y en caso afirmativo encontrar una de tales asignaciones.",
+  "entrada": "La entrada está compuesta por una serie de casos de prueba. Cada caso representa un sistema de inecuaciones y ocupa varias líneas. La primera contiene el número 1 ≤N ≤1.000 de variables del sistema (las variables están numeradas de 1 a N). La segunda línea contiene el número 0 ≤M ≤10.000 de inecuaciones del sistema. A continuación aparecen M líneas cada una con dos números i y j distintos, entre 1 y N, representando la inecuación 𝑥𝑖< 𝑥𝑗.",
+  "salida": "La salida contendrá una línea por cada caso de prueba. Si es posible asignar valores a las variables de tal forma que todas las inecuaciones se satisfagan, se escribirá SI seguido de una posible asignación de valores a las variables, desde 𝑥1 hasta 𝑥𝑁. Si no existe ninguna asignación tal, se escribirá NO.",
+  "restricciones": "1 ≤ N ≤ 1.000, 0 ≤ M ≤ 10.000",
+  "ejemplo": {
+    "input": "4\n5\n1 3\n3 2\n2 4\n3 4\n1 4\n3\n2\n1 2\n2 1",
+    "output": "SI 2 5 3 7\nNO"
+  },
+  "tags": ["Grafos Dirigidos", "Orden Topológico", "Inecuaciones", "Asignación de Valores", "Ciclos"],
+  "como_reconocerlo": "Problemas que requieren verificar si un conjunto de desigualdades puede ser satisfecho mediante asignación de valores enteros.",
+  "idea_clave": "Modelar las inecuaciones como un grafo dirigido y verificar la existencia de un orden topológico.",
+  "estrategia": [
+    "Modelar las inecuaciones como un grafo dirigido.",
+    "Buscar un orden topológico en el grafo.",
+    "Si existe un orden topológico, asignar valores enteros crecientes según el orden.",
+    "Si no existe un orden topológico, reportar que no es posible."
+  ],
+  "plantilla_codigo": "void resolverSistemaDeInecuaciones() {\n    int N, M;\n    while (cin >> N >> M) {\n        vector<vector<int>> grafo(N + 1);\n        for (int k = 0; k < M; ++k) {\n            int i, j;\n            cin >> i >> j;\n            grafo[i].push_back(j);\n        }\n        // Implementar búsqueda de orden topológico\n        // Si es posible, imprimir 'SI' seguido de la asignación\n        // Si no es posible, imprimir 'NO'\n    }\n}",
+  "pistas": [
+    "Considera las inecuaciones como aristas en un grafo dirigido.",
+    "Un ciclo en el grafo indica que no es posible satisfacer todas las inecuaciones."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo modela las inecuaciones como un grafo dirigido donde cada variable es un nodo y cada inecuación es una arista. Si el grafo tiene un ciclo, no es posible satisfacer las inecuaciones. Si no tiene ciclos, un orden topológico proporciona una asignación válida de valores. La complejidad es O(N + M), adecuada para los límites dados.",
+  "errores_comunes": [
+    "No detectar ciclos en el grafo, lo que lleva a asignaciones incorrectas.",
+    "Confundir el orden de las variables en la salida."
+  ]
+}

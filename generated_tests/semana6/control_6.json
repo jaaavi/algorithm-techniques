@@ -1,0 +1,117 @@
+[
+  {
+    "id": "semana6_control_q001",
+    "semana": 6,
+    "tipo": "control",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "Sea G un grafo conexo no dirigido cualquiera con todos los valores de las aristas distintos. Sea emax la arista con mayor valor y emin la arista con menor valor. ¿Cuáles de estas afirmaciones son falsas?",
+    "opciones": {
+      "a": "G tiene un único ARM.",
+      "b": "Todo ARM de G contiene a emin.",
+      "c": "Ningún ARM contiene a emax.",
+      "d": "Si emax está en un ARM, eliminarla hace que G sea no conexo."
+    },
+    "correcta": "c",
+    "explicacion": "Es falsa. Según como sea el grafo puede hacer falta seleccionar emax, porque si no no podríamos conectar todo el grafo.",
+    "fuente": "Cuestionario de control (semana 6)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana6_control_q002",
+    "semana": 6,
+    "tipo": "control",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "Si el TAD de conjuntos disjuntos se implementa con la versión de unión rápida, ¿cuál es el coste de la operación buscar en el caso peor si el conjunto tiene N elementos?",
+    "opciones": {
+      "a": "o(N)",
+      "b": "o( log N)",
+      "c": "o(N²)",
+      "d": "o(1)"
+    },
+    "correcta": "b",
+    "explicacion": "En el caso peor la altura de un árbol que represente un conjunto puede ser lineal respecto al número de elementos de la partición.",
+    "fuente": "Cuestionario de control (semana 6)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana6_control_q003",
+    "semana": 6,
+    "tipo": "control",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "El algoritmo de Kruskal para calcular el árbol de recubrimiento de coste mínimo se pueden utilizar también (o adaptar) para calcular el árbol de recubrimiento de coste máximo.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. Se puede cambiar de signo a todas las aristas y aplicar directamente el algoritmo o considerar las aristas de mayor a menor coste.",
+    "fuente": "Cuestionario de control (semana 6)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana6_control_q004",
+    "semana": 6,
+    "tipo": "control",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "El árbol de recubrimiento de un grafo conexo no tiene por qué ser único pero el de coste mínimo (ARM) siempre es único.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Solamente si el coste de todas las aristas es distinto está garantizado que el ARM es único. Con costes repetidos puede haber varios ARMs distintos, como ocurre con este grafo que tiene 3 ARM distintos, según quitemos una cualquiera de sus aristas.",
+    "fuente": "Cuestionario de control (semana 6)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana6_control_q005",
+    "semana": 6,
+    "tipo": "control",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "Supongamos que tenemos una estructura de partición con N elementos que utiliza unión rápida por tamaño y compresión de caminos. La estructura empieza vacía (partición trivial) y después se realizan N² operaciones de unión aleatorias. A continuación, se realizan operaciones para saber si están unidos o no cada posible par de elementos (aproximadamente N²/2). El orden de complejidad de la altura de los árboles en la estructura resultante es:",
+    "opciones": {
+      "a": "o(N)",
+      "b": "o(1)",
+      "c": "o( log N)",
+      "d": "o(N²)"
+    },
+    "correcta": "b",
+    "explicacion": "Al haber compresión de caminos, al buscar un elemento este termina estando en la raíz de un árbol o en la raíz de un hijo de la raíz de un árbol, es decir, a profundidad 1 o 2. Si se realizan búsquedas con todos los elementos, todos los árboles terminan teniendo altura 1 o 2.",
+    "fuente": "Cuestionario de control (semana 6)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana6_control_q006",
+    "semana": 6,
+    "tipo": "control",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "Utilizando las estructuras de partición podemos detectar si un grafo es acíclico. Si están implementadas con unión rápida por tamaño y compresión de caminos, ¿cuál sería la complejidad de dicho algoritmo si el grafo tiene V vértices y A aristas?",
+    "opciones": {
+      "a": "o(V + A log* V)",
+      "b": "o(V log V)",
+      "c": "o(V + A log V)",
+      "d": "o(VA)"
+    },
+    "correcta": "c",
+    "explicacion": "El algoritmo consiste en recorrer todas las aristas haciendo unión de sus extremos. Si los extremos de una arista ya pertenecen a la misma clase de equivalencia el grafo contiene un ciclo. Se realizan A operaciones de unión sobre V elementos, por lo que utilizando unión rápida por tamaño y compresión de caminos el coste de todas las operaciones está en o(V + A log V).",
+    "fuente": "Cuestionario de control (semana 6)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana6_control_q007",
+    "semana": 6,
+    "tipo": "control",
+    "tema": "Conjuntos Disjuntos y ARM",
+    "pregunta": "Si el TAD de conjuntos disjuntos se implementa con la versión de unión rápida por tamaños, ¿cuál es el coste de la operación unir en el caso peor si el conjunto tiene N elementos?",
+    "opciones": {
+      "a": "o( log N)",
+      "b": "o(1)",
+      "c": "o(N)",
+      "d": "o(N²)"
+    },
+    "correcta": "a",
+    "explicacion": "Si los tamaños de los árboles se tienen en cuenta al unirlos, la altura máxima de un árbol es logarítmica respecto al número N de elementos en la partición. La unión requiere la búsqueda de las raíces de los árboles que contienen los elementos a unir. Esa búsqueda tiene un coste en o( log N) en el caso peor.",
+    "fuente": "Cuestionario de control (semana 6)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  }
+]

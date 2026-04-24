@@ -1,0 +1,37 @@
+{
+  "semana": 9,
+  "tipo": "problema",
+  "archivo": "prob-Necesitamos agua.pdf",
+  "id": "necesitamos_agua",
+  "titulo": "Necesitamos agua",
+  "tema": "Greedy II",
+  "dificultad": 4,
+  "enunciado": "En la isla de Secaniza estamos atravesando uno de los periodos estivales más secos de nuestra historia y acumulamos más de una década de crisis hídrica. La Oficina de Gestión de Proyectos Sustentables (GPS) ha construido dos plantas desalinizadoras, una al norte y otra al sur de la isla, que cuando estén a pleno rendimiento serán capaces de producir más de 20.000 litros por segundo de agua dulce a partir del agua salada extraída del mar. Aunque hay proyectos para construir acueductos que permitan repartir el agua por toda la isla, por ahora nos tenemos que conformar con repartir el agua en camiones cisterna, que salen cada mañana desde las plantas desalinizadoras a cada uno de los pueblos de la isla, dejan allí el agua que transportan y vuelven a su planta de origen. Por suerte tenemos tantos camiones como pueblos, pero ya que las dos plantas producen la misma cantidad de agua, la mitad de los camiones salen de la planta del norte y la otra mitad de la planta del sur. Y lo que nos queda por decidir es qué pueblos serán servidos por la desalinizadora norte y cuáles por la desalinizadora sur. Y una solución razonable consiste en intentar minimizar el coste que supone todo el transporte.",
+  "entrada": "La entrada consta de una serie de casos de prueba. Cada caso comienza con una línea con dos números: N (un número par entre 2 y 200.000), que representa el número de puntos importantes que tiene la isla, incluyendo las dos plantas desalinizadoras y los N−2 pueblos que tienen que recibir agua; y M (entre 1 y min(N(N−1)/2, 200.000)) que representa el número de carreteras transitables en ambos sentidos que tiene la isla conectando pueblos entre sí o estos con alguna de las desalinizadoras. Se garantiza que se puede circular por carretera entre cualquier par de puntos. A continuación aparecen M líneas describiendo cada una de ellas una carretera, indicando los dos puntos que conecta (números entre 1 y N) y el coste que supone para un camión cisterna recorrerla (entre 1 y 100.000). La planta desalinizadora del norte se encuentra en el punto 1 y la del sur en el punto N.",
+  "salida": "Para cada caso de prueba se escribirá en una línea el menor coste con el que se puede conseguir que la mitad de los camiones salgan de la planta norte, sirvan a (N−2)/2 pueblos y vuelvan a su planta de origen, y la otra mitad haga lo mismo desde el sur con el resto de pueblos.",
+  "restricciones": "N es un número par entre 2 y 200.000. M está entre 1 y min(N(N−1)/2, 200.000). El coste de recorrer una carretera está entre 1 y 100.000.",
+  "ejemplo": {
+    "input": "4 4\n1 2 5\n1 3 20\n4 2 15\n3 4 10\n6 7\n1 2 15\n2 3 5\n3 6 100\n1 4 5\n4 6 100\n6 5 100\n1 5 20",
+    "output": "30\n440"
+  },
+  "tags": ["Greedy", "Grafos", "Optimización", "Transporte", "Coste mínimo"],
+  "como_reconocerlo": "Problemas que requieren dividir un conjunto en dos partes iguales minimizando un coste asociado.",
+  "idea_clave": "Utilizar un algoritmo de emparejamiento o partición que minimice el coste de transporte desde dos puntos fijos.",
+  "estrategia": [
+    "Modelar el problema como un grafo con dos nodos especiales (las desalinizadoras).",
+    "Calcular el coste mínimo de servir a la mitad de los pueblos desde cada desalinizadora.",
+    "Utilizar un algoritmo de partición o flujo para encontrar la asignación óptima."
+  ],
+  "plantilla_codigo": "int main() {\n    int N, M;\n    while (cin >> N >> M) {\n        // Leer el grafo\n        for (int i = 0; i < M; ++i) {\n            int u, v, cost;\n            cin >> u >> v >> cost;\n            // Almacenar la carretera\n        }\n        // Calcular el coste mínimo\n        int min_cost = 0;\n        // Implementar algoritmo\n        cout << min_cost << endl;\n    }\n    return 0;\n}",
+  "pistas": [
+    "Considera cómo dividir los pueblos de manera que cada planta sirva a la mitad.",
+    "Piensa en cómo modelar el problema como un grafo y aplicar un algoritmo de partición."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo busca dividir los pueblos de manera que cada planta desalinizadora sirva a la mitad, minimizando el coste total de transporte. Se modela como un problema de partición en un grafo, donde se busca el emparejamiento óptimo. La complejidad está dominada por el algoritmo de partición o flujo utilizado.",
+  "errores_comunes": [
+    "No considerar que N es siempre par.",
+    "Olvidar que las carreteras son bidireccionales.",
+    "No garantizar que cada planta sirve exactamente a la mitad de los pueblos."
+  ]
+}

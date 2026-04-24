@@ -1,0 +1,160 @@
+[
+  {
+    "id": "semana5_control_q001",
+    "semana": 5,
+    "tipo": "control",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "¿Cuáles de las siguientes permutaciones son ordenaciones topológicas de este grafo?",
+    "opciones": {
+      "a": "0 3 4 2 5 1 6",
+      "b": "0 4 2 3 5 1 6",
+      "c": "0 3 5 4 2 1 6",
+      "d": "0 4 2 5 3 1 6"
+    },
+    "correcta": "a",
+    "explicacion": "Cierto. Todas las aristas unen un vértice con otro posterior en la secuencia.",
+    "fuente": "Cuestionario de control (semana 5)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana5_control_q002",
+    "semana": 5,
+    "tipo": "control",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "Dado un grafo dirigido implementado mediante una matriz de adyacencia, ¿cuál sería el coste de un algoritmo eficiente que busque un vértice con grado de entrada 0?",
+    "opciones": {
+      "a": "O(V * V)",
+      "b": "O(1)",
+      "c": "O(V + A)",
+      "d": "Ninguna de las anteriores."
+    },
+    "correcta": "a",
+    "explicacion": "Cierto. Para encontrar un nodo con grado de entrada 0 tenemos que recorrer las columnas de la matriz hasta dar con una que sea entera de 0's. Por lo tanto el coste es cuadrático en el número de vértices.",
+    "fuente": "Cuestionario de control (semana 5)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana5_control_q003",
+    "semana": 5,
+    "tipo": "control",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "Si el recorrido en postorden inverso de un grafo dirigido da una ordenación topológica o no es indiferente de en qué vértice comencemos el recorrido.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. Podemos empezar por cualquiera siempre y cuando pasemos por todos los vértices del grafo dirigido.",
+    "fuente": "Cuestionario de control (semana 5)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana5_control_q004",
+    "semana": 5,
+    "tipo": "control",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "¿Cuántas aristas (sin contar autoaristas o aristas repetidas) puede tener como máximo un grafo dirigido de 5 vértices?",
+    "opciones": {
+      "a": "20",
+      "b": ""
+    },
+    "correcta": "a",
+    "explicacion": "Pueden existir aristas de cada vértice a todos los demás. Si el grafo tiene V vértices, el número máximo de aristas es V * (V - 1). Con 5 vértices puede haber 20 aristas distintas.",
+    "fuente": "Cuestionario de control (semana 5)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana5_control_q005",
+    "semana": 5,
+    "tipo": "control",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "Dado el siguiente grafo dirigido, ¿existe un postorden inverso que dé lugar a una ordenación topológica?",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. El grafo tiene ciclos por lo que no existe ninguna ordenación topológica de sus vértices.",
+    "fuente": "Cuestionario de control (semana 5)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana5_control_q006",
+    "semana": 5,
+    "tipo": "control",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "¿Cuántas ordenaciones topológicas distintas puede tener como máximo un grafo dirigido con 7 vértices?",
+    "opciones": {
+      "a": "5040",
+      "b": ""
+    },
+    "correcta": "a",
+    "explicacion": "Si el grafo no tiene aristas todas las posibles ordenaciones de sus vértices son ordenaciones topológicas válidas. Es decir, las 7! permutaciones de sus vértices son válidas. Con 7 vértices puede haber 5040.",
+    "fuente": "Cuestionario de control (semana 5)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana5_control_q007",
+    "semana": 5,
+    "tipo": "control",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "En un grafo dirigido, para encontrar el camino más corto (con menos aristas) entre dos vértices se utiliza",
+    "opciones": {
+      "a": "búsqueda en anchura.",
+      "b": "tanto búsqueda en profundidad como en anchura.",
+      "c": "ni búsqueda en profundidad ni en anchura.",
+      "d": "búsqueda en profundidad."
+    },
+    "correcta": "a",
+    "explicacion": "La búsqueda en anchura, al ir recorriendo los vértices por distancias crecientes desde el origen, garantiza que encuentra el camino con menos aristas.",
+    "fuente": "Cuestionario de control (semana 5)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana5_control_q008",
+    "semana": 5,
+    "tipo": "control",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "¿En qué orden se visitarían los vértices de este grafo dirigido si realizamos un recorrido en profundidad del grafo completo? Escribe los identificadores de los vértices separados por espacios en el orden en que son visitados. Supón que los vértices en las listas de adyacentes están ordenados de menor a mayor, y que los vértices iniciales que hagan falta también se prueban en orden.",
+    "opciones": {
+      "a": "0 3 2 7 6 4 1 5",
+      "b": ""
+    },
+    "correcta": "",
+    "explicacion": "Los vértices se recorren en este orden: 0 1 4 5 3 2 7 6.",
+    "fuente": "Cuestionario de control (semana 5)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": true
+  },
+  {
+    "id": "semana5_control_q009",
+    "semana": 5,
+    "tipo": "control",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "El complementario de un grafo G = (V, A) es otro grafo G^C = (V, A^C) donde A^C = {(u, v) | (u, v) ∉ A, u ≠ v}. ¿Qué complejidad tendría un algoritmo para calcular el grafo complementario de un grafo dirigido representado mediante listas de adyacentes si el grafo tiene V vértices y A aristas?",
+    "opciones": {
+      "a": "O(V^2)",
+      "b": "O(V * A)",
+      "c": "O(V)",
+      "d": "O(V + A)"
+    },
+    "correcta": "a",
+    "explicacion": "Para calcular la lista de adyacentes asociada al vértice u en el grafo G^C podemos recorrer la lista G[u] añadiendo a la primera los vértices que no estén en la segunda, lo que puede hacerse con un coste en O(V) (utilizando un vector de booleanos de tamaño V, por ejemplo). Como hay V vértices, el coste total está en O(V^2).",
+    "fuente": "Cuestionario de control (semana 5)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana5_control_q010",
+    "semana": 5,
+    "tipo": "control",
+    "tema": "Grafos Dirigidos",
+    "pregunta": "Dado el siguiente grafo dirigido, ¿existe un postorden inverso que dé lugar a una ordenación topológica?",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. El grafo es acíclico y por tanto su postorden inverso (1 0 5 2 7 3 8 6 4) es una ordenación topológica válida.",
+    "fuente": "Cuestionario de control (semana 5)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  }
+]

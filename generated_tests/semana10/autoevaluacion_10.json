@@ -1,0 +1,143 @@
+[
+  {
+    "id": "semana10_autoevaluacion_q001",
+    "semana": 10,
+    "tipo": "autoevaluacion",
+    "tema": "Programación Dinámica",
+    "pregunta": "Al calcular el número combinatorio \\( \\binom{n}{r} \\) mediante programación dinámica descendente, el número de subproblemas distintos que se resuelven es \\( n \\cdot r \\).",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Observando el triángulo de Tartaglia los números combinatorios que hacen falta se encuentran en el rectángulo con vértices en \\( \\binom{n}{r} \\), \\( \\binom{0}{r} \\), \\( \\binom{r}{0} \\). Por ejemplo, en este dibujo aparecen rodeados los términos que son necesarios para calcular \\( \\binom{6}{2} \\). Por tanto un lado del rectángulo contiene \\( n + 1 \\) términos (entre \\( \\binom{n}{0} \\) y el otro \\( n - r + 1 \\) términos (entre \\( \\binom{0}{r} \\) y \\( \\binom{r}{0} \\)). Quitando el término \\( \\binom{0}{0} \\), que en realidad no se usa para calcular ningún término, tenemos que el número total de subproblemas distintos es \\( (r + 1) \\cdot (n - r + 1) - 1 \\).",
+    "fuente": "Cuestionario de autoevaluación .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_autoevaluacion_q002",
+    "semana": 10,
+    "tipo": "autoevaluacion",
+    "tema": "Programación Dinámica",
+    "pregunta": "Al calcular el número combinatorio \\( \\binom{n}{r} \\) utilizando recursión sin memoria, el número de veces que se repite un subproblema puede llegar a estar en \\( 2^{n} \\).",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. El número de veces que se repiten los términos \\( \\binom{j}{i} \\) que hacen falta para calcular \\( \\binom{n}{r} \\) está representado por un número combinatorio. Por ejemplo, el término \\( \\binom{n-1}{r-1} \\) se calcula \\( \\binom{n-1}{r-1} \\) veces. Se puede demostrar que \\( \\binom{n}{r} \\) es de \\( 2^{n} \\).",
+    "fuente": "Cuestionario de autoevaluación .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_autoevaluacion_q003",
+    "semana": 10,
+    "tipo": "autoevaluacion",
+    "tema": "Programación Dinámica",
+    "pregunta": "Supongamos una función recursiva que está definida de la siguiente manera: \\( f(1) = e_1 \\), \\( f(i) = \\max(e_i, f(i-1) + e_i) \\) para \\( i > 1 \\) siendo \\( e_0, \\ldots, e_n \\) expresiones numéricas y que queremos implementar un algoritmo de programación dinámica ascendente que calcule \\( f(n) \\). ¿Qué cantidad de memoria adicional óptima necesita el algoritmo?",
+    "opciones": {
+      "a": "e(n)",
+      "b": "\\( \\Theta(n) \\)",
+      "c": "e(\\lceil \\log n \\rceil)",
+      "d": "e(1)"
+    },
+    "correcta": "d",
+    "explicacion": "Basta con utilizar una variable para guardar el valor de \\( f(i) \\) que vamos calculando (desde 1 hasta n por ser ascendente), luego la respuesta correcta es e(1).",
+    "fuente": "Cuestionario de autoevaluación .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_autoevaluacion_q004",
+    "semana": 10,
+    "tipo": "autoevaluacion",
+    "tema": "Programación Dinámica",
+    "pregunta": "En el problema del cambio de monedas con un sistema monetario en el que se garantiza que hay solución, la forma de pagar (cuántas monedas de cada tipo usar) con el menor número de monedas de una determinada cantidad es siempre única.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Supongamos el sistema monetario con valores {1,3,5} y cantidad a pagar 6. El menor número de monedas es 2, pero hay dos formas distintas de pagar: con 2 monedas de 3 o con una moneda de 5 y otra de 1.",
+    "fuente": "Cuestionario de autoevaluación .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_autoevaluacion_q005",
+    "semana": 10,
+    "tipo": "autoevaluacion",
+    "tema": "Programación Dinámica",
+    "pregunta": "En los algoritmos de programación dinámica se utiliza una tabla para evitar la repetición de cálculos.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. En algunos algoritmos recursivos se generan muchas llamadas repetidas, lo que redunda en un coste elevado. La programación dinámica utiliza una tabla para almacenar los valores de los subproblemas ya calculados, de forma que en caso de requerirse varias veces no sea necesario volver a calcularlos sino solamente recuperarlos de la tabla.",
+    "fuente": "Cuestionario de autoevaluación .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_autoevaluacion_q006",
+    "semana": 10,
+    "tipo": "autoevaluacion",
+    "tema": "Programación Dinámica",
+    "pregunta": "Supongamos un sistema monetario con cantidad ilimitada de monedas de valores {2, 3, 5, 7}. Se desea pagar la cantidad 12 con el menor número de monedas. Los índices de la última fila de la matriz rellenada por el algoritmo que contienen un infinito son:",
+    "opciones": {
+      "a": "1",
+      "b": "1, 3",
+      "c": "4, 5, 12",
+      "d": "Ninguno"
+    },
+    "correcta": "c",
+    "explicacion": "Las filas se rellenan de arriba abajo y de izquierda a derecha obteniendo la siguiente tabla: ... Por tanto la solución es: 1",
+    "fuente": "Cuestionario de autoevaluación .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_autoevaluacion_q007",
+    "semana": 10,
+    "tipo": "autoevaluacion",
+    "tema": "Programación Dinámica",
+    "pregunta": "Al calcular el número combinatorio \\( \\binom{n}{r} \\) mediante programación dinámica ascendente, el número de veces que se repite cada subproblema está en \\( \\Theta(n) \\).",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Cada subproblema \\( \\binom{j}{i} \\) se calcula una sola vez y se consulta lo sumo otras dos veces para calcular los términos \\( \\binom{j+1}{i} \\) y \\( \\binom{j+1}{i+1} \\). El número de veces que se repite cada subproblema está por tanto en e(1).",
+    "fuente": "Cuestionario de autoevaluación .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_autoevaluacion_q008",
+    "semana": 10,
+    "tipo": "autoevaluacion",
+    "tema": "Programación Dinámica",
+    "pregunta": "El coste del algoritmo de programación dinámica ascendente que resuelve el problema del cambio de monedas en que hay n tipos de monedas y la cantidad a pagar es n, tiene coste en \\( \\Theta(n^2) \\).",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. El coste en tiempo del algoritmo de programación dinámica ascendente que resuelve el problema del cambio de monedas está en \\( O(n \\cdot c) \\) siendo n el número de tipos de monedas y c la cantidad a pagar. Por tanto, si el número de tipos de monedas y la cantidad a pagar son iguales, n, según el enunciado de la pregunta, el coste estará en \\( O(n^2) \\).",
+    "fuente": "Cuestionario de autoevaluación .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_autoevaluacion_q009",
+    "semana": 10,
+    "tipo": "autoevaluacion",
+    "tema": "Programación Dinámica",
+    "pregunta": "La versión que optimiza la cantidad de memoria utilizada del algoritmo de programación dinámica ascendente que calcula un número combinatorio acaba de rellenar el vector C que corresponde a los números combinatorios \\( \\binom{7}{0} \\), \\( \\binom{7}{1} \\), ..., \\( \\binom{7}{7} \\) y queda de la siguiente forma: ... Indica qué valores de este vector suma el algoritmo para calcular \\( \\binom{8}{6} \\)",
+    "opciones": {
+      "a": "C[5] + C[5] = 21 + 21",
+      "b": "C[4] + C[5] = 35 + 21",
+      "c": "Con este vector aún no se puede calcular",
+      "d": "C[5] + C[6] = 21 + 7"
+    },
+    "correcta": "d",
+    "explicacion": "Para calcular \\( \\binom{8}{6} \\) son necesarios los valores \\( \\binom{7}{5} \\) y \\( \\binom{7}{6} \\), situados en las posiciones 5 y 6 respectivamente por lo que la respuesta es C[5] + C[6] = 21 + 7.",
+    "fuente": "Cuestionario de autoevaluación .png",
+    "revision_manual": false
+  }
+]

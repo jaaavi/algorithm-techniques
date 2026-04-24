@@ -1,0 +1,56 @@
+{
+  "semana": 3,
+  "tipo": "teoria",
+  "archivo": "6 Heapsort.pdf",
+  "titulo": "Heapsort",
+  "resumen": "Heapsort es un algoritmo de ordenación que utiliza un montículo para ordenar elementos en un vector. Se puede implementar utilizando una cola de prioridad o directamente transformando el vector en un montículo. El proceso implica convertir el vector en un montículo y luego extraer sucesivamente el elemento más prioritario.",
+  "conceptos_clave": ["Heapsort", "Cola de prioridad", "Montículo", "Ordenación"],
+  "secciones": [
+    {
+      "id": "heapsort-abstracto",
+      "titulo": "Heapsort abstracto",
+      "contenido": "El heapsort abstracto utiliza una cola de prioridad en lugar de un montículo directamente. Se inserta cada elemento del vector en la cola de prioridad y luego se extraen en orden para llenar el vector original.",
+      "codigo": "template <typename T>\nvoid heapsort_abstracto(std::vector<T> & v) {\n  PriorityQueue<T> colap;\n  for (auto const& e : v)\n    colap.push(e);\n  for (int i = 0; i < v.size(); ++i) {\n    v[i] = colap.top();\n    colap.pop();\n  }\n}",
+      "complejidad": null
+    },
+    {
+      "id": "heapsort-directo",
+      "titulo": "Heapsort directo",
+      "contenido": "En el heapsort directo, el vector se convierte en un montículo y luego se extrae el elemento más prioritario para colocarlo al final del vector. Esto se hace utilizando el mismo vector para representar el montículo auxiliar, ahorrando espacio adicional.",
+      "codigo": "template <typename T, typename Comparador = std::less<T>>\nvoid heapsort(std::vector<T> & v, Comparador cmp = Comparador()) {\n  for (int i = (v.size() - 1) / 2; i >= 0; --i)\n    hundir_max(v, v.size(), i, cmp);\n  for (int i = v.size() - 1; i > 0; --i) {\n    std::swap(v[i], v[0]);\n    hundir_max(v, i, 0, cmp);\n  }\n}",
+      "complejidad": null
+    },
+    {
+      "id": "hundir-max",
+      "titulo": "Función hundir_max",
+      "contenido": "La función hundir_max se utiliza para mantener la propiedad del montículo. Se compara el elemento actual con sus hijos y se intercambia con el hijo mayor si es necesario, repitiendo el proceso hasta que el elemento esté en su posición correcta.",
+      "codigo": "template <typename T, typename Comparador>\nvoid hundir_max(std::vector<T> & v, int N, int j, Comparador cmp) {\n  T elem = v[j];\n  int hueco = j;\n  int hijo = 2*hueco + 1;\n  while (hijo < N) {\n    if (hijo + 1 < N && cmp(v[hijo], v[hijo + 1]))\n      ++hijo;\n    if (cmp(elem, v[hijo])) {\n      v[hueco] = v[hijo];\n      hueco = hijo; hijo = 2*hueco + 1;\n    } else break;\n  }\n  v[hueco] = elem;\n}",
+      "complejidad": null
+    },
+    {
+      "id": "ejemplo-heapsort",
+      "titulo": "Ejemplo de uso de heapsort",
+      "contenido": "Se muestra un ejemplo de uso de heapsort con un vector de cadenas. Se utiliza una clase ComparaString para personalizar el criterio de comparación, ordenando las cadenas ignorando mayúsculas y minúsculas.",
+      "codigo": "class ComparaString {\npublic:\n  bool operator()(std::string const& a, std::string const& b) {\n    int i = 0;\n    while (i != a.length()) {\n      if (i == b.length() || tolower(b[i]) < tolower(a[i])) return false;\n      else if (tolower(a[i]) < tolower(b[i])) return true;\n      ++i;\n    }\n    return i != b.length();\n  }\n};",
+      "complejidad": null
+    }
+  ],
+  "complejidades": {
+    "heapsort": "O(n log n)"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué estructura de datos utiliza el heapsort abstracto?", "a": "Una cola de prioridad."},
+    {"q": "¿Cómo se ahorra espacio en el heapsort directo?", "a": "Utilizando el mismo vector para representar el montículo auxiliar."},
+    {"q": "¿Cuál es la complejidad temporal del heapsort?", "a": "O(n log n)."},
+    {"q": "¿Qué función se utiliza para mantener la propiedad del montículo en heapsort?", "a": "La función hundir_max."},
+    {"q": "¿Cómo se personaliza el criterio de comparación en heapsort?", "a": "Utilizando un comparador, como la clase ComparaString."}
+  ],
+  "errores_frecuentes": [
+    "No mantener la propiedad del montículo al extraer elementos.",
+    "Olvidar intercambiar elementos al ordenar el vector."
+  ],
+  "aplicaciones": [
+    "Ordenación de grandes volúmenes de datos donde se requiere eficiencia en tiempo y espacio."
+  ]
+}

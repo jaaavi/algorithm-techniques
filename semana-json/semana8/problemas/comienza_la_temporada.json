@@ -1,0 +1,37 @@
+{
+  "semana": 8,
+  "tipo": "problema",
+  "archivo": "prob-Comienza la temporada.pdf",
+  "id": "comienza_la_temporada",
+  "titulo": "Comienza la temporada",
+  "tema": "Greedy I",
+  "dificultad": 3,
+  "enunciado": "En el club deportivo del colegio les gusta aprovechar las equipaciones de los chicos de una temporada para la siguiente. De esta forma tienen más dinero para el mantenimiento de las instalaciones y no necesitan incrementar las cuotas. Al final de temporada, todos los jugadores deben devolver al club sus equipaciones, debidamente lavadas, planchadas y retirado el dorsal. Al comenzar la siguiente temporada el club toma nota de las tallas que necesitan los chicos y procede a repartir las equipaciones entre ellos, que volverán a poner el dorsal que les corresponda. Al comenzar la temporada tenemos alumnos que se incorporan nuevos, en concreto los del primer curso de alevín, y normalmente los jugadores del curso anterior han cambiado de talla. Por este motivo es raro el año en que no hay que comprar alguna nueva equipación. Desde el club deportivo quieren optimizar sus recursos y nos han pedido que calculemos el mínimo número de equipaciones que han de comprarse para que todos los alumnos puedan jugar, teniendo en cuenta que si no hay suficientes equipaciones de una talla los alumnos pueden utilizar también las de una talla más. Irán un poco más holgados, pero no les impide moverse ni se les llega a caer como ocurriría con las tallas más pequeñas o las todavía más grandes.",
+  "entrada": "La entrada consta de una serie de casos de prueba. Cada caso comienza con una línea en que se indica el número N de jugadores de esta temporada y el número M de equipaciones con las que contamos (1 ≤N,M ≤100.000). A continuación aparece dos líneas: la primera tiene N valores con la talla que necesita cada chico y la segunda tiene M valores con las tallas de las equipaciones con las que contamos. Las tallas son valores entre 1 y 100.",
+  "salida": "Para cada caso de prueba se escribe en una línea el mínimo número de equipaciones que debemos comprar.",
+  "restricciones": "1 ≤ N, M ≤ 100.000",
+  "ejemplo": {
+    "input": "5 4\n12 12 12 12 12\n13 14 12 10\n3 4\n13 10 12\n15 11 12 14\n3 3\n10 14 17\n6 4 50",
+    "output": "3\n0\n3"
+  },
+  "tags": ["greedy", "equipaciones", "optimización", "tallas", "recursos"],
+  "como_reconocerlo": "Problemas que requieren asignar recursos limitados a demandas específicas con flexibilidad limitada.",
+  "idea_clave": "Utilizar un enfoque greedy para asignar equipaciones disponibles a los jugadores, permitiendo el uso de tallas más grandes si es necesario.",
+  "estrategia": [
+    "Ordenar las tallas de los jugadores y las equipaciones.",
+    "Asignar equipaciones a los jugadores comenzando por las tallas más pequeñas.",
+    "Permitir el uso de una talla más grande si la talla exacta no está disponible.",
+    "Contar cuántas equipaciones adicionales son necesarias."
+  ],
+  "plantilla_codigo": "void resolverCaso() {\n    int N, M;\n    cin >> N >> M;\n    vector<int> tallasJugadores(N);\n    vector<int> tallasEquipaciones(M);\n    for (int &talla : tallasJugadores) cin >> talla;\n    for (int &talla : tallasEquipaciones) cin >> talla;\n    // Ordenar las tallas\n    sort(tallasJugadores.begin(), tallasJugadores.end());\n    sort(tallasEquipaciones.begin(), tallasEquipaciones.end());\n    int i = 0, j = 0, compras = 0;\n    // Asignar equipaciones\n    while (i < N) {\n        if (j < M && tallasEquipaciones[j] >= tallasJugadores[i]) {\n            // Asignar equipación\n            j++;\n        } else {\n            // Necesitamos comprar una nueva\n            compras++;\n        }\n        i++;\n    }\n    cout << compras << endl;\n}",
+  "pistas": [
+    "Intenta ordenar las listas de tallas para facilitar la asignación.",
+    "Considera usar una estructura de dos punteros para recorrer las listas de tallas."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo ordena las tallas de los jugadores y las equipaciones para facilitar la asignación. Utiliza un enfoque de dos punteros para asignar equipaciones disponibles a los jugadores, permitiendo el uso de una talla más grande si es necesario. La complejidad es O(N log N + M log M) debido a la ordenación.",
+  "errores_comunes": [
+    "No considerar el uso de una talla más grande cuando la talla exacta no está disponible.",
+    "No ordenar las listas de tallas antes de intentar asignar equipaciones."
+  ]
+}

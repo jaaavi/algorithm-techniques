@@ -1,0 +1,36 @@
+{
+  "semana": 8,
+  "tipo": "problema",
+  "archivo": "prob-Agujeros en la manguera.pdf",
+  "id": "agujeros_en_la_manguera",
+  "titulo": "Agujeros en la manguera",
+  "tema": "Greedy I",
+  "dificultad": 3,
+  "enunciado": "Este verano Susana tiene en el jardín una plaga de hormigas que la tienen tomada con la manguera para regar. Tanto es así que han conseguido ya hacer unos cuantos agujeros para obtener agua y refrescarse. Después de encargarse de las hormigas, Susana ha decidido arreglar la manguera tapando los agujeros. Para ello tiene que comprar unos parches rectangulares que se colocan a lo largo sobre la manguera y cuyo ancho la envuelve completamente. Un parche puede tapar varios agujeros (si un parche tiene una longitud L puede llegar a tapar agujeros que estén separados entre sí hasta esa distancia) y pueden solaparse. Susana cuando va a la tienda de jardinería prefiere comprar flores, así que quiere gastarse lo mínimo posible comprando parches. ¿Puedes calcular cuántos parches como mínimo necesita Susana para cubrir todos los agujeros de la manguera?",
+  "entrada": "La entrada consta de una serie de casos de prueba. Cada caso comienza con una línea con el número N de agujeros en la manguera (1 ≤N ≤100.000) y la longitud L de los parches (1 ≤L ≤1.000). A continuación aparece una línea con N enteros que representan las posiciones donde se encuentran los agujeros (números enteros entre 1 y 10^9), medidos desde el comienzo de la manguera (punto 0) y dados en orden creciente desde ese comienzo.",
+  "salida": "Para cada caso de prueba se escribirá una línea con el mínimo número de parches necesarios para cubrir todos los agujeros.",
+  "restricciones": "1 ≤ N ≤ 100.000, 1 ≤ L ≤ 1.000, posiciones de agujeros entre 1 y 10^9",
+  "ejemplo": {
+    "input": "3 2\n1 6 10\n3 5\n1 7 10\n8 10\n3 8 8 9 20 45 55 90",
+    "output": "3\n2\n4"
+  },
+  "tags": ["greedy", "interval covering", "optimization", "patches", "minimum"],
+  "como_reconocerlo": "Problema de cubrir intervalos con el mínimo número de elementos de longitud fija.",
+  "idea_clave": "Usar un enfoque greedy para cubrir los agujeros con el mínimo número de parches, avanzando lo máximo posible con cada parche.",
+  "estrategia": [
+    "Ordenar las posiciones de los agujeros (ya están ordenadas).",
+    "Colocar un parche en el primer agujero y cubrir hasta donde sea posible.",
+    "Mover al siguiente agujero no cubierto y repetir hasta cubrir todos."
+  ],
+  "plantilla_codigo": "int calcularParchesMinimos(vector<int>& agujeros, int L) {\n    int parches = 0;\n    int i = 0;\n    int n = agujeros.size();\n    while (i < n) {\n        parches++;\n        int alcance = agujeros[i] + L;\n        while (i < n && agujeros[i] <= alcance) {\n            i++;\n        }\n    }\n    return parches;\n}",
+  "pistas": [
+    "Piensa en cómo puedes cubrir el máximo número de agujeros con un solo parche.",
+    "Avanza al siguiente agujero no cubierto después de colocar cada parche."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza un enfoque greedy para cubrir los agujeros con el mínimo número de parches. Comienza desde el primer agujero y coloca un parche que cubra hasta donde sea posible. Luego, avanza al siguiente agujero no cubierto y repite el proceso. La complejidad es O(N) ya que se recorre la lista de agujeros una sola vez.",
+  "errores_comunes": [
+    "No avanzar correctamente al siguiente agujero no cubierto.",
+    "No considerar que los parches pueden solaparse."
+  ]
+}

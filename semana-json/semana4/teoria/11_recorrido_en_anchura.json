@@ -1,0 +1,51 @@
+{
+  "semana": 4,
+  "tipo": "teoria",
+  "archivo": "11 Recorrido en anchura.pdf",
+  "titulo": "Recorrido en anchura",
+  "resumen": "El recorrido en anchura (BFS) es un algoritmo utilizado para encontrar el camino más corto desde un vértice origen a otros vértices en un grafo no dirigido. Utiliza una cola para explorar vértices a medida que se alcanzan, asegurando que se visiten primero los vértices más cercanos.",
+  "conceptos_clave": ["Recorrido en anchura", "Camino más corto", "Cola", "Grafo no dirigido"],
+  "secciones": [
+    {
+      "id": "introduccion",
+      "titulo": "Recorrido en anchura",
+      "contenido": "El recorrido en anchura (BFS) busca el camino más corto desde un origen s a otro vértice v o a todos los vértices conectados a s. Visita vértices alcanzables a distancia 1, luego a distancia 2, y así sucesivamente, utilizando una cola para gestionar los vértices alcanzados pero no explorados.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "ejemplo",
+      "titulo": "Ejemplo de recorrido en anchura",
+      "contenido": "Se presenta un ejemplo de BFS en un grafo con vértices numerados del 0 al 6. Se muestra el estado de los vértices (visitado, anterior, distancia) y la cola en cada paso del algoritmo.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "implementacion",
+      "titulo": "Implementación de caminos más cortos desde un origen",
+      "contenido": "La clase CaminoMasCorto implementa BFS para encontrar caminos más cortos desde un origen. Incluye métodos para verificar si hay camino a un vértice, obtener la distancia y el camino más corto. Utiliza estructuras de datos como vectores para almacenar información de visitados, anteriores y distancias.",
+      "codigo": "class CaminoMasCorto {\npublic:\nCaminoMasCorto(Grafo const& g, int s) : visit(g.V(), false),\nant(g.V()), dist(g.V()), s(s) {\nbfs(g);\n}\n\nbool hayCamino(int v) const {\nreturn visit[v];\n}\n\nint distancia(int v) const {\nreturn dist[v];\n}\n\nCamino camino(int v) const {\nif (!hayCamino(v)) throw std::domain_error(\"No existe camino\");\nCamino cam;\nfor (int x = v; x != s; x = ant[x])\ncam.push_front(x);\ncam.push_front(s);\nreturn cam;\n}\n\nprivate:\nstd::vector<bool> visit;\nstd::vector<int> ant;\nstd::vector<int> dist;\nint s;\n\nvoid bfs(Grafo const& g) {\nstd::queue<int> q;\ndist[s] = 0; visit[s] = true;\nq.push(s);\nwhile (!q.empty()) {\nint v = q.front(); q.pop();\nfor (int w : g.ady(v)) {\nif (!visit[w]) {\nant[w] = v; dist[w] = dist[v] + 1; visit[w] = true;\nq.push(w);\n}\n}\n}\n}\n};",
+      "complejidad": null
+    },
+    {
+      "id": "complejidad",
+      "titulo": "Recorrido en anchura: corrección y coste",
+      "contenido": "El recorrido en anchura encuentra caminos más cortos a todos los vértices conectados con el origen s. Su complejidad en el caso peor es O(V + A), donde V es el número de vértices y A el número de aristas.",
+      "codigo": null,
+      "complejidad": "O(V + A)"
+    }
+  ],
+  "complejidades": {
+    "recorrido en anchura": "O(V + A)"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué estructura de datos utiliza el recorrido en anchura para gestionar los vértices?", "a": "Una cola."},
+    {"q": "¿Cuál es la complejidad del recorrido en anchura?", "a": "O(V + A), donde V es el número de vértices y A el número de aristas."},
+    {"q": "¿Qué garantiza el recorrido en anchura en términos de caminos?", "a": "Encuentra el camino más corto desde el origen a otros vértices."},
+    {"q": "¿Cómo se inicializan las distancias en el recorrido en anchura?", "a": "La distancia del origen se inicializa a 0 y las demás a infinito o un valor no alcanzable."},
+    {"q": "¿Qué indica el vector 'visit' en la implementación de BFS?", "a": "Indica si hay un camino desde el origen a un vértice."}
+  ],
+  "errores_frecuentes": ["Olvidar inicializar la cola con el vértice origen.", "No marcar los vértices como visitados al añadirlos a la cola."],
+  "aplicaciones": ["Búsqueda de caminos más cortos en redes de transporte.", "Exploración de redes sociales para encontrar conexiones cercanas."]
+}

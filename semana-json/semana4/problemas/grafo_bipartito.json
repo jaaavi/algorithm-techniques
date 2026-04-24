@@ -1,0 +1,36 @@
+{
+  "semana": 4,
+  "tipo": "problema",
+  "archivo": "prob-Grafo bipartito.pdf",
+  "id": "grafo_bipartito",
+  "titulo": "Grafo bipartito",
+  "tema": "Grafos No Dirigidos",
+  "dificultad": 3,
+  "enunciado": "Un grafo no dirigido es bipartito si sus vértices pueden repartirse en dos conjuntos disjuntos de tal forma que todas las aristas tengan un extremo en cada uno de esos conjuntos. Dicho de otra forma, un grafo es bipartito si sus vértices pueden colorearse utilizando dos colores de tal forma que no exista ninguna arista que conecte dos vértices del mismo color. De los dos grafos no dirigidos siguientes, el de la izquierda es bipartito, pero el de la derecha no lo es.",
+  "entrada": "La entrada está compuesta por diversos casos de prueba. Para cada caso, la primera línea contiene el número de vértices del grafo, V (entre 1 y 100), y la segunda el número de aristas, A. A continuación aparecen A líneas, cada una con dos enteros que representan los extremos de cada una de las aristas (valores entre 0 y V −1). Los grafos no contienen aristas de un vértice a sí mismo ni más de una arista que conecte un mismo par de vértices.",
+  "salida": "Para cada caso de prueba se escribirá en una línea independiente la palabra SI si el grafo es bipartito y NO en caso contrario.",
+  "restricciones": "1 <= V <= 100, 0 <= A <= V*(V-1)/2",
+  "ejemplo": {
+    "input": "7\n9\n0 2\n0 4\n1 6\n1 3\n2 6\n2 5\n4 6\n4 5\n4 3\n6\n8\n0 2\n0 3\n2 3\n2 4\n4 3\n3 1\n3 5\n1 5",
+    "output": "SI\nNO"
+  },
+  "tags": ["bipartito", "coloreo", "grafos", "bfs", "dfs"],
+  "como_reconocerlo": "Problema que pide verificar si un grafo es bipartito, usualmente mediante coloreo de vértices.",
+  "idea_clave": "Usar un algoritmo de búsqueda (BFS o DFS) para intentar colorear el grafo con dos colores.",
+  "estrategia": [
+    "Inicializar un arreglo de colores para los vértices.",
+    "Para cada componente conexa del grafo, intentar colorear usando BFS o DFS.",
+    "Si se encuentra una arista que conecta dos vértices del mismo color, el grafo no es bipartito."
+  ],
+  "plantilla_codigo": "bool esBipartito(vector<vector<int>>& grafo, int V) {\n    vector<int> color(V, -1);\n    for (int i = 0; i < V; ++i) {\n        if (color[i] == -1) { // No coloreado\n            queue<int> q;\n            q.push(i);\n            color[i] = 0;\n            while (!q.empty()) {\n                int u = q.front(); q.pop();\n                for (int v : grafo[u]) {\n                    if (color[v] == -1) {\n                        color[v] = 1 - color[u];\n                        q.push(v);\n                    } else if (color[v] == color[u]) {\n                        return false;\n                    }\n                }\n            }\n        }\n    }\n    return true;\n}",
+  "pistas": [
+    "Intenta colorear el grafo usando dos colores mientras recorres sus vértices.",
+    "Si encuentras una arista que conecta dos vértices del mismo color, el grafo no es bipartito."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo intenta colorear el grafo usando dos colores. Si durante el proceso de coloreo se encuentra una arista que conecta dos vértices del mismo color, el grafo no puede ser bipartito. La complejidad del algoritmo es O(V + A), donde V es el número de vértices y A el número de aristas.",
+  "errores_comunes": [
+    "No verificar todas las componentes conexas del grafo.",
+    "Confundir el uso de BFS y DFS para el coloreo."
+  ]
+}

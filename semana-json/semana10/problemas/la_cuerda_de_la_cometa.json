@@ -1,0 +1,38 @@
+{
+  "semana": 10,
+  "tipo": "problema",
+  "archivo": "prob-La cuerda de la cometa.pdf",
+  "id": "la_cuerda_de_la_cometa",
+  "titulo": "La cuerda de la cometa",
+  "tema": "Programación Dinámica",
+  "dificultad": 4,
+  "enunciado": "Un matemático, un ingeniero y un economista se quedaron una tarde a cargo del hijo menor de un amigo común. Para intentar mantener al chico entretenido, decidieron ayudarle a fabricar una cometa. Tras buscar por la casa, encontraron multitud de cordeles de diferentes longitudes y calidades. Por mucho que buscaron, sin embargo, les resultó imposible encontrar unas tijeras infantiles y prefirieron no utilizar las de la cocina. Dedicaron un rato a medir todos los cordeles y apuntaron concienzudamente sus longitudes. El muchacho, que estaba muy espabilado para su corta edad, pensó en pasar un buen rato a costa de sus tíos adoptivos y les dijo que quería que su cometa tuviera una cuerda de una longitud específica, y no admitiría ninguna otra. Al no tener tijeras, tendrían que dedicar gran parte de la tarde a intentar averiguar si podrían juntar varios de los cordeles encontrados para sumar exactamente la longitud pedida. Durante ese tiempo, planeaba, se iría a ver la tele, que era lo que realmente estaba deseando hacer. El matemático se emocionó con el inesperado reto que aparecía ante a sus ojos. Es más, mostrando una euforia que los demás estaban lejos de compartir, gritó “¡Esto es muy interesante! De hecho me pregunto ¿de cuántas formas diferentes podríamos formar la cuerda de ese tamaño?”. Al ingeniero, que entendió inmediatamente las intenciones del pequeño diablillo, no le hizo gracia la propuesta. “No nos vengas con monsergas ni preguntas retóricas, que te conocemos.” — — “Lo importante es buscar cómo hacerlo con el mínimo número de cordeles, para acabar de unirlos lo antes posible, que esta tarde hay partido.” “¡¿Pero es que aún no conocéis suficiente al padre del muchacho?!” —inmediatamente el economista — “Da igual cuántos nudos necesitemos, y cuánto tardemos. Lo importante es que la cometa salga lo más barata posible, o no nos invitará a cervezas cuando vuelva.” Y tenía razón; junto a cada cordel encontrado, todavía se podía ver la etiqueta con su precio.",
+  "entrada": "La entrada consta de una serie de casos de prueba. Para cada uno, aparece el número N (entre 1 y 1.000) de cordeles y la longitud L de la cuerda de la cometa a formar (entre 1 y 1.000). A continuación aparecen N líneas con la descripción de cada cordel: su longitud y su coste (todos ellos números entre 1 y 1.000).",
+  "salida": "Para cada caso de prueba, si es posible formar la cuerda deseada, se escribirá SI seguido de las respuestas a las preguntas del matemático, el ingeniero y el economista: número total de maneras de conseguir esa cuerda, mínimo número posible de cuerdas a utilizar, y mínimo coste necesario. Se garantiza que ninguno de esos números será mayor de 1018. Si no es posible formar la cuerda se escribirá, simplemente, NO.",
+  "restricciones": "N entre 1 y 1.000, L entre 1 y 1.000, longitudes y costes entre 1 y 1.000.",
+  "ejemplo": {
+    "input": "4 50\n10 25\n20 15\n30 40\n40 75\n3 10\n1 30\n2 60\n3 90\n3 2\n1 10\n1 10\n1 10",
+    "output": "SI 2 2 55\nNO\nSI 3 2 20"
+  },
+  "tags": ["Programación Dinámica", "Combinatoria", "Optimización", "Problema de la mochila", "Coste mínimo"],
+  "como_reconocerlo": "Problemas que requieren combinar elementos para alcanzar un objetivo específico con restricciones de coste o cantidad.",
+  "idea_clave": "Utilizar programación dinámica para calcular combinaciones de cordeles que sumen una longitud específica minimizando el coste y la cantidad.",
+  "estrategia": [
+    "Definir una tabla de programación dinámica para almacenar soluciones parciales.",
+    "Iterar sobre cada cordel y actualizar la tabla considerando su longitud y coste.",
+    "Calcular el número de formas, el mínimo número de cordeles y el coste mínimo para cada longitud posible.",
+    "Verificar si es posible formar la longitud deseada y extraer las respuestas requeridas."
+  ],
+  "plantilla_codigo": "int main() {\n    int N, L;\n    while (cin >> N >> L) {\n        vector<pair<int, int>> cordeles(N);\n        for (int i = 0; i < N; ++i) {\n            cin >> cordeles[i].first >> cordeles[i].second;\n        }\n        // Inicializar estructuras de DP\n        // Implementar DP para calcular formas, mínimo número y coste\n        // Imprimir resultado\n    }\n    return 0;\n}",
+  "pistas": [
+    "Considera usar una tabla de DP donde cada entrada representa la mejor solución para una longitud específica.",
+    "Piensa en cómo actualizar la tabla de DP al considerar cada nuevo cordel, teniendo en cuenta tanto la longitud como el coste."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza programación dinámica para explorar todas las combinaciones posibles de cordeles que sumen la longitud deseada. Se optimiza para encontrar el mínimo número de cordeles y el coste mínimo. La complejidad es manejable debido a las restricciones de tamaño del problema.",
+  "errores_comunes": [
+    "No considerar todas las combinaciones posibles de cordeles.",
+    "Olvidar actualizar correctamente la tabla de DP para cada cordel.",
+    "Confundir el cálculo del número de formas con el mínimo número de cordeles."
+  ]
+}

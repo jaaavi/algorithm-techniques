@@ -1,0 +1,37 @@
+{
+  "semana": 4,
+  "tipo": "problema",
+  "archivo": "prob-Los amigos de mis amigos son mis amigos.pdf",
+  "id": "los_amigos_de_mis_amigos_son_mis_amigos",
+  "titulo": "Los amigos de mis amigos son mis amigos",
+  "tema": "Grafos No Dirigidos",
+  "dificultad": 3,
+  "enunciado": "En esta ciudad vive una serie de personas, y sabemos que algunas de ellas son amigas entre sí. De acuerdo con el refrán que dice “Los amigos de mis amigos son mis amigos”, sabemos que si A y B son amigos y B y C son amigos, entonces también son amigos A y C. Tu misión consiste en contar las personas en el grupo de amigos más grande.",
+  "entrada": "La entrada consta de varios casos de prueba. La primera línea contiene un número que indica el número de casos de prueba que vendrán a continuación. La primera línea de cada caso contiene dos números: el número N de personas que viven en la ciudad (1 ≤N ≤20.000) y el número M de pares de personas que se conoce que son amigas (0 ≤M ≤200.000). A continuación aparecen M líneas cada una con dos enteros A y B (1 ≤A,B ≤N; A ≠B) que indican que A y B son amigos.",
+  "salida": "Para cada caso de prueba se escribirá una línea con el número de personas en el grupo de amigos más grande.",
+  "restricciones": "1 ≤ N ≤ 20.000, 0 ≤ M ≤ 200.000, 1 ≤ A, B ≤ N; A ≠ B",
+  "ejemplo": {
+    "input": "2\n3 2\n1 2\n2 3\n10 10\n1 2\n3 1\n3 4\n5 4\n3 5\n4 6\n5 2\n7 10\n9 10\n8 9",
+    "output": "3\n6"
+  },
+  "tags": ["grafos", "componentes conexas", "amigos", "conectividad"],
+  "como_reconocerlo": "Problema que involucra encontrar el tamaño de la componente conexa más grande en un grafo no dirigido.",
+  "idea_clave": "Utilizar una estructura de Union-Find para encontrar componentes conexas.",
+  "estrategia": [
+    "Inicializar una estructura Union-Find para N personas.",
+    "Para cada par de amigos, unir sus componentes.",
+    "Calcular el tamaño de cada componente y devolver el máximo."
+  ],
+  "plantilla_codigo": "class UnionFind {\npublic:\n    UnionFind(int n) {\n        // Inicializar estructuras\n    }\n    int find(int p) {\n        // Encontrar raíz\n    }\n    void unite(int p, int q) {\n        // Unir componentes\n    }\n    int maxSize() {\n        // Devolver tamaño máximo\n    }\n};\n\nint main() {\n    int t;\n    std::cin >> t;\n    while (t--) {\n        int n, m;\n        std::cin >> n >> m;\n        UnionFind uf(n);\n        for (int i = 0; i < m; ++i) {\n            int a, b;\n            std::cin >> a >> b;\n            uf.unite(a - 1, b - 1);\n        }\n        std::cout << uf.maxSize() << std::endl;\n    }\n    return 0;\n}",
+  "pistas": [
+    "Piensa en cómo podrías representar las relaciones de amistad como un grafo.",
+    "Considera usar una estructura de datos que te permita unir conjuntos de manera eficiente."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza una estructura Union-Find para gestionar las conexiones entre personas. Cada vez que se encuentra un par de amigos, se unen sus componentes. Al final, se calcula el tamaño de la componente más grande. La complejidad es casi lineal gracias a la eficiencia de Union-Find.",
+  "errores_comunes": [
+    "No inicializar correctamente la estructura Union-Find.",
+    "Olvidar restar 1 al índice de las personas al usar Union-Find.",
+    "No manejar correctamente múltiples casos de prueba."
+  ]
+}

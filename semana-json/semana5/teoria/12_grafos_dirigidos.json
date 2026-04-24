@@ -1,0 +1,81 @@
+{
+  "semana": 5,
+  "tipo": "teoria",
+  "archivo": "12 Grafos dirigidos.pdf",
+  "titulo": "Grafos Dirigidos",
+  "resumen": "Este tema aborda los grafos dirigidos, también conocidos como digrafos, que consisten en un conjunto de vértices y aristas dirigidas. Se exploran sus aplicaciones, problemas comunes y estructuras de datos asociadas, así como algoritmos de recorrido en profundidad y anchura.",
+  "conceptos_clave": ["grafos dirigidos", "camino dirigido", "ciclo dirigido", "grado de salida", "grado de entrada", "componentes fuertemente conexas"],
+  "secciones": [
+    {
+      "id": "definicion",
+      "titulo": "Grafos dirigidos",
+      "contenido": "Un grafo dirigido, o digrafo, es un conjunto de vértices y un conjunto de aristas dirigidas, que son pares ordenados de vértices. Se pueden definir caminos dirigidos de longitud específica y ciclos dirigidos. El grado de salida de un vértice es el número de aristas que salen de él, mientras que el grado de entrada es el número de aristas que llegan a él.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "aplicaciones",
+      "titulo": "Aplicaciones de grafos dirigidos",
+      "contenido": "Los grafos dirigidos tienen múltiples aplicaciones, como en mapas (intersecciones y calles de sentido único), planificación de tareas (precedencia), web (páginas y enlaces), referencias en artículos (citas), juegos (estados del tablero y movimientos legales), memoria dinámica (objetos y punteros), y orientación a objetos (clases y herencia).",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "problemas",
+      "titulo": "Problemas sobre grafos dirigidos",
+      "contenido": "Se presentan varios problemas relacionados con grafos dirigidos: determinar si existe un camino dirigido entre dos vértices, encontrar el camino más corto, detectar ciclos dirigidos, verificar si un grafo es fuertemente conexo, realizar una ordenación topológica, calcular el cierre transitivo y evaluar la importancia de una página web mediante PageRank.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "tad",
+      "titulo": "TAD de los grafos dirigidos",
+      "contenido": "El TAD de los grafos dirigidos incluye operaciones como crear un grafo vacío, añadir aristas, consultar adyacentes a un vértice, obtener el número de vértices y aristas, y calcular el grafo inverso.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "representacion",
+      "titulo": "Representación de grafos dirigidos",
+      "contenido": "Los grafos dirigidos pueden representarse mediante matrices de adyacencia, listas de adyacentes o listas de aristas. Las listas de adyacentes son preferidas en la práctica debido a que los grafos suelen ser dispersos.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "implementacion",
+      "titulo": "Implementación de grafos dirigidos",
+      "contenido": "Se presenta una implementación en C++ de un grafo dirigido utilizando listas de adyacentes. Incluye métodos para añadir aristas, consultar adyacentes, y calcular el grafo inverso.",
+      "codigo": "using Adys = std::vector<int>;\nclass Digrafo {\nprivate:\nint _V;\nint _A;\nstd::vector<Adys> _ady;\npublic:\nDigrafo(int V) : _V(V), _A(0), _ady(_V) {}\nint V() const { return _V; }\nint A() const { return _A; }\nvoid ponArista(int v, int w) {\nif (v < 0 || v >= _V || w < 0 || w >= _V)\nthrow std::domain_error(\"Vertice inexistente\");\n++_A;\n_ady[v].push_back(w);\n}\nAdys const& ady(int v) const {\nif (v < 0 || v >= _V)\nthrow std::domain_error(\"Vertice inexistente\");\nreturn _ady[v];\n}\nDigrafo inverso() const {\nDigrafo inv(_V);\nfor (int v = 0; v < _V; ++v) {\nfor (int w : _ady[v]) {\ninv.ponArista(w, v);\n}\n}\nreturn inv;\n}\n};",
+      "complejidad": null
+    },
+    {
+      "id": "dfs",
+      "titulo": "Recorrido en profundidad",
+      "contenido": "El recorrido en profundidad (DFS) es un algoritmo para explorar grafos. Se utiliza para determinar si hay un camino dirigido desde un vértice origen a otros vértices. La implementación en C++ utiliza una pila implícita en la recursión para visitar los vértices.",
+      "codigo": "class DFSDirigido {\npublic:\nDFSDirigido(Digrafo const& g, int s) : visit(g.V(), false) {\ndfs(g, s);\n}\nbool alcanzable(int v) const {\nreturn visit[v];\n}\nprivate:\nstd::vector<bool> visit;\nvoid dfs(Digrafo const& g, int v) {\nvisit[v] = true;\nfor (int w : g.ady(v))\nif (!visit[w]) dfs(g, w);\n}\n};",
+      "complejidad": null
+    },
+    {
+      "id": "bfs",
+      "titulo": "Recorrido en anchura",
+      "contenido": "El recorrido en anchura (BFS) es un algoritmo para explorar grafos que utiliza una cola para visitar los vértices en niveles. Es útil para encontrar el camino más corto en términos de número de aristas desde un vértice origen a otros vértices.",
+      "codigo": "class BFSDirigido {\npublic:\nBFSDirigido(Digrafo const& g, int s) : visit(g.V(), false),\nant(g.V()), dist(g.V()), s(s) {\nbfs(g);\n}\nbool hayCamino(int v) const {\nreturn visit[v];\n}\nint distancia(int v) const {\nreturn dist[v];\n}\nCamino camino(int v) const {\nif (!hayCamino(v)) throw std::domain_error(\"No existe camino\");\nCamino cam;\nfor (int x = v; x != s; x = ant[x])\ncam.push_front(x);\ncam.push_front(s);\nreturn cam;\n}\nprivate:\nstd::vector<bool> visit;\nstd::vector<int> ant;\nstd::vector<int> dist;\nint s;\nvoid bfs(Digrafo const& g) {\nstd::queue<int> q;\ndist[s] = 0; visit[s] = true;\nq.push(s);\nwhile (!q.empty()) {\nint v = q.front(); q.pop();\nfor (int w : g.ady(v)) {\nif (!visit[w]) {\nant[w] = v; dist[w] = dist[v] + 1; visit[w] = true;\nq.push(w);\n}\n}\n}\n}\n};",
+      "complejidad": null
+    }
+  ],
+  "complejidades": {
+    "añadir_arista": "1",
+    "comprobar_adyacencia": "1",
+    "recorrer_adyacentes": "grado-sal(v)"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué es un grafo dirigido?", "a": "Un conjunto de vértices y aristas dirigidas, que son pares ordenados de vértices."},
+    {"q": "¿Cuál es la diferencia entre el grado de salida y el grado de entrada de un vértice?", "a": "El grado de salida es el número de aristas que salen del vértice, mientras que el grado de entrada es el número de aristas que llegan a él."},
+    {"q": "¿Qué representa una matriz de adyacencia en un grafo dirigido?", "a": "Una matriz de booleanos V × V donde cada entrada indica la existencia de una arista dirigida entre dos vértices."},
+    {"q": "¿Qué es un recorrido en profundidad (DFS) en grafos dirigidos?", "a": "Un algoritmo para explorar grafos que utiliza una pila implícita en la recursión para visitar los vértices."},
+    {"q": "¿Qué es un recorrido en anchura (BFS) en grafos dirigidos?", "a": "Un algoritmo para explorar grafos que utiliza una cola para visitar los vértices en niveles."}
+  ],
+  "errores_frecuentes": ["Confundir el grado de entrada con el grado de salida.", "No verificar los límites de los vértices al añadir aristas."],
+  "aplicaciones": ["Mapas de carreteras con calles de sentido único", "Planificación de tareas con precedencia", "Estructura de enlaces en la web", "Referencias en artículos académicos", "Estados y movimientos en juegos de tablero", "Gestión de memoria dinámica en programación", "Modelado de herencia en orientación a objetos"]
+}

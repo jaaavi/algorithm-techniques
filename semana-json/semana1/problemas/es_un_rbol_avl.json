@@ -1,0 +1,37 @@
+{
+  "semana": 1,
+  "tipo": "problema",
+  "archivo": "prob-¿Es un árbol AVL?.pdf",
+  "id": "es_un_arbol_avl",
+  "titulo": "¿Es un árbol AVL?",
+  "tema": "AVL",
+  "dificultad": 3,
+  "enunciado": "¿Es un árbol AVL?\nUn árbol AVL (denominado así por las iniciales de los apellidos de sus inventores, Georgii Adelson-Velskii y Yevgeniy Landis) es un árbol binario de búsqueda equilibrado en el sentido de que para todo subárbol se cumple que la diferencia entre las alturas de sus dos hijos es como mucho 1. Además, por ser de búsqueda, también se cumple que el valor almacenado en la raíz de cualquier subárbol es estrictamente mayor que todos los valores en su hijo izquierdo y estrictamente menor que todos los valores en su hijo derecho.\nDe los siguientes árboles (con números enteros como valores) solamente el de la izquierda es AVL. El del medio no lo es porque no está equilibrado y el de la derecha no lo es porque no se cumple la propiedad del orden entre los valores de los nodos.\n2\n1\n3\n4\n1\n3\n2\n4\n4\n1\n3\n2\nDado un árbol binario (con valores ordenables en sus nodos, no necesariamente números enteros), el problema consiste en decidir si es o no un árbol AVL.",
+  "entrada": "Cada caso de prueba ocupa dos líneas. En la primera aparecerá una N si el árbol es de números enteros, o una P si el árbol es de palabras (cadenas de caracteres sin espacios). En la segunda línea aparecerá la descripción de un árbol binario: el árbol vacío se representa mediante el carácter . y un árbol con raíz r, hijo izquierdo izq e hijo derecho der se representa con la cadena (izq r der).",
+  "salida": "Para cada árbol se escribirá SI si el árbol es AVL y NO en caso contrario.",
+  "restricciones": "No especificadas",
+  "ejemplo": {
+    "input": "N\n((. 1 .) 2 (. 3 (. 4 .)))\nN\n(. 1 ((. 2 .) 3 (. 4 .)))\nP\n((. raton .) cabra (. perro (. gato .)))\nP\n((. dos .) tres (. uno .))",
+    "output": "SI\nNO\nNO\nSI"
+  },
+  "tags": ["AVL", "árbol binario", "equilibrio", "búsqueda", "orden"],
+  "como_reconocerlo": "Problemas que requieren verificar propiedades de equilibrio y orden en árboles binarios.",
+  "idea_clave": "Verificar que para cada nodo la diferencia de alturas de sus subárboles es como mucho 1 y que se cumple la propiedad de búsqueda binaria.",
+  "estrategia": [
+    "Parsear la representación del árbol.",
+    "Calcular la altura de cada subárbol.",
+    "Verificar la diferencia de alturas para cada nodo.",
+    "Comprobar la propiedad de búsqueda binaria."
+  ],
+  "plantilla_codigo": "bool esAVL(Nodo* raiz) {\n    if (raiz == nullptr) return true;\n    // Calcular altura de subárbol izquierdo\n    // Calcular altura de subárbol derecho\n    // Verificar diferencia de alturas\n    // Comprobar propiedad de búsqueda binaria\n    return esAVL(raiz->izq) && esAVL(raiz->der);\n}",
+  "pistas": [
+    "Recuerda que un árbol AVL debe cumplir dos propiedades: equilibrio y orden.",
+    "Para verificar el equilibrio, calcula la altura de los subárboles y compara."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo verifica que cada nodo cumple con las propiedades de un árbol AVL: equilibrio en las alturas de los subárboles y la propiedad de búsqueda binaria. La complejidad es O(n) ya que cada nodo se visita una vez.",
+  "errores_comunes": [
+    "No calcular correctamente la altura de los subárboles.",
+    "Olvidar verificar la propiedad de búsqueda binaria."
+  ]
+}

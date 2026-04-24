@@ -1,0 +1,38 @@
+{
+  "semana": 10,
+  "tipo": "problema",
+  "archivo": "prob-Esquivando las obras en los cruces.pdf",
+  "id": "esquivando_las_obras_en_los_cruces",
+  "titulo": "Esquivando las obras en los cruces",
+  "tema": "Programación Dinámica",
+  "dificultad": 3,
+  "enunciado": "Cuadracity es un lugar muy agradable para pasear. O lo era…En esta ciudad las calles van de norte a sur o de este a oeste, dividiendo la ciudad en manzanas cuadradas regulares. En todas las intersecciones hay pasos de peatones que los vehículos respetan escrupulosamente. Pero las próximas elecciones están a la vuelta de la esquina y el Ayuntamiento ha decidido arreglar de repente muchas de estas intersecciones, por lo que hay engorrosas obras en muchas de ellas. Supón que te encuentras en la esquina noroeste de la ciudad y quieres ir a la estación de tren, que se encuentra en la esquina sureste, sin caminar más de lo imprescindible y evitando las intersecciones donde se están realizando obras, ya que hay polvo, mucho ruido y suponen un retraso extra. ¿De cuántas formas distintas puedes realizar este recorrido satisfaciendo ambas restricciones? Por ejemplo, la siguiente figura ilustra el caso de una ciudad con cuatro calles este-oeste y cinco calles norte-sur. Hay tres intersecciones marcadas con obras. El recorrido desde la esquina noroeste a la estación de tren requiere atravesar 3 + 4 = 7 manzanas, y hay cuatro formas distintas de hacerlo que evitan las obras.",
+  "entrada": "La entrada está formada por una serie de casos de prueba. Cada caso comienza con una línea con dos números: el número N de calles este-oeste y el número M de calles norte-sur (1 ≤N, M ≤50). Las siguientes N líneas contienen cada una M caracteres, que describen lo que ocurre en cada intersección. El carácter ‘.’ significa que la intersección está libre de obras mientras que el carácter ‘X’ indica que la intersección está siendo remodelada. Las esquinas noroeste y sureste no tienen nunca obras.",
+  "salida": "Para cada caso de prueba se escribirá una línea con el número de caminos distintos que van de la esquina noroeste a la esquina sureste sin ser más largos de lo imprescindible (si hay N× M calles, el camino más corto recorre (𝑁−1) + (𝑀−1) manzanas) y sin pasar por obras. Ese número será siempre menor que 109.",
+  "restricciones": "1 ≤ N, M ≤ 50",
+  "ejemplo": {
+    "input": "4 5\n.....\n.X...\n..X.X\n.....\n3 5\n.X...\n...X.\nXXX..",
+    "output": "4\n0"
+  },
+  "tags": ["Programación Dinámica", "Caminos en grafos", "Evitación de obstáculos", "Contar caminos", "Matrices"],
+  "como_reconocerlo": "Problemas que requieren contar caminos en una cuadrícula evitando obstáculos.",
+  "idea_clave": "Usar programación dinámica para contar caminos válidos acumulando resultados parciales.",
+  "estrategia": [
+    "Inicializar una matriz de DP con ceros.",
+    "Establecer el punto de partida con valor 1.",
+    "Iterar sobre la matriz llenando cada celda con la suma de los caminos desde la celda superior y la celda izquierda, si no hay obras.",
+    "El valor en la celda de destino es el número de caminos válidos."
+  ],
+  "plantilla_codigo": "int contarCaminos(int N, int M, vector<string>& ciudad) {\n    vector<vector<int>> dp(N, vector<int>(M, 0));\n    dp[0][0] = 1; // Punto de partida\n    for (int i = 0; i < N; ++i) {\n        for (int j = 0; j < M; ++j) {\n            if (ciudad[i][j] == 'X') continue; // Saltar obras\n            if (i > 0) dp[i][j] += dp[i-1][j];\n            if (j > 0) dp[i][j] += dp[i][j-1];\n        }\n    }\n    return dp[N-1][M-1]; // Número de caminos al destino\n}",
+  "pistas": [
+    "Considera cómo se pueden acumular caminos válidos desde el inicio hasta cada intersección.",
+    "Piensa en cómo evitar las intersecciones con obras al calcular los caminos."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza una matriz de programación dinámica para acumular el número de caminos válidos hacia cada intersección, evitando aquellas con obras. La complejidad es O(N*M) ya que se itera sobre cada celda de la matriz una vez.",
+  "errores_comunes": [
+    "No inicializar correctamente la matriz de DP.",
+    "Olvidar considerar las restricciones de las obras al acumular caminos.",
+    "Confundir las dimensiones de la matriz al iterar."
+  ]
+}

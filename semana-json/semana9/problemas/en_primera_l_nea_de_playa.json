@@ -1,0 +1,36 @@
+{
+  "semana": 9,
+  "tipo": "problema",
+  "archivo": "prob-¡En primera línea de playa!.pdf",
+  "id": "en_primera_linea_de_playa",
+  "titulo": "¡En primera línea de playa!",
+  "tema": "Greedy II",
+  "dificultad": 3,
+  "enunciado": "¡En primera línea de playa!\nYa nadie se cree, cuando un apartamento veraniego es anunciado con un gran ¡En primera línea de playa!, que vaya a ser cierto. Por eso, los dueños de varios edificios de apartamentos (paralelos a la playa pero no en primera línea) han decidido construir pasadizos subterráneos (perpendiculares a la playa) que conecten todos los edificios con la arena. Así creen que los clientes estarán más satisfechos.\nComo construir estos pasadizos no es barato, primero quieren saber cuántos túneles como mínimo serían necesarios. Por ejemplo, para la configuración de edificios de la figura (donde se han omitido los edificios en primera línea) son necesarios 4 túneles.",
+  "entrada": "La entrada consta de una serie de casos de prueba. Cada uno comienza con una línea con el número N de edificios (1 ≤N ≤100.000). A continuación aparecen N líneas cada una con dos enteros que representan el extremo más occidental (Wi) y el más oriental (Ei) de cada edificio, con Wi < Ei, medidos en metros desde el extremo más occidental de la playa. Todas estas medidas son números enteros entre 0 y 10^9. La entrada terminará con un caso sin edificios, que no debe procesarse.",
+  "salida": "Para cada caso de prueba se escribirá una línea con el mínimo número de pasadizos que es necesario construir. Los pasadizos deben ser de 1 metro de ancho y para ser útiles a un edificio deben estar completamente debajo de él cuando lo atraviesan.",
+  "restricciones": "1 ≤ N ≤ 100.000, 0 ≤ Wi, Ei ≤ 10^9",
+  "ejemplo": {
+    "input": "4\n1 4\n6 15\n2 10\n12 20\n2\n1 4\n4 8\n2\n1 4\n3 8\n0",
+    "output": "2\n2\n1"
+  },
+  "tags": ["Greedy", "Intervalos", "Optimización", "Pasadizos", "Construcción"],
+  "como_reconocerlo": "Problemas que requieren encontrar el número mínimo de elementos para cubrir un conjunto de intervalos.",
+  "idea_clave": "Utilizar un enfoque greedy para cubrir los intervalos con el menor número de pasadizos posibles.",
+  "estrategia": [
+    "Ordenar los edificios por su extremo oriental.",
+    "Iterar sobre los edificios y colocar un pasadizo en el extremo oriental del edificio actual si no está cubierto.",
+    "Asegurarse de que cada pasadizo cubre todos los edificios que se solapan con su posición."
+  ],
+  "plantilla_codigo": "int main() {\n    int N;\n    while (cin >> N && N != 0) {\n        vector<pair<int, int>> edificios(N);\n        for (int i = 0; i < N; ++i) {\n            cin >> edificios[i].first >> edificios[i].second;\n        }\n        // Ordenar edificios por el extremo oriental\n        sort(edificios.begin(), edificios.end(), [](const pair<int, int>& a, const pair<int, int>& b) {\n            return a.second < b.second;\n        });\n        int pasadizos = 0;\n        int ultimo_cubierto = -1;\n        for (const auto& edificio : edificios) {\n            if (edificio.first > ultimo_cubierto) {\n                // Colocar un nuevo pasadizo\n                ++pasadizos;\n                ultimo_cubierto = edificio.second;\n            }\n        }\n        cout << pasadizos << endl;\n    }\n    return 0;\n}",
+  "pistas": [
+    "Piensa en cómo puedes cubrir todos los intervalos con el menor número de puntos.",
+    "Ordenar los intervalos puede ayudarte a decidir dónde colocar los pasadizos."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo ordena los edificios por su extremo oriental y coloca un pasadizo en el extremo oriental del primer edificio no cubierto. Esto asegura que se minimiza el número de pasadizos necesarios, ya que cada pasadizo cubre tantos edificios como sea posible. La complejidad es O(N log N) debido a la ordenación.",
+  "errores_comunes": [
+    "No ordenar los edificios antes de procesarlos.",
+    "Colocar pasadizos en posiciones que no cubren todos los edificios posibles."
+  ]
+}

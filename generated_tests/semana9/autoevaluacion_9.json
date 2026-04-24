@@ -1,0 +1,166 @@
+[
+  {
+    "id": "semana9_autoevaluacion_q001",
+    "semana": 9,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces II",
+    "pregunta": "¿Cuál de las siguientes afirmaciones sobre el coste en tiempo de la estrategia voraz para resolver un problema en el que queremos maximizar el beneficio de n tareas de igual duración con plazo fijo, es correcta?",
+    "opciones": {
+      "a": "O(n log n)",
+      "b": "O(n²)",
+      "c": "O(n)",
+      "d": "Ninguna de las anteriores."
+    },
+    "correcta": "a",
+    "explicacion": "La respuesta correcta es: O(n log n)",
+    "fuente": "Cuestionario de autoevaluación (semana 9)_ Revisión del intento - .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana9_autoevaluacion_q002",
+    "semana": 9,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces II",
+    "pregunta": "Queremos planificar un conjunto de tareas para ejecutarlas en un único procesador de forma que se minimice su tiempo medio de estancia en el sistema (espera más ejecución). Si estas tareas son 4 y tienen tiempos de ejecución 21, 14, 29 y 17, ¿cuál es el menor tiempo medio que podemos conseguir con una planificación adecuada?",
+    "opciones": {
+      "a": "89/2",
+      "b": "178",
+      "c": "29/4",
+      "d": "81"
+    },
+    "correcta": "a",
+    "explicacion": "La solución es 89/2 (planificando las tareas de menor a mayor tiempo de ejecución).",
+    "fuente": "Cuestionario de autoevaluación (semana 9)_ Revisión del intento - .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana9_autoevaluacion_q003",
+    "semana": 9,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces II",
+    "pregunta": "Queremos planificar un conjunto de tareas para ejecutarlas en un único procesador de forma que se minimice su tiempo medio de estancia en el sistema (espera más ejecución). Si estas tareas son 6 y tienen tiempos de ejecución 22, 27, 13, 26, 29 y 17, ¿en qué orden ejecutarías esas tareas para minimizar el tiempo medio? Escribe los tiempos de las tareas en el orden en el que se ejecutarán.",
+    "opciones": {
+      "a": "",
+      "b": ""
+    },
+    "correcta": "a",
+    "explicacion": "La planificación adecuada es la secuencia de tareas ordenada por tiempos de menor a mayor (es decir, 13, 17, 22, 26, 27 y por último 29). El tiempo medio es entonces 206/3.",
+    "fuente": "Cuestionario de autoevaluación (semana 9)_ Revisión del intento - .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana9_autoevaluacion_q004",
+    "semana": 9,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces II",
+    "pregunta": "¿Cuál de las siguientes afirmaciones sobre el coste en espacio adicional de la estrategia voraz para resolver un problema en el que queremos maximizar el beneficio de n tareas de igual duración con plazo fijo, es correcta?",
+    "opciones": {
+      "a": "O(n log n)",
+      "b": "O(n²)",
+      "c": "O(n)",
+      "d": "Ninguna de las anteriores."
+    },
+    "correcta": "c",
+    "explicacion": "La respuesta correcta es: O(n)",
+    "fuente": "Cuestionario de autoevaluación (semana 9)_ Revisión del intento - .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana9_autoevaluacion_q005",
+    "semana": 9,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces II",
+    "pregunta": "Para demostrar que una estrategia voraz es correcta y obtiene una solución óptima solo se puede aplicar el método de reducción de diferencias.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. El método de reducción de diferencias es una forma de demostrarlo. Otra forma de demostrar la optimalidad de la estrategia voraz es ver que cualquier otra solución que no siga la estrategia voraz se puede mejorar.",
+    "fuente": "Cuestionario de autoevaluación (semana 9)_ Revisión del intento - .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana9_autoevaluacion_q006",
+    "semana": 9,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces II",
+    "pregunta": "Las tareas indicadas en la tabla siguiente tienen una duración de una unidad de tiempo, se han de completar en el plazo indicado en la segunda columna y reportan el beneficio indicado en la tercera. No se pueden realizar dos tareas simultáneamente y no es necesario planificarlas todas. ¿Cuál es el mayor beneficio que se puede obtener con ellas?",
+    "opciones": {
+      "a": "",
+      "b": ""
+    },
+    "correcta": "a",
+    "explicacion": "El máximo beneficio posible es 29 (realizando las tareas 5, 1, 3).",
+    "fuente": "Cuestionario de autoevaluación (semana 9)_ Revisión del intento - .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana9_autoevaluacion_q007",
+    "semana": 9,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces II",
+    "pregunta": "El algoritmo voraz que resuelve el problema de la planificación de tareas de igual duración con plazo fijo maximizando beneficios considera las tareas:",
+    "opciones": {
+      "a": "No hay estrategia voraz que resuelva este problema.",
+      "b": "de menor a mayor plazo de finalización.",
+      "c": "de mayor a menor beneficio.",
+      "d": "de mayor a menor beneficio dividido entre los días que quedan para cumplirse el plazo de finalización."
+    },
+    "correcta": "c",
+    "explicacion": "Se puede demostrar por el método de reducción de diferencias que la estrategia que selecciona las tareas de mayor a menor beneficio, comprobando su compatibilidad con las ya seleccionadas, conduce a la solución óptima.",
+    "fuente": "Cuestionario de autoevaluación (semana 9)_ Revisión del intento - .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana9_autoevaluacion_q008",
+    "semana": 9,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces II",
+    "pregunta": "Hemos intentado resolver un problema, P, con un algoritmo que aplica estrategia voraz, pero al intentar demostrar que esa estrategia es correcta aplicando el método de reducción de diferencias, llegamos a probar que la solución voraz puede ser peor que una solución óptima. ¿Qué podemos afirmar al respecto?",
+    "opciones": {
+      "a": "El problema P no se puede resolver con una estrategia voraz.",
+      "b": "No sabemos si el problema P se puede resolver con una estrategia voraz o no.",
+      "c": "Nuestra estrategia voraz es incorrecta.",
+      "d": "La estrategia voraz no se puede demostrar con el método de reducción de diferencias, habría que usar otra técnica de demostración."
+    },
+    "correcta": "b",
+    "explicacion": "Las respuestas correctas son: No sabemos si el problema P se puede resolver con una estrategia voraz o no., Nuestra estrategia voraz es incorrecta.",
+    "fuente": "Cuestionario de autoevaluación (semana 9)_ Revisión del intento - .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana9_autoevaluacion_q009",
+    "semana": 9,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces II",
+    "pregunta": "En el taller Fernández se acumulan los coches a arreglar y, lo peor, es que la política de la empresa es que solo se recibe el pago por la reparación si se entrega el coche antes de una fecha determinada (¡a quién se le ocurriría!). Esa fecha depende del cliente que ha llevado el coche, el beneficio que se obtiene por cada reparación depende del modelo del coche y, finalmente, el tiempo de reparación depende de la avería (no siempre este tiempo es el mismo, por lo tanto). Por cada uno de males, en el taller solo trabaja su dueño: Alonso Fernández. Asumiendo que Fernández no es capaz de reparar y entregar en plazo todos los coches, ¿puedes ayudarle a decidir si existe una estrategia voraz (y en tal caso cuál) para maximizar su beneficio?",
+    "opciones": {
+      "a": "No existe una estrategia voraz correcta para este problema",
+      "b": "Ordenamos los coches de mayor a menor según lo que se tarde en reparar y elegimos cada coche que se compatible con las elecciones anteriores",
+      "c": "Ordenamos los coches de menor a mayor según lo que se tarde en reparar y elegimos cada coche que se compatible con las elecciones anteriores",
+      "d": "Ninguna de las anteriores."
+    },
+    "correcta": "a",
+    "explicacion": "Falso. La respuesta correcta es: No existe una estrategia voraz correcta para este problema",
+    "fuente": "Cuestionario de autoevaluación (semana 9)_ Revisión del intento - .png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana9_autoevaluacion_q010",
+    "semana": 9,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces II",
+    "pregunta": "¿Cuáles de estas características debe cumplir un algoritmo voraz?",
+    "opciones": {
+      "a": "En cada paso, la elección del siguiente elemento es única.",
+      "b": "En cada paso, cada decisión tomada es inamovible.",
+      "c": "En cada paso, la elección debe ser la mejor posible.",
+      "d": "La solución óptima debe ser única."
+    },
+    "correcta": "b",
+    "explicacion": "Las respuestas correctas son: En cada paso, cada decisión tomada es inamovible., En cada paso, la elección debe ser la mejor posible.",
+    "fuente": "Cuestionario de autoevaluación (semana 9)_ Revisión del intento - .png",
+    "revision_manual": false
+  }
+]

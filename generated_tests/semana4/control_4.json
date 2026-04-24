@@ -1,0 +1,168 @@
+[
+  {
+    "id": "semana4_control_q001",
+    "semana": 4,
+    "tipo": "control",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "En un grafo no dirigido, para encontrar el camino más corto (con menos aristas) entre dos vértices se utiliza",
+    "opciones": {
+      "a": "búsqueda en profundidad.",
+      "b": "ni búsqueda en profundidad ni en anchura.",
+      "c": "búsqueda en anchura.",
+      "d": "tanto búsqueda en profundidad como en anchura."
+    },
+    "correcta": "c",
+    "explicacion": "La búsqueda en anchura, al ir recorriendo los vértices por distancias crecientes desde el origen, garantiza que encuentra el camino con menos aristas.",
+    "fuente": "Cuestionario de control (semana 4)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_control_q002",
+    "semana": 4,
+    "tipo": "control",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "Si el grafo está representado mediante una matriz de adyacencia y el método adj(v) devuelve una lista con los vértices adyacentes a v, ¿cuál es la complejidad del siguiente algoritmo que calcula el número de aristas del grafo si este tiene V vértices y A aristas? Grafo grafo(V); int aristas = 0; for (int v = 0; v < V; ++v) aristas += grafo.adj(v).size(); cout << aristas/2 << '\\n';",
+    "opciones": {
+      "a": "O(V^2)",
+      "b": "O(V)",
+      "c": "O(V*A)",
+      "d": "O(V^4)"
+    },
+    "correcta": "a",
+    "explicacion": "La operación para calcular los adyacentes a un vértice tiene coste en O(V) (aunque después de la lista solamente queramos saber su longitud). Y esta operación se repite para cada vértice. El coste total está en O(V^2).",
+    "fuente": "Cuestionario de control (semana 4)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_control_q003",
+    "semana": 4,
+    "tipo": "control",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "Queremos representar en un grafo todos los habitantes de un pueblo de tal forma que haya una arista entre dos personas si son parientes de cualquier grado. Además, cuando nos pregunten si dos personas son parientes queremos responder muy rápidamente. ¿Cuál sería la representación más conveniente para el grafo?",
+    "opciones": {
+      "a": "Listas de adyacencia.",
+      "b": "Matriz de adyacencia."
+    },
+    "correcta": "b",
+    "explicacion": "Si queremos responder muy rápidamente a la pregunta de si dos personas son parientes, es decir, si existe una arista entre dos vértices, necesitamos una matriz de adyacencia donde esta operación tiene coste constante en lugar de lineal sobre el número de aristas.",
+    "fuente": "Cuestionario de control (semana 4)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_control_q004",
+    "semana": 4,
+    "tipo": "control",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "¿En qué orden se visitarían los vértices de este grafo si realizamos un recorrido en profundidad desde el vértice 5? Escribe los identificadores de los vértices separados por espacios en el orden en que son visitados. Supón que los vértices en las listas de adyacentes están ordenados de menor a mayor.",
+    "opciones": {
+      "a": "5 1 0 3 4 2",
+      "b": "5 0 1 3 4 2",
+      "c": "5 1 3 0 4 2",
+      "d": "5 0 3 1 4 2"
+    },
+    "correcta": "b",
+    "explicacion": "Los vértices se recorren en este orden: 5 0 1 3 4 2.",
+    "fuente": "Cuestionario de control (semana 4)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_control_q005",
+    "semana": 4,
+    "tipo": "control",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "¿Qué complejidad tendría un algoritmo para calcular el grado de cada uno de los vértices de un grafo no dirigido representado mediante listas de adyacentes si el grafo tiene V vértices y A aristas?",
+    "opciones": {
+      "a": "O(V)",
+      "b": "O(V + A)",
+      "c": "O(V^2)",
+      "d": "O(V*A)"
+    },
+    "correcta": "b",
+    "explicacion": "Calcular el grado de un vértice tiene coste en O(1) (los adyacentes están ya almacenados en una lista, y solamente necesitamos la longitud de la lista, no recorrerla). Y esta operación se repite para cada vértice. El coste total está en O(V).",
+    "fuente": "Cuestionario de control (semana 4)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_control_q006",
+    "semana": 4,
+    "tipo": "control",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "¿Cuántos árboles tiene un bosque (grafo cuyas componentes conexas son todas árboles libres) de 20 vértices y 6 aristas?",
+    "opciones": {
+      "a": "14",
+      "b": "13",
+      "c": "18",
+      "d": "No se puede saber."
+    },
+    "correcta": "a",
+    "explicacion": "Al saber que las componentes conexas son árboles libres, es decir, no tienen ciclos, si vamos añadiendo las aristas una a una, cada arista nueva reduce en 1 el número de árboles (conecta dos árboles). Por tanto, con 20 vértices y 6 aristas tenemos (20 - 6 =) 14 árboles libres en el bosque.",
+    "fuente": "Cuestionario de control (semana 4)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_control_q007",
+    "semana": 4,
+    "tipo": "control",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "¿Cuál es el coste de añadir una arista en un grafo no dirigido con V vértices y A aristas, representado mediante una matriz de adyacencia?",
+    "opciones": {
+      "a": "O(V)",
+      "b": "O(1)",
+      "c": "O(V^2)",
+      "d": "O(V + A)"
+    },
+    "correcta": "b",
+    "explicacion": "Para añadir la arista u -- v basta con cambiar dos posiciones de la matriz (d[u][v] y d[v][u]) a cierto.",
+    "fuente": "Cuestionario de control (semana 4)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_control_q008",
+    "semana": 4,
+    "tipo": "control",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "¿Cuáles son posibles recorridos en anchura de este grafo comenzando el recorrido en el vértice 0? No sabemos en qué orden aparecen los adyacentes en cada lista de adyacentes.",
+    "opciones": {
+      "a": "0 1 3 5 4 2",
+      "b": "0 1 5 2 3 4",
+      "c": "0 5 3 1 4 2",
+      "d": "0 3 5 1 2 4"
+    },
+    "correcta": "c",
+    "explicacion": "Las respuestas correctas son: 0 5 3 1 4 2, 0 3 5 1 2 4",
+    "fuente": "Cuestionario de control (semana 4)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_control_q009",
+    "semana": 4,
+    "tipo": "control",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "Si en una búsqueda en profundidad sobre un grafo no dirigido G se desmarcase el vértice v al salir de la llamada recursiva dfs(v), ¿cuáles de las siguientes afirmaciones serían ciertas?",
+    "opciones": {
+      "a": "La búsqueda podría no terminar.",
+      "b": "Un mismo vértice podría visitarse más de una vez."
+    },
+    "correcta": "b",
+    "explicacion": "La respuesta correcta es: Un mismo vértice podría visitarse más de una vez.",
+    "fuente": "Cuestionario de control (semana 4)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_control_q010",
+    "semana": 4,
+    "tipo": "control",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "El coste de la operación que averigua si dos vértices son adyacentes en un grafo no dirigido con V vértices y A aristas, cuando se utiliza la representación mediante listas de adyacentes es del orden de:",
+    "opciones": {
+      "a": "O(V)",
+      "b": "O(V log V)",
+      "c": "O(V^2)",
+      "d": "O(log V)"
+    },
+    "correcta": "a",
+    "explicacion": "Para saber si los vértices u y v son adyacentes hay que recorrer la lista de adyacentes al vértice u buscando a v o al revés. La longitud de esas listas está acotada por el número de vértices (si no hay aristas repetidas).",
+    "fuente": "Cuestionario de control (semana 4)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  }
+]

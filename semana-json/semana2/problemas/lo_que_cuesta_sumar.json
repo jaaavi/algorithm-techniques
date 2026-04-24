@@ -1,0 +1,39 @@
+{
+  "semana": 2,
+  "tipo": "problema",
+  "archivo": "prob-Lo que cuesta sumar.pdf",
+  "id": "lo_que_cuesta_sumar",
+  "titulo": "Lo que cuesta sumar",
+  "tema": "Heaps",
+  "dificultad": 3,
+  "enunciado": "Johnny Calculín sabe sumar números mentalmente a gran velocidad, pero el esfuerzo que le supone realizar una suma depende del valor de los sumandos. En concreto, sumar a más b le supone un esfuerzo igual a a + b (independientemente de los valores concretos de a y b). Sencillo. Cuando tiene que sumar más de dos números la cosa se complica, ya que el orden en que va realizando las sumas afecta al esfuerzo total empleado. Por ejemplo, si tiene que sumar 1, 2 y 3, puede sumar 1 + 2 con un esfuerzo igual a 3, y después sumar 3 + 3 con un esfuerzo igual a 6, lo que supone un esfuerzo total igual a 9. En cambio, si suma primero 2 + 3 con un esfuerzo igual a 5 y después 5 + 1 con un esfuerzo igual a 6, el esfuerzo total asciende a 11. Obviamente el resultado de la suma es siempre 6, por las propiedades conmutativa y asociativa de la suma. Johnny se está preparando para un concurso de sumas y quiere averiguar cómo debería ir sumando los números para necesitar el mínimo esfuerzo. ¿Puedes ayudarle?",
+  "entrada": "La entrada está compuesta por diversos casos de prueba, ocupando cada uno de ellos dos líneas: la primera línea contiene un entero N (entre 1 y 100.000) que representa el número de sumandos, y la segunda contiene esos N sumandos, números enteros entre 1 y 1.000.000. La entrada termina con un caso donde N es 0 que no debe procesarse.",
+  "salida": "Para cada caso de prueba se debe escribir una línea con el esfuerzo mínimo necesario para sumar los números de la entrada.",
+  "restricciones": "1 <= N <= 100,000; 1 <= sumandos <= 1,000,000",
+  "ejemplo": {
+    "input": "3\n1 2 3\n4\n3 1 4 2\n4\n30 40 50 60\n1\n5\n0",
+    "output": "9\n19\n360\n0"
+  },
+  "tags": ["Heaps", "Greedy", "Minimización", "Sumas"],
+  "como_reconocerlo": "Problema que requiere minimizar el costo de operaciones repetitivas, donde el costo depende de los operandos.",
+  "idea_clave": "Utilizar una estructura de datos que permita acceder rápidamente a los elementos más pequeños para minimizar el esfuerzo de suma.",
+  "estrategia": [
+    "Insertar todos los números en un heap de mínimos.",
+    "Extraer los dos números más pequeños del heap.",
+    "Sumarlos y acumular el esfuerzo.",
+    "Insertar el resultado de la suma de nuevo en el heap.",
+    "Repetir hasta que solo quede un número en el heap."
+  ],
+  "plantilla_codigo": "int calcularEsfuerzoMinimo(vector<int>& sumandos) {\n    priority_queue<int, vector<int>, greater<int>> minHeap;\n    // Insertar todos los sumandos en el heap\n    for (int num : sumandos) {\n        minHeap.push(num);\n    }\n    int esfuerzoTotal = 0;\n    // Mientras haya más de un elemento en el heap\n    while (minHeap.size() > 1) {\n        // Extraer los dos menores\n        int a = minHeap.top(); minHeap.pop();\n        int b = minHeap.top(); minHeap.pop();\n        // Calcular el esfuerzo y acumular\n        int esfuerzo = a + b;\n        esfuerzoTotal += esfuerzo;\n        // Insertar la suma de nuevo en el heap\n        minHeap.push(esfuerzo);\n    }\n    return esfuerzoTotal;\n}",
+  "pistas": [
+    "Considera cómo podrías usar una estructura de datos que siempre te dé acceso al menor elemento.",
+    "Piensa en cómo podrías reducir el problema a una serie de operaciones binarias que minimicen el costo total."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza un heap de mínimos para siempre sumar los dos números más pequeños disponibles, minimizando así el esfuerzo acumulado. La complejidad es O(N log N) debido a las operaciones de inserción y extracción del heap.",
+  "errores_comunes": [
+    "No usar un heap y tratar de implementar una solución con ordenación, lo cual puede ser menos eficiente.",
+    "Olvidar acumular el esfuerzo total correctamente.",
+    "No manejar correctamente el caso base donde N es 1."
+  ]
+}

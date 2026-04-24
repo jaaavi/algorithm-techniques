@@ -1,0 +1,168 @@
+[
+  {
+    "id": "semana7_autoevaluacion_q001",
+    "semana": 7,
+    "tipo": "autoevaluacion",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Supón que ejecutamos el algoritmo de Dijkstra sobre este grafo utilizando como origen el vértice 0. ¿Cuál es el vértice anterior a 2 en su camino mínimo?",
+    "opciones": {
+      "a": "3",
+      "b": "Ninguno, porque no es alcanzable desde el origen.",
+      "c": "4",
+      "d": "1"
+    },
+    "correcta": "1",
+    "explicacion": "El camino mínimo del vértice 0 al vértice 2 es 0 → 3 → 1 → 2. El penúltimo vértice es el 1.",
+    "fuente": "Cuestionario de autoevaluación (semana 7)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_autoevaluacion_q002",
+    "semana": 7,
+    "tipo": "autoevaluacion",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "En el algoritmo de Dijkstra con un grafo con V vértices, ¿cuántas veces se invocan a lo sumo las operaciones de insertar y borrar el mínimo de la cola por cada vértice?",
+    "opciones": {
+      "a": "V",
+      "b": "1",
+      "c": "0",
+      "d": "2"
+    },
+    "correcta": "1",
+    "explicacion": "Cada vértice se inserta y se elimina de la cola como máximo 1 vez. Mientras está en la cola su prioridad puede cambiar varias veces.",
+    "fuente": "Cuestionario de autoevaluación (semana 7)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_autoevaluacion_q003",
+    "semana": 7,
+    "tipo": "autoevaluacion",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Sea G un grafo dirigido con todos los valores de las aristas positivos. Si el valor de todas las aristas se multiplica por la misma cantidad positiva, los caminos más cortos de un vértice dado a todos los demás no cambian y sus valores quedan multiplicados por dicha cantidad.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. Lo demostramos por reducción al absurdo. Llamemos C a la cantidad por la que se multiplican las aristas. Dado un vértice v, llamemos o al valor de los caminos mínimos (podrá haber varios) desde el origen a v en el grafo original. Esos caminos tienen coste C*o en el grafo multiplicado. Si en el grafo multiplicado existiese un camino mínimo desde el origen a v distinto, y por tanto con menor valor, de todos los existentes en el grafo original, sacando factor común necesariamente ese valor debería ser C*o, siendo mu el valor de ese mismo camino en el grafo original. Para que C*mu sea menor que C*o ha de ser mu < o lo cual es imposible porque o era el valor de los caminos mínimo en el grafo original.",
+    "fuente": "Cuestionario de autoevaluación (semana 7)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_autoevaluacion_q004",
+    "semana": 7,
+    "tipo": "autoevaluacion",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "El algoritmo de Dijkstra se puede utilizar para calcular el camino más corto entre todos los pares de vértices de un grafo de V vértices y A aristas con coste:",
+    "opciones": {
+      "a": "O(V^2 * log V)",
+      "b": "O(V^2 + A * log V)",
+      "c": "O(V * A * log V)",
+      "d": "O(A * log^2 V)"
+    },
+    "correcta": "c",
+    "explicacion": "Tendríamos que ejecutar el algoritmo de Dijkstra V veces, con cada vértice como origen. El coste total estaría en O(V * A * log V).",
+    "fuente": "Cuestionario de autoevaluación (semana 7)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_autoevaluacion_q005",
+    "semana": 7,
+    "tipo": "autoevaluacion",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Supón que ejecutamos el algoritmo de Dijkstra sobre este grafo utilizando como origen el vértice 0. ¿En qué orden se va fijando el coste del camino mínimo al resto de vértices?",
+    "opciones": {
+      "a": "1, 2, 4, 3",
+      "b": "3, 4, 1, 2",
+      "c": "3, 1, 2, 4",
+      "d": "1, 2, 3, 4"
+    },
+    "correcta": "b",
+    "explicacion": "El coste del camino mínimo queda fijado cuando el vértice sale de la cola de prioridad, y los vértices van saliendo de la cola por orden creciente de costes. El orden en el que salen es 3, 4, 1, 2.",
+    "fuente": "Cuestionario de autoevaluación (semana 7)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_autoevaluacion_q006",
+    "semana": 7,
+    "tipo": "autoevaluacion",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "En el algoritmo de Dijkstra con un grafo con V vértices y A aristas, ¿cuántas veces se invocan como mínimo las operaciones insertar y borrar el mínimo de la cola por cada vértice?",
+    "opciones": {
+      "a": "V",
+      "b": "2",
+      "c": "0",
+      "d": "1"
+    },
+    "correcta": "c",
+    "explicacion": "Los vértices no alcanzables desde el origen no se insertan nunca en la cola de prioridad.",
+    "fuente": "Cuestionario de autoevaluación (semana 7)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_autoevaluacion_q007",
+    "semana": 7,
+    "tipo": "autoevaluacion",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Supón que ejecutamos el algoritmo de Dijkstra sobre este grafo utilizando como origen el vértice 0. ¿Cuál es el vértice anterior a 2 en su camino mínimo?",
+    "opciones": {
+      "a": "Ninguno, porque no es alcanzable desde el origen.",
+      "b": "4",
+      "c": "3",
+      "d": "1"
+    },
+    "correcta": "a",
+    "explicacion": "El vértice 2 no es alcanzable desde el origen 0.",
+    "fuente": "Cuestionario de autoevaluación (semana 7)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_autoevaluacion_q008",
+    "semana": 7,
+    "tipo": "autoevaluacion",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Supón que ejecutamos el algoritmo de Dijkstra sobre este grafo utilizando como origen el vértice 0. ¿Cuántas veces cambia la prioridad del vértice 3 una vez insertado en la cola?",
+    "opciones": {
+      "a": "0",
+      "b": "1",
+      "c": "3",
+      "d": "2"
+    },
+    "correcta": "d",
+    "explicacion": "El vértice 3 se inserta en la cola cuando se relaja con las aristas que salen del vértice 0, con prioridad 6. Después cambia a 5 cuando se relaja con las aristas que salen del vértice 1. Y después vuelve a cambiar, a 4, cuando se relaja con las aristas que salen del vértice 2.",
+    "fuente": "Cuestionario de autoevaluación (semana 7)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_autoevaluacion_q009",
+    "semana": 7,
+    "tipo": "autoevaluacion",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Supón que ejecutamos el algoritmo de Dijkstra sobre este grafo utilizando como origen el vértice 0. El vértice anterior al vértice 4 en su camino mínimo desde el origen es el vértice 3.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Aunque hay un camino de coste mínimo entre el origen y el vértice 4 que tiene como penúltimo vértice al 3, el algoritmo de Dijkstra solamente cambia la información al relajar cuando encuentra un camino de coste estrictamente menor. El coste 7 al vértice 4 se establece cuando se relaja con las aristas que salen del vértice 0, por lo que el anterior es el vértice 0.",
+    "fuente": "Cuestionario de autoevaluación (semana 7)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_autoevaluacion_q010",
+    "semana": 7,
+    "tipo": "autoevaluacion",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "En el algoritmo de Dijkstra con un grafo de V vértices y A aristas en el que se pueden alcanzar todos los vértices desde el origen, ¿cuál es el orden de complejidad del número total de veces que se realiza la operación que decrece la prioridad de un elemento de la cola?",
+    "opciones": {
+      "a": "O(A)",
+      "b": "O(V)",
+      "c": "O(A)",
+      "d": "O(V log V)"
+    },
+    "correcta": "a",
+    "explicacion": "La operación para decrecer la prioridad se realiza a lo sumo una vez por cada invocación a la función que relaja una arista. Puesto que dicha función se invoca con todas las aristas del grafo, la operación de decrecer la prioridad se invoca del orden de A veces.",
+    "fuente": "Cuestionario de autoevaluación (semana 7)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  }
+]

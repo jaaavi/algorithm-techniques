@@ -1,0 +1,51 @@
+{
+  "semana": 5,
+  "tipo": "teoria",
+  "archivo": "13 La máquina calculadora.pdf",
+  "titulo": "La máquina calculadora",
+  "resumen": "El tema aborda la construcción de una máquina calculadora que utiliza un grafo dirigido para modelar el problema de transformar un número en otro mediante operaciones específicas. Se utiliza un recorrido en anchura para encontrar la solución óptima.",
+  "conceptos_clave": ["grafos dirigidos", "recorrido en anchura", "implementación ad hoc", "modelado de problemas"],
+  "secciones": [
+    {
+      "id": "introduccion",
+      "titulo": "La máquina calculadora",
+      "contenido": "Javier ha construido una máquina para su hijo Luis que permite calcular. La máquina se configura con un número inicial y el objetivo es alcanzar otro número dado pulsando los botones el menor número de veces posible.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "modelado",
+      "titulo": "Modelado",
+      "contenido": "El problema se modela mediante un grafo dirigido donde los vértices representan números y los adyacentes son los números obtenibles mediante tres operaciones específicas.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "solucion",
+      "titulo": "Solución",
+      "contenido": "Se realiza un recorrido en anchura en el grafo comenzando por el número origen. El grafo es implícito y se genera a medida que se recorre. El recorrido puede detenerse al alcanzar el número destino. La implementación es ad hoc.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "implementacion",
+      "titulo": "Implementación",
+      "contenido": "Se define una función para calcular los adyacentes de un vértice mediante tres operaciones: sumar uno, multiplicar por dos y dividir por tres. Se implementa un algoritmo de búsqueda en anchura para encontrar el camino más corto desde el número origen al destino.",
+      "codigo": "const int MAX = 10000;\nconst int INF = 1000000000; // ∞\nint adyacente(int v, int i) {\nswitch (i) {\ncase 0: return (v + 1) % MAX; // + 1\ncase 1: return (v * 2) % MAX; // * 2\ncase 2: return v / 3; \n// / 3\n}\n}\n\nint bfs(int origen, int destino) {\nif (origen == destino) return 0;\nvector<int> distancia(MAX, INF);\ndistancia[origen] = 0;\nqueue<int> cola; cola.push(origen);\nwhile (!cola.empty()) {\nint v = cola.front(); cola.pop();\nfor (int i = 0; i < 3; ++i) {\nint w = adyacente(v,i);\nif (distancia[w] == INF) {\ndistancia[w] = distancia[v] + 1;\nif (w == destino) return distancia[w];\nelse cola.push(w);\n}\n}\n}\n}\n\nbool resuelveCaso() {\nint origen, destino;\ncin >> origen >> destino;\nif (!cin) return false;\ncout << bfs(origen, destino) << \"\\n\";\nreturn true;\n}",
+      "complejidad": null
+    }
+  ],
+  "complejidades": {
+    "bfs": "O(V + E)"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué representa cada vértice en el grafo del problema de la máquina calculadora?", "a": "Cada vértice representa un número."},
+    {"q": "¿Qué operaciones se pueden realizar en la máquina calculadora?", "a": "Sumar uno, multiplicar por dos y dividir por tres."},
+    {"q": "¿Qué técnica se utiliza para encontrar la solución en el grafo?", "a": "Recorrido en anchura (BFS)."},
+    {"q": "¿Cómo se detiene el recorrido en el grafo?", "a": "Se detiene al alcanzar el número destino."},
+    {"q": "¿Qué tipo de grafo se utiliza en el problema de la máquina calculadora?", "a": "Un grafo dirigido."}
+  ],
+  "errores_frecuentes": ["No considerar el grafo como implícito y tratar de generarlo completamente antes de recorrerlo.", "Olvidar detener el recorrido en anchura al alcanzar el número destino."],
+  "aplicaciones": ["Optimización de rutas en problemas de transformación de estados, como en juegos o sistemas de control."]
+}

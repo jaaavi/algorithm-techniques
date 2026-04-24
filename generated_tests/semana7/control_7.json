@@ -1,0 +1,168 @@
+[
+  {
+    "id": "semana7_control_q001",
+    "semana": 7,
+    "tipo": "control",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Supón que ejecutamos el algoritmo de Dijkstra sobre este grafo utilizando como origen el vértice 0. ¿Cuántas veces cambia la prioridad del vértice 2 una vez insertado en la cola?",
+    "opciones": {
+      "a": "2",
+      "b": "0",
+      "c": "3",
+      "d": "1"
+    },
+    "correcta": "a",
+    "explicacion": "El vértice 2 se inserta en la cola cuando se relaja con las aristas que salen del vértice 3, con prioridad 14. Después cambia a 11 cuando se relaja con las aristas que salen del vértice 4. Y después vuelve a cambiar, a 9, cuando se relaja con las aristas que salen del vértice 1.",
+    "fuente": "Cuestionario de control (semana 7)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_control_q002",
+    "semana": 7,
+    "tipo": "control",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Sea G un grafo dirigido con valores positivos en las aristas y u → v una arista del grafo. Si el camino más corto de s a t tiene un coste de 56 y el camino más corto de s a u vale 75, ¿qué afirmación es cierta?",
+    "opciones": {
+      "a": "valor(u → v) ≥ 19",
+      "b": "valor(u → v) < 19",
+      "c": "valor(v → u) > 19",
+      "d": "valor(v → u) ≥ 19"
+    },
+    "correcta": "d",
+    "explicacion": "Si el valor de la arista fuera menor que 19 (= 75 − 56), entonces la arista podría utilizarse para relajar y encontrar un camino de coste menor a 0, lo cual contradiría las afirmaciones del enunciado. Cualquier otro valor sí es compatible con dichas afirmaciones.",
+    "fuente": "Cuestionario de control (semana 7)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_control_q003",
+    "semana": 7,
+    "tipo": "control",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Al aplicar el algoritmo de Dijkstra sobre un digrafo valorado G = (V,A) de costes no negativos con al menos una arista, ¿cuáles de las siguientes expresiones acotan durante todo el algoritmo el tamaño de la cola de prioridad de vértices pendientes?",
+    "opciones": {
+      "a": "|V| − 1",
+      "b": "|V|",
+      "c": "|A|",
+      "d": "|V| − 1"
+    },
+    "correcta": "b",
+    "explicacion": "El algoritmo de Dijkstra almacena en la cola de prioridad los vértices del grafo que ya han sido alcanzados pero cuya distancia aún no es definitiva. Inicialmente, el único elemento de la cola es el vértice inicial, que ya no estará en las siguientes iteraciones. En adelante por tanto habrá como mucho |V| − 1 elementos en la cola. Por otro lado, para que un elemento se haya insertado en la cola ha tenido que visitarse una arista que lo uniese con un vértice ya visitado, por lo que no puede haber más de |A| elementos en la cola. No es cierto que |A| − 1 acote el tamaño de la cola como muestra el siguiente grafo donde 0 es el vértice origen.",
+    "fuente": "Cuestionario de control (semana 7)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_control_q004",
+    "semana": 7,
+    "tipo": "control",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Sea G un grafo dirigido con todos los valores de las aristas iguales. Podemos calcular de manera más eficiente el camino más corto entre un origen y un destino utilizando",
+    "opciones": {
+      "a": "Búsqueda en anchura (BFS).",
+      "b": "Búsqueda en profundidad (DFS).",
+      "c": "El algoritmo de Dijkstra.",
+      "d": "No se puede utilizar ni BFS ni Dijkstra."
+    },
+    "correcta": "a",
+    "explicacion": "Si los costes de las aristas son todos iguales, el camino más corto es el que menos aristas utiliza. El coste en tiempo del algoritmo de Dijkstra está en O(|A| * log|V|), mientras que el algoritmo BFS tiene un coste en tiempo en O(|A| + |V|). Por lo tanto, la forma más eficiente de encontrar estos caminos es utilizando búsqueda en anchura (BFS).",
+    "fuente": "Cuestionario de control (semana 7)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_control_q005",
+    "semana": 7,
+    "tipo": "control",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Supón que ejecutamos el algoritmo de Dijkstra sobre este grafo utilizando como origen el vértice 0. ¿Cuál es el vértice anterior a 3 en su camino mínimo?",
+    "opciones": {
+      "a": "5",
+      "b": "2",
+      "c": "1",
+      "d": "3"
+    },
+    "correcta": "b",
+    "explicacion": "El camino mínimo del vértice 0 al vértice 3 es 0 → 1 → 2 → 3. El penúltimo vértice es el 2.",
+    "fuente": "Cuestionario de control (semana 7)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_control_q006",
+    "semana": 7,
+    "tipo": "control",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Sea G un grafo conexo no dirigido con todos los valores de las aristas distintos y positivos. Si el valor de todas las aristas se incrementa en la misma cantidad, ¿cuáles de las siguientes afirmaciones son ciertas? P: El ARM de G no cambia (aunque sí su valor). Q: El camino más corto entre cada par de vértices no cambia (aunque sí su valor).",
+    "opciones": {
+      "a": "Solo P es cierta.",
+      "b": "Solo Q es cierta.",
+      "c": "Ni P ni Q son ciertas.",
+      "d": "Tanto P como Q son ciertas."
+    },
+    "correcta": "a",
+    "explicacion": "Si el valor de todas las aristas se incrementa en la misma cantidad, quedan ordenadas por valor de la misma manera, y el algoritmo de Kruskal las trataría en el mismo orden, seleccionándolas o rechazándolas de igual forma. Sin embargo, los caminos más cortos no tienen por qué mantenerse. Por ejemplo, en este grafo si el valor de todas las aristas se incrementa en 4, el camino más corto entre el vértice 0 y el vértice 2 cambia.",
+    "fuente": "Cuestionario de control (semana 7)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_control_q007",
+    "semana": 7,
+    "tipo": "control",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Supón que ejecutamos el algoritmo de Dijkstra sobre este grafo utilizando como origen el vértice 0. ¿En qué orden se va fijando el coste del camino mínimo al resto de vértices?",
+    "opciones": {
+      "a": "1, 2, 5, 4, 3",
+      "b": "1, 2, 3, 4, 5",
+      "c": "0, 1, 2, 5, 3, 4",
+      "d": "1, 4, 2, 5, 3"
+    },
+    "correcta": "a",
+    "explicacion": "El coste del camino mínimo queda fijado cuando el vértice sale de la cola de prioridad, y los vértices van saliendo de la cola por orden creciente de costes. El orden en el que salen es 1, 2, 5, 3, 4.",
+    "fuente": "Cuestionario de control (semana 7)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_control_q008",
+    "semana": 7,
+    "tipo": "control",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "El algoritmo de Dijkstra no se puede utilizar para calcular el camino más corto de un vértice a todos los demás en un grafo no dirigido no valorado, siendo el camino más corto en este tipo de grafos el de menor número de aristas.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Puede utilizarse de la siguiente manera: el grafo no dirigido se convierte en dirigido colocando aristas en ambos sentidos y con valor 1 en todas sus aristas.",
+    "fuente": "Cuestionario de control (semana 7)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_control_q009",
+    "semana": 7,
+    "tipo": "control",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Si en un grafo dirigido todos los valores de las aristas son distintos, hay un único camino mínimo entre cada par de vértices.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. En este grafo existen caminos de coste mínimo entre el vértice 0 y el vértice 2, aunque los costes de todas las aristas son distintos.",
+    "fuente": "Cuestionario de control (semana 7)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana7_control_q010",
+    "semana": 7,
+    "tipo": "control",
+    "tema": "Caminos Mínimos (Dijkstra)",
+    "pregunta": "Los grafos con aristas de valores negativos:",
+    "opciones": {
+      "a": "Tienen caminos de coste mínimo entre cada par de vértices si a lo sumo hay dos aristas con valor negativo.",
+      "b": "Tienen caminos de coste mínimo entre cada par de vértices si solo hay una arista con valor negativo.",
+      "c": "Tienen caminos de coste mínimo entre cada par de vértices si no contienen ciclos de coste negativo.",
+      "d": "No tienen caminos de coste mínimo entre cada par de vértices."
+    },
+    "correcta": "c",
+    "explicacion": "El algoritmo de Bellman-Ford resuelve el problema de encontrar los caminos mínimos desde un vértice origen a todos los demás si desde ese vértice no se puede alcanzar ningún ciclo de coste negativo, con coste en O(V*A).",
+    "fuente": "Cuestionario de control (semana 7)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  }
+]

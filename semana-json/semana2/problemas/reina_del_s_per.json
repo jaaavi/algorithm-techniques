@@ -1,0 +1,37 @@
+{
+  "semana": 2,
+  "tipo": "problema",
+  "archivo": "prob-Reina del súper.pdf",
+  "id": "reina_del_super",
+  "titulo": "Reina del súper",
+  "tema": "Heaps",
+  "dificultad": 3,
+  "enunciado": "Hace tiempo, Ismael se enamoró perdidamente de una cajera del supermercado. No se cansa de espiarla entre la sección de ofertas y menaje del hogar. Tiene la tarjeta echando humo, porque aunque tenga la nevera llena, todas las tardes baja a comprar cualquier cosa con tal de volver a verla. Y da igual cuánta gente haya; él siempre se pone a esperar en la fila de su caja. Pero al llegar hoy al súper se ha llevado una desagradable sorpresa. Al cerebrito de turno que gestiona el supermercado le ha dado por instaurar la “fila única”. Ahora en lugar de haber filas independientes para cada caja, hay una única fila para todas y cuando una caja se queda vacía, el primero que ocupa la fila va a ella. El gerente del súper seguramente piense que ahora los clientes quedarán más satisfechos con el servicio proporcionado porque saben que nunca esperarán de más, pero a Ismael le han destrozado la vida. Ya no tiene la garantía de que le atienda su reina del súper particular cuando le toca pagar. Solo le queda una alternativa. Cuando se aproxima a la fila única, puede estimar cuánto tardará cada cliente en pasar por la caja en base a la cantidad de productos en el carrito y averiguar entonces en qué caja le tocará para ver si es la de su amada o no.",
+  "entrada": "La entrada estará compuesta por distintos casos de prueba, cada uno de ellos representando el estado del supermercado uno de los días en los que Ismael va a comprar. Cada caso de prueba consta de dos líneas. La primera contiene el número N de cajas abiertas en ese momento (1 ≤N ≤250.000) y el número C de clientes esperando (1 ≤N ≤500.000). A continuación viene una línea con C números positivos que indican el número de segundos que tardará cada cliente en ser atendido (no más de 1.000). El primer número se corresponde con el tiempo de la primera persona de la fila única. Al último caso de prueba le sigue uno con 0 cajas y 0 clientes que no debe procesarse.",
+  "salida": "Para cada caso de prueba se escribirá una línea con el número de la caja en la que será atendido Ismael si se coloca detrás de los C clientes esperando. Ten en cuenta que las cajas están numeradas de la 1 a la N y que en caso de quedar dos cajas libres a la vez, el primer cliente irá a la caja con menor número.",
+  "restricciones": "1 ≤ N ≤ 250.000, 1 ≤ C ≤ 500.000, tiempo de atención por cliente no más de 1.000",
+  "ejemplo": {
+    "input": "2 2\n10 5\n5 10\n0 0",
+    "output": "2\n1\n3"
+  },
+  "tags": ["Heaps", "Simulación", "Colas de prioridad", "Fila única", "Cajas registradoras"],
+  "como_reconocerlo": "Problemas que involucran la distribución de tareas entre recursos limitados, optimizando el tiempo de espera.",
+  "idea_clave": "Usar un heap para simular la distribución de clientes a las cajas, manteniendo siempre la caja que se libera primero en la cima.",
+  "estrategia": [
+    "Inicializar un heap con el tiempo de atención inicial de cada caja.",
+    "Para cada cliente en la fila, extraer la caja que se libera primero del heap.",
+    "Sumar el tiempo de atención del cliente a esa caja y volver a insertar en el heap.",
+    "Al final, determinar en qué caja será atendido Ismael."
+  ],
+  "plantilla_codigo": "```cpp\n#include <iostream>\n#include <queue>\n#include <vector>\n\nusing namespace std;\n\nint main() {\n    int N, C;\n    while (cin >> N >> C, N || C) {\n        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> cajas;\n        for (int i = 1; i <= N; ++i) {\n            cajas.push({0, i}); // tiempo inicial 0, caja i\n        }\n        for (int i = 0; i < C; ++i) {\n            int tiempo;\n            cin >> tiempo;\n            auto caja = cajas.top(); cajas.pop();\n            caja.first += tiempo;\n            cajas.push(caja);\n        }\n        cout << cajas.top().second << endl;\n    }\n    return 0;\n}\n```",
+  "pistas": [
+    "Piensa en cómo podrías usar una estructura de datos que siempre te dé el elemento más pequeño.",
+    "Considera cómo podrías simular el proceso de asignación de clientes a cajas usando un heap."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza un heap para mantener un seguimiento de qué caja se liberará primero. Cada vez que un cliente es atendido, se actualiza el tiempo de la caja correspondiente y se vuelve a insertar en el heap. Esto asegura que siempre se elige la caja que se libera más pronto, optimizando el tiempo de espera.",
+  "errores_comunes": [
+    "No actualizar correctamente el tiempo de la caja después de atender a un cliente.",
+    "No manejar correctamente el caso de múltiples cajas liberándose al mismo tiempo."
+  ]
+}

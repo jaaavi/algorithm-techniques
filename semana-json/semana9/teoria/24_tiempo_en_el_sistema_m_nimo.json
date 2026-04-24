@@ -1,0 +1,58 @@
+{
+  "semana": 9,
+  "tipo": "teoria",
+  "archivo": "24 Tiempo en el sistema mínimo.pdf",
+  "titulo": "Tiempo en el sistema mínimo",
+  "resumen": "Este tema aborda la minimización del tiempo medio de estancia de tareas en un sistema secuencial de un único procesador. Se busca una planificación óptima de las tareas para reducir el tiempo total de ejecución, utilizando una estrategia voraz.",
+  "conceptos_clave": ["Tiempo en el sistema", "Planificación óptima", "Estrategia voraz", "Minimización del tiempo medio"],
+  "secciones": [
+    {
+      "id": "introduccion",
+      "titulo": "Introducción",
+      "contenido": "Tenemos n tareas, cada una con un tiempo de ejecución ti, que deben ser ejecutadas secuencialmente por un único procesador. El objetivo es minimizar el tiempo medio de estancia de una tarea en el sistema, es decir, el tiempo desde el inicio del proceso hasta que la tarea termina.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "definicion-tiempo-sistema",
+      "titulo": "Definición de Tiempo en el Sistema",
+      "contenido": "Ti es el tiempo en el sistema de la tarea i, que incluye su tiempo de ejecución ti y los tiempos de ejecución de las tareas anteriores. El problema se reduce a minimizar el tiempo total, ya que n es fijo.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "ejemplo",
+      "titulo": "Ejemplo",
+      "contenido": "Se presentan diferentes órdenes de ejecución de tareas: (1, 2, 3), (1, 3, 2) y (3, 1, 2), para ilustrar cómo el orden afecta al tiempo total en el sistema.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "planificacion-optima",
+      "titulo": "Planificación Óptima",
+      "contenido": "La planificación óptima se logra atendiendo las tareas en orden creciente de tiempo de ejecución. Esto minimiza el tiempo total en el sistema.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "demostracion-optimalidad",
+      "titulo": "Demostración de Optimalidad",
+      "contenido": "Se demuestra que cualquier solución que no siga la estrategia voraz puede mejorarse. Si una solución no está ordenada de forma no decreciente, se puede intercambiar tareas para reducir el tiempo total.",
+      "codigo": null,
+      "complejidad": null
+    }
+  ],
+  "complejidades": {
+    "minimizar-tiempo-total": "O(n log n)"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué es el tiempo en el sistema de una tarea?", "a": "Es la suma de su tiempo de ejecución y los tiempos de ejecución de las tareas anteriores."},
+    {"q": "¿Cuál es el objetivo al planificar tareas en un sistema secuencial?", "a": "Minimizar el tiempo medio de estancia de las tareas en el sistema."},
+    {"q": "¿Cómo se logra la planificación óptima de tareas?", "a": "Atendiendo las tareas en orden creciente de tiempo de ejecución."},
+    {"q": "¿Qué se puede hacer si una solución no sigue la estrategia voraz?", "a": "Se puede mejorar intercambiando tareas para reducir el tiempo total."},
+    {"q": "¿Por qué es importante el orden de ejecución de las tareas?", "a": "Porque afecta directamente al tiempo total en el sistema."}
+  ],
+  "errores_frecuentes": ["No ordenar las tareas por tiempo de ejecución creciente.", "No considerar el impacto del orden de ejecución en el tiempo total."],
+  "aplicaciones": ["Planificación de procesos en sistemas operativos", "Optimización de tareas en sistemas de producción"]
+}

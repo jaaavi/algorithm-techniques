@@ -1,0 +1,158 @@
+[
+  {
+    "id": "semana4_autoevaluacion_q001",
+    "semana": 4,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "Si empleamos listas de adyacentes para implementar un grafo no dirigido se utilizan tantos nodos en las listas de adyacentes como aristas tenga el grafo.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Al ser el grafo no dirigido cada arista da lugar a dos nodos en las listas de adyacentes.",
+    "fuente": "Cuestionario de autoevaluación (semana 4)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_autoevaluacion_q002",
+    "semana": 4,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "En un recorrido en anchura de un grafo desde un vértice origen, ¿cuántas veces se añade como mínimo cada nodo del grafo a la cola? Contesta con un número.",
+    "opciones": {
+      "a": "",
+      "b": ""
+    },
+    "correcta": "",
+    "explicacion": "Los vértices no alcanzables desde el origen no se añaden nunca a la cola.",
+    "fuente": "Cuestionario de autoevaluación (semana 4)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": true
+  },
+  {
+    "id": "semana4_autoevaluacion_q003",
+    "semana": 4,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "¿Qué complejidad tendría un algoritmo para calcular el grado de cada uno de los vértices de un grafo no dirigido representado mediante matriz de adyacencia si el grafo tiene V vértices y A aristas?",
+    "opciones": {
+      "a": "O(V^2 + A)",
+      "b": "O(V)",
+      "c": "O(V + A)",
+      "d": "O(V^2)"
+    },
+    "correcta": "d",
+    "explicacion": "Calcular el grado de un vértice tiene coste en O(V) (hay que recorrer completamente una fila o una columna de la matriz). Y esta operación se repite para cada vértice. El coste total está en O(V^2).",
+    "fuente": "Cuestionario de autoevaluación (semana 4)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_autoevaluacion_q004",
+    "semana": 4,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "¿Cuál es el coste de añadir una arista en un grafo no dirigido con V vértices y A aristas, representado mediante listas de adyacentes?",
+    "opciones": {
+      "a": "O(V + A)",
+      "b": "O(V)",
+      "c": "O(V^2 + A)",
+      "d": "O(1)"
+    },
+    "correcta": "d",
+    "explicacion": "Para añadir la arista u -- v basta con añadir u a la lista de adyacentes de v y v a la lista de adyacentes de u, lo cual se puede hacer en tiempo constante.",
+    "fuente": "Cuestionario de autoevaluación (semana 4)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_autoevaluacion_q005",
+    "semana": 4,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "Si el grafo está representado mediante listas de adyacentes, ¿cuál es la complejidad del siguiente algoritmo que calcula el número de aristas del grafo si este tiene V vértices y A aristas?\n\nGrafo grafo(V);\nint aristas = 0;\nfor (int v = 0; v < V; ++v)\n  for (int u : grafo.ady(v))\n    if (v < u) ++aristas;\ncout << aristas << '\\n';",
+    "opciones": {
+      "a": "O(V + A)",
+      "b": "O(V^2 + A)",
+      "c": "O(V)",
+      "d": "O(V^2)"
+    },
+    "correcta": "a",
+    "explicacion": "El bucle más interno, que se ejecuta para cada vértice v, recorre los adyacentes a este vértice. Por lo que el número total de veces que se ejecuta el cuerpo del bucle interno coincide con el doble del número de aristas, A. Independientemente del número de aristas el bucle externo da V vueltas. El coste total está en O(V + A).",
+    "fuente": "Cuestionario de autoevaluación (semana 4)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_autoevaluacion_q006",
+    "semana": 4,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "¿En qué orden se visitarán los vértices de este grafo si realizamos un recorrido en profundidad desde el vértice 3? Escribe los identificadores de los vértices separados por espacios en el orden en que son visitados. Supón que los vértices en las listas de adyacentes están ordenados de menor a mayor.",
+    "opciones": {
+      "a": "",
+      "b": ""
+    },
+    "correcta": "",
+    "explicacion": "Los vértices se recorren en este orden: 3 0 1 5 2 4.",
+    "fuente": "Cuestionario de autoevaluación (semana 4)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": true
+  },
+  {
+    "id": "semana4_autoevaluacion_q007",
+    "semana": 4,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "¿Cuáles de los siguientes grafos son árboles libres?",
+    "opciones": {
+      "a": "",
+      "b": ""
+    },
+    "correcta": "",
+    "explicacion": "Las respuestas correctas son: b, d.",
+    "fuente": "Cuestionario de autoevaluación (semana 4)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": true
+  },
+  {
+    "id": "semana4_autoevaluacion_q008",
+    "semana": 4,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "En un recorrido en anchura de un grafo, el número máximo de nodos que puede contener la cola en cualquier momento de la ejecución es la longitud del camino más largo (con más aristas) en el grafo.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. En cada momento, la cola tiene algunos vértices de un nivel (los que están a cierta distancia d del origen) y posiblemente algunos del nivel siguiente (los que están a distancia d + 1). Eso no tiene nada que ver con la longitud del camino más largo.",
+    "fuente": "Cuestionario de autoevaluación (semana 4)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_autoevaluacion_q009",
+    "semana": 4,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "¿Estos dos grafos (conexos) son isomorfos?",
+    "opciones": {
+      "a": "Falso.",
+      "b": "Verdadero."
+    },
+    "correcta": "a",
+    "explicacion": "Falso. No existe ninguna biyección entre los vértices de uno y otro grafo que respete las aristas. Por ejemplo, en el grafo de la derecha hay un vértice de grado 4, mientras que en el de la izquierda no hay ninguno.",
+    "fuente": "Cuestionario de autoevaluación (semana 4)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana4_autoevaluacion_q010",
+    "semana": 4,
+    "tipo": "autoevaluacion",
+    "tema": "Grafos No Dirigidos",
+    "pregunta": "¿Cuántas aristas (sin contar autoaristas o aristas repetidas) puede tener como máximo un grafo no dirigido de 9 vértices?",
+    "opciones": {
+      "a": "",
+      "b": ""
+    },
+    "correcta": "",
+    "explicacion": "Puede existir una arista entre cada par de vértices. Si el grafo tiene V vértices, el número máximo de aristas es V * (V - 1) / 2. Con 9 vértices puede haber 36 aristas distintas.",
+    "fuente": "Cuestionario de autoevaluación (semana 4)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": true
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "semana": 5,
+  "tipo": "problema",
+  "archivo": "prob-Juego de Transformación Modular.pdf",
+  "id": "juego_de_transformacion_modular",
+  "titulo": "Juego de Transformación Modular",
+  "tema": "Grafos Dirigidos",
+  "dificultad": 4,
+  "enunciado": "Durante sus trayectos en metro, Alex inventó un juego matemático para combatir el aburrimiento. Lo llamó Transformación Modular, y lo juega simplemente con lápiz y papel. El objetivo del juego es transformar un número inicial en otro número objetivo mediante una serie de operaciones permitidas, todas realizadas bajo aritmética modular. Para jugar, Alex elige:\n• Un número entero positivo M (el módulo).\n• Dos secuencias de N enteros: los factores 𝑎1, 𝑎2, … , 𝑎𝑁 y los sumandos 𝑏1, 𝑏2, … , 𝑏𝑁.\n• Un número de partida S y un número objetivo T.\nEn cada jugada, Alex puede escoger un índice i y transformar su número actual x aplicando la operación: 𝑥←(𝑎𝑖⋅𝑥+ 𝑏𝑖) mod 𝑀.\nAlex quiere saber cuál es el mínimo número de jugadas necesarias para transformar S en T utilizando las operaciones permitidas. Si no hay forma de lograrlo, acepta la derrota.",
+  "entrada": "El programa dará respuesta a una serie de casos de prueba. Cada caso consiste en una primera línea con tres números M, S y T (1 ≤𝑀≤104, 0 ≤𝑆, 𝑇< 𝑀). La segunda línea contiene un entero N (1 ≤𝑁≤100), el número de operaciones disponibles. Luego siguen N líneas, cada una con dos enteros 𝑎𝑖 y 𝑏𝑖 (0 ≤𝑎𝑖, 𝑏𝑖< 104), que definen cada operación posible.",
+  "salida": "Para cada caso de prueba, se escribirá en una línea un único entero: el número mínimo de jugadas necesarias para transformar S en T, o -1 si no es posible.",
+  "restricciones": "1 ≤ M ≤ 104, 0 ≤ S, T < M, 1 ≤ N ≤ 100, 0 ≤ ai, bi < 104",
+  "ejemplo": {
+    "input": "7 2 6\n2\n3 1\n2 2\n5 1 0\n2\n2 1\n3 1\n10 2 1\n1\n2 0",
+    "output": "1\n2\n-1"
+  },
+  "tags": ["grafos dirigidos", "búsqueda en anchura", "aritmética modular", "transformaciones", "mínimo de jugadas"],
+  "como_reconocerlo": "Problemas que involucran transformaciones de un estado inicial a uno final usando operaciones definidas, bajo un contexto de aritmética modular.",
+  "idea_clave": "Modelar el problema como un grafo dirigido donde cada número es un nodo y las operaciones son aristas, luego usar BFS para encontrar el camino más corto.",
+  "estrategia": [
+    "Modelar cada número del 0 al M-1 como un nodo en un grafo.",
+    "Para cada número, aplicar todas las operaciones posibles para determinar las conexiones a otros nodos.",
+    "Usar BFS desde el nodo S para encontrar el camino más corto al nodo T.",
+    "Si se alcanza T, devolver la longitud del camino; si no, devolver -1."
+  ],
+  "plantilla_codigo": "int transformacion_modular(int M, int S, int T, vector<pair<int, int>> operaciones) {\n    // Inicializar estructuras de datos necesarias\n    queue<int> cola;\n    vector<int> distancias(M, -1);\n    \n    // Configurar el estado inicial\n    cola.push(S);\n    distancias[S] = 0;\n    \n    // BFS\n    while (!cola.empty()) {\n        int actual = cola.front();\n        cola.pop();\n        \n        // Aplicar cada operación\n        for (auto [a, b] : operaciones) {\n            int siguiente = (a * actual + b) % M;\n            if (distancias[siguiente] == -1) {\n                distancias[siguiente] = distancias[actual] + 1;\n                cola.push(siguiente);\n            }\n        }\n    }\n    \n    // Devolver el resultado\n    return distancias[T];\n}",
+  "pistas": [
+    "Piensa en cada número como un nodo en un grafo donde las operaciones son aristas.",
+    "Usa un algoritmo de búsqueda en anchura (BFS) para encontrar el camino más corto desde S a T."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo modela el problema como un grafo dirigido donde cada número es un nodo y las operaciones son aristas. Usando BFS, se explora el grafo desde el nodo S para encontrar el camino más corto al nodo T. La complejidad es O(M * N) debido a que cada nodo puede tener hasta N aristas y hay M nodos.",
+  "errores_comunes": [
+    "No considerar correctamente el módulo M en las operaciones.",
+    "No inicializar correctamente las distancias o el estado inicial en BFS.",
+    "Olvidar manejar el caso donde S ya es igual a T desde el inicio."
+  ]
+}

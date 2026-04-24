@@ -1,0 +1,37 @@
+{
+  "semana": 5,
+  "tipo": "problema",
+  "archivo": "prob-El Necronomicón de la informática.pdf",
+  "id": "el_necronomicon_de_la_informatica",
+  "titulo": "El Necronomicón de la informática",
+  "tema": "Grafos Dirigidos",
+  "dificultad": 4,
+  "enunciado": "El Necronomicón es el libro mágico descubierto por el famoso escritor H.P. Lovecraft, cuya lectura podía conducir a la locura e incluso a la muerte. Ahora se ha revelado un nuevo capítulo que no pudo ser descifrado por Lovecraft: la programación oscura. La programación oscura puede producir locura en los informáticos que la practican. Las instrucciones aritméticas se cambian aleatoriamente con otras instrucciones, los saltos condicionales son imprevisibles porque dependen de la voluntad de los muertos malignos, e incluso la memoria dinámica está viva y no necesita ser liberada. Dado un programa oscuro, tu tarea es determinar si terminará o no. Un programa oscuro consta de tres tipos de instrucciones: A, instrucciones aritméticas y de asignación; J, saltos; y C, saltos condicionales. Las instrucciones se numeran secuencialmente, empezando por 1. El programa comienza en la instrucción 1 y termina cuando se llega detrás de la última instrucción. Los saltos tienen la forma J N donde N es el número de la instrucción destino del salto. Y los saltos condicionales tienen la forma C N y al ser ejecutados el programa puede saltar a la instrucción N o continuar con la siguiente instrucción. No podemos predecirlos. Dado un programa oscuro, hay que determinar si siempre termina, o no termina nunca, o a veces sí y a veces no.",
+  "entrada": "La entrada está formada por una serie de casos de prueba. Para cada caso de prueba, la primera línea contiene un número entero, L, que indica el número de instrucciones del programa oscuro (entre 1 y 10.000). A continuación, aparecen L líneas, una para cada instrucción. Cada línea puede contener: A, para las instrucciones aritméticas o de asignación; J N, para instrucciones de salto, donde N es un número natural entre 1 y L; o C N para saltos condicionales, donde N es un número natural entre 1 y L.",
+  "salida": "Para cada caso de prueba el programa escribirá una línea con la palabra SIEMPRE, si el programa siempre termina; NUNCA, si el programa no termina nunca; y A VECES, si el programa puede terminar algunas veces y otras no dependiendo de la ejecución.",
+  "restricciones": "1 <= L <= 10,000",
+  "ejemplo": {
+    "input": "3\nA\nA\nJ 1\n5\nA\nJ 4\nJ 5\nC 3\nA\n4\nA\nA\nC 2\nA",
+    "output": "NUNCA\nSIEMPRE\nA VECES"
+  },
+  "tags": ["Grafos Dirigidos", "Ciclos", "Saltos Condicionales", "Análisis de Terminado"],
+  "como_reconocerlo": "Problemas que involucran determinar la terminación de un programa con saltos condicionales y bucles.",
+  "idea_clave": "Modelar el programa como un grafo dirigido y analizar los ciclos para determinar la terminación.",
+  "estrategia": [
+    "Modelar el programa como un grafo dirigido donde las instrucciones son nodos.",
+    "Identificar ciclos en el grafo que podrían causar no terminación.",
+    "Analizar caminos condicionales para determinar si siempre se puede salir del ciclo."
+  ],
+  "plantilla_codigo": "void analizarProgramaOscuro(int L, vector<string>& instrucciones) {\n    // Crear grafo dirigido a partir de las instrucciones\n    // Identificar ciclos en el grafo\n    // Determinar si el programa siempre termina, nunca termina o a veces termina\n}",
+  "pistas": [
+    "Considera cada instrucción como un nodo en un grafo dirigido.",
+    "Los saltos condicionales pueden crear caminos alternativos; analiza ambos casos."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo modela el programa como un grafo dirigido donde cada instrucción es un nodo. Los saltos y saltos condicionales crean aristas en el grafo. Se busca identificar ciclos que podrían causar que el programa no termine. Si todos los caminos posibles llevan a una terminación, el programa siempre termina. Si hay ciclos inevitables, nunca termina. Si hay caminos condicionales que permiten salir de ciclos, el programa a veces termina.",
+  "errores_comunes": [
+    "No considerar todos los caminos posibles en saltos condicionales.",
+    "No identificar correctamente los ciclos en el grafo.",
+    "Asumir que un ciclo siempre implica no terminación sin considerar caminos alternativos."
+  ]
+}

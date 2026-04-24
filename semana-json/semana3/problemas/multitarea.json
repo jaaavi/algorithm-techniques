@@ -1,0 +1,37 @@
+{
+  "semana": 3,
+  "tipo": "problema",
+  "archivo": "prob-Multitarea.pdf",
+  "id": "multitarea",
+  "titulo": "Multitarea",
+  "tema": "Heapsort/IndexPQ",
+  "dificultad": 3,
+  "enunciado": "Los calendarios o agendas electrónicas controlan nuestra vida diaria. Para personas como yo, que no se nos da bien la multitarea, es importante tener como mucho una tarea planificada para cualquier minuto de nuestra vida. En mi calendario hay dos tipos de tareas: tareas únicas y tareas periódicas. Las tareas únicas tienen un instante de comienzo, c y otro de finalización, f, lo que significa que la tarea me tendrá ocupado durante el intervalo de tiempo [c, f). Las tareas periódicas tienen además de los instantes de comienzo y finalización de su primera aparición, un periodo de repetición. Se supone que estas tareas se repiten para siempre sin fin. Para simplificar las cosas, todos los tiempos se expresan en minutos desde un tiempo inicial 0. Por ejemplo, una tarea periódica con tiempo de inicio 5, tiempo de finalización 8 y periodo de repetición 100 ocurriría en los intervalos de tiempo [5..8), [105..108), [205..208), etc... Tu trabajo consiste en averiguar si mi calendario está libre de conflictos durante un periodo de mi vida. Se considera que dos tareas están en conflicto si y solo si sus intervalos de tiempo se superponen, por ejemplo [2..5) y [4..6) se superponen, pero no [2..8) con [9..10), o [2..8) con [8..10).",
+  "entrada": "La entrada está formada por una serie de casos de prueba, ocupando cada uno de ellos varias líneas. En la primera línea aparecen tres números: N, que representa el número de tareas únicas; M, que representa el número de tareas periódicas; y T, que representa el número de minutos en los que quiero averiguar si hay o no conflictos. A continuación, aparecen N líneas, cada una con los instantes de comienzo y finalización de una tarea única. A estas les siguen M líneas más, cada una con tres números: el instante de comienzo y finalización de la primera aparición de una tarea repetitiva, y el periodo de repetición.",
+  "salida": "Para cada caso de prueba el programa escribirá SI si hay conflictos entre algunas tareas en el periodo de tiempo [0..T), y NO en caso contrario.",
+  "restricciones": "Siempre hay al menos 1 tarea y nunca más de 10.000. Todos los tiempos son números entre 0 y 108. Se garantiza que todas las tareas tardan al menos un minuto y que los intervalos de una misma tarea periódica no solapan entre sí.",
+  "ejemplo": {
+    "input": "2 0 10\n2 5\n4 6\n0 2 100\n1 4 8\n5 7 8\n2 1 10\n8 20\n1 5\n6 7 10",
+    "output": "SI\nNO\nNO"
+  },
+  "tags": ["calendario", "conflictos", "tareas periódicas", "intervalos", "superposición"],
+  "como_reconocerlo": "Problemas que involucran la detección de superposición de intervalos de tiempo.",
+  "idea_clave": "Usar una estructura de datos eficiente para manejar y detectar superposiciones de intervalos.",
+  "estrategia": [
+    "Leer y almacenar las tareas únicas.",
+    "Generar y almacenar las instancias de las tareas periódicas dentro del rango [0..T).",
+    "Ordenar todos los intervalos por tiempo de inicio.",
+    "Usar una estructura de datos para detectar superposiciones mientras se recorren los intervalos ordenados."
+  ],
+  "plantilla_codigo": "struct Tarea {\n    int inicio, fin, periodo;\n    bool esPeriodica;\n};\n\nbool hayConflictos(vector<Tarea>& tareas, int T) {\n    // Implementar la lógica para detectar conflictos\n    return false;\n}\n\nint main() {\n    int N, M, T;\n    while (cin >> N >> M >> T) {\n        vector<Tarea> tareas;\n        // Leer tareas únicas\n        for (int i = 0; i < N; ++i) {\n            int c, f;\n            cin >> c >> f;\n            tareas.push_back({c, f, 0, false});\n        }\n        // Leer tareas periódicas\n        for (int i = 0; i < M; ++i) {\n            int c, f, p;\n            cin >> c >> f >> p;\n            tareas.push_back({c, f, p, true});\n        }\n        if (hayConflictos(tareas, T)) {\n            cout << \"SI\" << endl;\n        } else {\n            cout << \"NO\" << endl;\n        }\n    }\n    return 0;\n}",
+  "pistas": [
+    "Considera cómo manejar las tareas periódicas para que no generen demasiados intervalos.",
+    "Piensa en cómo podrías usar una estructura de datos para mantener los intervalos activos y detectar superposiciones."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo verifica si hay superposición de intervalos de tiempo entre tareas únicas y periódicas. Ordena los intervalos por tiempo de inicio y utiliza una estructura de datos para mantener los intervalos activos, detectando superposiciones en tiempo eficiente. La complejidad está dominada por el ordenamiento y la gestión de intervalos activos.",
+  "errores_comunes": [
+    "No considerar correctamente el periodo de repetición de las tareas periódicas.",
+    "No manejar adecuadamente los límites de los intervalos al verificar superposiciones."
+  ]
+}

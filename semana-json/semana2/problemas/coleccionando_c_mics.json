@@ -1,0 +1,37 @@
+{
+  "semana": 2,
+  "tipo": "problema",
+  "archivo": "prob-Coleccionando cómics.pdf",
+  "id": "coleccionando_comics",
+  "titulo": "Coleccionando cómics",
+  "tema": "Heaps",
+  "dificultad": 3,
+  "enunciado": "El nuevo fascículo de tu serie de cómics favorita está a punto de salir a la venta y todos quieren hacerse con una versión en papel del mismo. Además, los ejemplares vendidos por esta editorial vienen con un número identificador único, por lo que cuanto más bajo sea el número, más codiciado es el ejemplar. En la tienda de cómics en la que sueles comprar tienen una manera muy peculiar de venderlos: colocan todos los ejemplares del nuevo lanzamiento en varias pilas, los clientes se colocan en fila para entrar en la tienda por turno, y el cliente al que le toca el turno solamente puede elegir comprar uno de los ejemplares que se encuentran en la cima de alguna de las pilas. Como no quieres un ejemplar cualquiera, has decidido hacer un poco de trampa y tienes en tu poder los identificadores de todos los ejemplares y sus posiciones dentro de las pilas. Teniendo en cuenta que cada cliente va a comprar el mejor ejemplar que tenga disponible en el momento de entrar a la tienda, tienes que calcular el puesto de la cola de espera que debes ocupar el día del lanzamiento para hacerte con el mejor ejemplar de la tienda (el que tiene un identificador menor de entre todos los disponibles).",
+  "entrada": "La entrada consta de una serie de casos de prueba. Cada caso comienza con una línea que contiene el número N de pilas de cómics (entre 1 y 105). A continuación, aparecerán N líneas con la descripción de cada pila: un número K que indica la cantidad de cómics en esa pila (entre 1 y 100), seguido de K números positivos (entre 1 y 108), los identificadores de los ejemplares, ordenados desde el fondo de esa pila hasta su cima (que aparece a la derecha del todo en la descripción). Para cada caso de prueba, todos los identificadores de ejemplar son distintos, pero no tienen por qué ser consecutivos o comenzar en 1.",
+  "salida": "Para cada caso de prueba se escribirá una línea con la posición (numeradas desde 1) que tienes que ocupar en la cola de espera de la tienda para llevarte el mejor ejemplar.",
+  "restricciones": "N entre 1 y 105, K entre 1 y 100, identificadores entre 1 y 108",
+  "ejemplo": {
+    "input": "2\n5 5 2 3 1 20\n7 9 12 44 13 4 7 8\n3\n3 4 5 6\n2 3 2\n4 11 8 9 7",
+    "output": "6\n1"
+  },
+  "tags": ["heaps", "mínimo", "colas", "pilas", "identificadores"],
+  "como_reconocerlo": "Problemas que requieren seleccionar el mínimo de varios conjuntos ordenados.",
+  "idea_clave": "Usar un heap para mantener los elementos en la cima de las pilas y extraer el mínimo.",
+  "estrategia": [
+    "Inicializar un heap con los elementos en la cima de cada pila.",
+    "Extraer el mínimo del heap para determinar el mejor ejemplar disponible.",
+    "Simular la compra de cómics por los clientes, actualizando el heap.",
+    "Determinar la posición en la cola que permite obtener el mejor ejemplar."
+  ],
+  "plantilla_codigo": "```cpp\n#include <iostream>\n#include <vector>\n#include <queue>\n\nusing namespace std;\n\nint main() {\n    int N;\n    while (cin >> N) {\n        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> heap;\n        vector<vector<int>> pilas(N);\n        for (int i = 0; i < N; ++i) {\n            int K;\n            cin >> K;\n            pilas[i].resize(K);\n            for (int j = 0; j < K; ++j) {\n                cin >> pilas[i][j];\n            }\n            // Insertar el elemento de la cima de la pila en el heap\n        }\n        // Procesar el heap para encontrar la posición en la cola\n    }\n    return 0;\n}\n```",
+  "pistas": [
+    "Considera usar una estructura de datos que te permita extraer el mínimo eficientemente.",
+    "Piensa en cómo podrías simular el proceso de los clientes comprando cómics."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza un heap para mantener los cómics en la cima de cada pila, permitiendo extraer el mínimo de manera eficiente. Esto simula el proceso de los clientes comprando los mejores cómics disponibles. La complejidad es O(N log N) debido a las operaciones de inserción y extracción en el heap.",
+  "errores_comunes": [
+    "No actualizar correctamente el heap después de que un cliente compra un cómic.",
+    "No manejar correctamente el caso en que una pila se queda sin cómics."
+  ]
+}

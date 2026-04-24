@@ -1,0 +1,36 @@
+{
+  "semana": 10,
+  "tipo": "problema",
+  "archivo": "prob-Construyendo dianas.pdf",
+  "id": "construyendo_dianas",
+  "titulo": "Construyendo dianas",
+  "tema": "Programación Dinámica",
+  "dificultad": 3,
+  "enunciado": "Del juego de los dardos hay muchas variantes. Todas consisten en tirar los dardos a una diana dividida en sectores de diferentes colores o que tienen asociada una puntuación distinta y conseguir cierto objetivo. Queremos proponer una variante a la liga de dardos local: conseguir sumar cierto valor a partir de las puntuaciones obtenidas con los dardos pero con el menor número de tiros que sea posible. Por ahora tenemos una serie de dianas a las que hemos asignado puntuaciones diferentes a sus sectores y estamos interesados en conocer si ciertos valores pueden ser conseguidos tirando dardos a esas dianas y cuántos dardos como mínimo son necesarios en cada ocasión.",
+  "entrada": "En la entrada aparecerán diferentes configuraciones de dianas y objetivos. Cada una ocupa dos líneas. En la primera aparecen dos números: el valor (entre 1 y 50.000) que hay que conseguir sumar tirando dardos a una diana y el número S de sectores (entre 1 y 100) en los que está dividida la diana. En la segunda línea aparecen, en orden creciente, las S puntuaciones asociadas a esos sectores (valores entre 1 y 1.000).",
+  "salida": "Para cada caso se escribirá el menor número de dardos necesarios para conseguir la cantidad, separado por dos puntos de las puntuaciones que permiten conseguir ese valor, separadas por espacios. Si hay varias soluciones óptimas, se escribirá cualquiera de ellas. Si es imposible conseguir el objetivo con las puntuaciones asignadas a los sectores de la diana, se escribirá Imposible.",
+  "restricciones": "1 <= valor <= 50000, 1 <= S <= 100, 1 <= puntuaciones <= 1000",
+  "ejemplo": {
+    "input": "100 5\n10 15 20 25 30\n8 3\n1 4 6\n25 2\n8 12",
+    "output": "4: 25 25 25 25\n2: 4 4\nImposible"
+  },
+  "tags": ["Programación Dinámica", "Optimización", "Mochila", "Dardos"],
+  "como_reconocerlo": "Problemas que buscan minimizar el número de elementos para alcanzar un objetivo exacto.",
+  "idea_clave": "Usar programación dinámica para calcular el mínimo número de dardos necesarios para alcanzar un valor objetivo.",
+  "estrategia": [
+    "Inicializar un array para almacenar el mínimo número de dardos necesarios para cada valor hasta el objetivo.",
+    "Iterar sobre cada puntuación de sector y actualizar el array de mínimos usando la técnica de mochila.",
+    "Reconstruir la solución óptima a partir del array de mínimos."
+  ],
+  "plantilla_codigo": "int main() {\n    int valor, S;\n    while (cin >> valor >> S) {\n        vector<int> puntuaciones(S);\n        for (int i = 0; i < S; ++i) {\n            cin >> puntuaciones[i];\n        }\n        // Implementar la lógica de programación dinámica\n        // para encontrar el mínimo número de dardos\n    }\n    return 0;\n}",
+  "pistas": [
+    "Considera cómo el problema se asemeja al problema de la mochila.",
+    "Piensa en cómo puedes usar un array para almacenar soluciones parciales."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza programación dinámica para calcular el mínimo número de dardos necesarios para alcanzar un valor objetivo. Se construye un array donde cada posición representa el mínimo número de dardos necesarios para alcanzar ese valor. La complejidad es O(S * valor), donde S es el número de sectores.",
+  "errores_comunes": [
+    "No inicializar correctamente el array de mínimos.",
+    "Olvidar considerar todas las puntuaciones posibles para cada valor."
+  ]
+}

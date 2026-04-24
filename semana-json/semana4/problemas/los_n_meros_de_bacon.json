@@ -1,0 +1,37 @@
+{
+  "semana": 4,
+  "tipo": "problema",
+  "archivo": "prob-Los números de Bacon.pdf",
+  "id": "los_numeros_de_bacon",
+  "titulo": "Los números de Bacon",
+  "tema": "Grafos No Dirigidos",
+  "dificultad": 3,
+  "enunciado": "La idea de los números de Bacon se originó en la década de 1990 como parte de un juego basado en la popularidad del actor Kevin Bacon. El concepto fue popularizado por tres estudiantes de la Universidad de Albright en Pennsylvania: Craig Fass, Brian Turtle y Mike Ginelli. El juego, conocido como “Six Degrees of Kevin Bacon”, se basa en la hipótesis de que cualquier actor de Hollywood puede ser conectado con Kevin Bacon a través de una cadena de películas en la que han trabajado juntos. Dos actores están conectados si han trabajado juntos en la misma película. Y a partir de ahí, el número de Bacon de un actor o actriz es la cantidad mínima de conexiones de películas necesarias para vincularlos directamente con el legendario Kevin Bacon. La regla es simple: Kevin Bacon tiene un número de Bacon de 0, los actores que han trabajado directamente con él tienen un número de Bacon de 1, aquellos que han trabajado con los actores con número de Bacon 1 pero no con él directamente tienen un número de Bacon de 2, y así sucesivamente. La idea se basa en otra anterior, los “números de Erdös”, que se centran en la colaboración académica en publicaciones científicas, utilizando al prolífico matemático húngaro Paul Erdös como punto de referencia. A su vez, la teoría de los “seis grados de separación” sugiere que cualquier persona está conectada con otra a través de una cadena de conocidos no más larga que seis personas. Estas ideas subrayan la sorprendente red de relaciones que caracteriza diversos aspectos de la vida, mostrando la riqueza de conexiones en nuestras redes sociales y profesionales. Ahora, te encuentras con una vasta base de datos cinematográfica que contiene información detallada sobre las películas y los actores que participaron en ellas. Tu tarea es utilizar esta base de datos para calcular los números de Bacon de varios actores y actrices.",
+  "entrada": "En la entrada aparecerán múltiples casos de prueba, cada uno referido a una base de datos de películas. Cada caso de prueba comienza con el número P de películas (entre 1 y 5.000). A continuación aparecen P líneas, cada una describiendo una película: su título, su número de actores o actrices, y los nombres de estos. El número total de actores nunca es mayor que 100.000. A continuación aparece el número de actores N de los que queremos saber su número de Bacon (entre 1 y 100.000), y en las N líneas siguientes aparecen sus nombres. Estos serán siempre actores conocidos, porque han intervenido en alguna película de la base de datos. Los nombres de películas, actores o actrices aparecen utilizando solamente una palabra, que se ha construido eliminando los espacios en blanco y uniendo las palabras que formaban el nombre.",
+  "salida": "Para cada caso de prueba se escribirá una línea con el nombre de cada actor o actriz del que queríamos saber su número de Bacon, seguido de este. Si es imposible conectar a algún actor con Kevin Bacon utilizando las películas de la base de datos, se escribirá INF como su número de Bacon. La salida de cada caso de prueba terminará con tres guiones ---.",
+  "restricciones": "P entre 1 y 5.000, número total de actores nunca mayor que 100.000, N entre 1 y 100.000",
+  "ejemplo": {
+    "input": "6\nAlgunosHombresBuenos 4 TomCruise JackNicholson DemiMoore KevinBacon\nRainMan 3 DustinHoffman TomCruise ValeriaGolino\nApolo13 4 TomHanks KevinBacon EdHarris KathleenQuinlan\nMejorImposible 4 JackNicholson HelenHunt GregKinnear CubaGoodingJr\nLoQueLaNocheEsconde 4 TyeSheridan AnaDeArmas JohnLeguizamo HelenHunt\nExperimentoIndie 3 SarahDavis JohnDoe MichaelAnderson\n7\nTomCruise\nDustinHoffman\nTomHanks\nHelenHunt\nAnaDeArmas\nKevinBacon\nJohnDoe",
+    "output": "TomCruise 1\nDustinHoffman 2\nTomHanks 1\nHelenHunt 2\nAnaDeArmas 3\nKevinBacon 0\nJohnDoe INF\n---"
+  },
+  "tags": ["Grafos", "BFS", "Conectividad", "Redes sociales", "Caminos mínimos"],
+  "como_reconocerlo": "Problemas que involucran encontrar la distancia mínima en un grafo no dirigido desde un nodo fuente a otros nodos.",
+  "idea_clave": "Utilizar un algoritmo de búsqueda en anchura (BFS) para calcular la distancia mínima desde Kevin Bacon a otros actores en el grafo de películas.",
+  "estrategia": [
+    "Construir un grafo donde los nodos son actores y hay una arista entre dos nodos si han trabajado juntos en una película.",
+    "Iniciar un BFS desde el nodo correspondiente a Kevin Bacon.",
+    "Calcular la distancia mínima a cada actor desde Kevin Bacon durante el BFS.",
+    "Para cada actor de interés, devolver la distancia calculada o INF si no es alcanzable."
+  ],
+  "plantilla_codigo": "struct Actor {\n    string nombre;\n    vector<string> peliculas;\n};\n\nvoid calcularNumerosDeBacon(map<string, Actor>& actores) {\n    queue<string> cola;\n    map<string, int> distancia;\n    \n    // Inicializar BFS desde Kevin Bacon\n    cola.push(\"KevinBacon\");\n    distancia[\"KevinBacon\"] = 0;\n    \n    while (!cola.empty()) {\n        string actual = cola.front();\n        cola.pop();\n        \n        // Procesar vecinos\n        for (const string& vecino : obtenerVecinos(actual, actores)) {\n            if (distancia.find(vecino) == distancia.end()) {\n                distancia[vecino] = distancia[actual] + 1;\n                cola.push(vecino);\n            }\n        }\n    }\n    \n    // Imprimir resultados\n    for (const auto& par : actores) {\n        string nombre = par.first;\n        if (distancia.find(nombre) != distancia.end()) {\n            cout << nombre << \" \" << distancia[nombre] << endl;\n        } else {\n            cout << nombre << \" INF\" << endl;\n        }\n    }\n    cout << \"---\" << endl;\n}\n\nvector<string> obtenerVecinos(const string& actor, const map<string, Actor>& actores) {\n    vector<string> vecinos;\n    // Implementar lógica para obtener vecinos\n    return vecinos;\n}",
+  "pistas": [
+    "Piensa en cómo representar las conexiones entre actores como un grafo.",
+    "Considera usar un algoritmo de búsqueda en anchura (BFS) para encontrar la distancia mínima desde Kevin Bacon."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza BFS para explorar el grafo de actores, comenzando desde Kevin Bacon. Calcula la distancia mínima a cada actor, que representa el número de Bacon. La complejidad es O(V + E), donde V es el número de actores y E el número de conexiones (películas compartidas).",
+  "errores_comunes": [
+    "No manejar correctamente actores no conectados a Kevin Bacon.",
+    "Confundir la representación del grafo, olvidando conexiones indirectas."
+  ]
+}

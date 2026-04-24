@@ -1,0 +1,37 @@
+{
+  "semana": 9,
+  "tipo": "problema",
+  "archivo": "prob-Telesillas.pdf",
+  "id": "el_telesilla",
+  "titulo": "El telesilla",
+  "tema": "Greedy II",
+  "dificultad": 3,
+  "enunciado": "La estación de esquí Es Nou Parc, con dos pequeñas pistas, un tele-arrastre e incluso un telesilla, acaba de abrir. Por desgracia, la falta de experiencia de la constructora ha hecho que el telesilla instalado tenga una inquietante limitación de peso. Aunque cada silla tiene espacio para dos personas, sus usuarios no pueden superar un peso máximo, o se corre el riesgo de que la barra que une la silla con el cable se parta. A primera hora, el número de usuarios esperando para subir a la cima es enorme y el tiempo de espera en el acceso al telesilla es un cuello de botella para el disfrute de la nieve. Para solucionarlo, hay que mejorar el uso de los recursos, minimizando el número de sillas (dobles) que deben usarse para que todos los usuarios suban hasta la cima. Como ayuda, conocemos el peso de cada uno de ellos y están dispuestos a reordenarse para que se consiga reducir el tiempo de espera total.",
+  "entrada": "La entrada del programa contendrá múltiples casos de prueba. Cada uno comienza con una línea con dos números mayores que cero. El primero indica el máximo peso que soporta cada silla (de dos plazas), y el segundo la cantidad de usuarios que desean utilizarlo. A continuación, vendrá una línea con los pesos de todos esos usuarios, separados por un espacio. Se garantiza que el peso soportado por cada silla será como mínimo el mayor de tales pesos.",
+  "salida": "Para cada caso de prueba, el programa escribirá el número mínimo de viajes (sillas dobles) que se necesitan para que todos los usuarios del telesilla suban hasta la cima.",
+  "restricciones": "No especificadas",
+  "ejemplo": {
+    "input": "20 4\n10 10 10 10\n30 5\n12 20 10 16 8\n40 6\n30 30 30 30 30 30",
+    "output": "2\n3\n6"
+  },
+  "tags": ["Greedy", "Optimización", "Emparejamiento", "Pesos", "Telesilla"],
+  "como_reconocerlo": "Problemas que requieren emparejar elementos bajo restricciones de peso o capacidad.",
+  "idea_clave": "Utilizar un enfoque greedy para emparejar usuarios de manera que se minimice el número de sillas necesarias.",
+  "estrategia": [
+    "Ordenar los pesos de los usuarios.",
+    "Utilizar dos punteros: uno al inicio y otro al final de la lista de pesos.",
+    "Emparejar el usuario más ligero con el más pesado posible sin exceder el límite.",
+    "Mover los punteros según el emparejamiento realizado."
+  ],
+  "plantilla_codigo": "int main() {\n    int maxPeso, numUsuarios;\n    while (cin >> maxPeso >> numUsuarios) {\n        vector<int> pesos(numUsuarios);\n        for (int i = 0; i < numUsuarios; ++i) {\n            cin >> pesos[i];\n        }\n        // Ordenar los pesos\n        sort(pesos.begin(), pesos.end());\n        int i = 0, j = numUsuarios - 1;\n        int sillas = 0;\n        while (i <= j) {\n            // Intentar emparejar el más ligero con el más pesado\n            if (pesos[i] + pesos[j] <= maxPeso) {\n                ++i;\n            }\n            --j;\n            ++sillas;\n        }\n        cout << sillas << endl;\n    }\n    return 0;\n}",
+  "pistas": [
+    "Considera ordenar los pesos de los usuarios para facilitar el emparejamiento.",
+    "Intenta emparejar siempre al usuario más ligero con el más pesado posible."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo ordena los pesos de los usuarios y utiliza un enfoque de dos punteros para emparejar usuarios de manera óptima. Al emparejar el usuario más ligero con el más pesado posible, se minimiza el número de sillas necesarias. La complejidad es O(n log n) debido al ordenamiento inicial.",
+  "errores_comunes": [
+    "No ordenar los pesos antes de intentar emparejar.",
+    "No considerar correctamente el caso en que solo un usuario puede ocupar una silla."
+  ]
+}

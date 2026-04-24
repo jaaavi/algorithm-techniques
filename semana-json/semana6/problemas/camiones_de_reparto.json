@@ -1,0 +1,36 @@
+{
+  "semana": 6,
+  "tipo": "problema",
+  "archivo": "prob-Camiones de reparto.pdf",
+  "id": "camiones_de_reparto",
+  "titulo": "Camiones de reparto",
+  "tema": "Union-Find/ARM",
+  "dificultad": 3,
+  "enunciado": "Somos una empresa de transporte y hemos decidido renovar parte de nuestra flota de camiones de reparto. A nosotros nos conviene que los camiones sean anchos, porque así se puede repartir y colocar mejor la mercancia. Pero claro, hay ciudades con calles muy estrechas, por donde no todos los camiones pueden pasar. Tenemos mapas actualizados de las ciudades donde trabajamos, donde hemos señalado para cada calle cuál es la anchura máxima que puede tener un camión para poder transitar por ella. ¿Nos ayudas a decidir si un camión de una anchura determinada puede circular por una ciudad para llegar desde un punto concreto a otro?",
+  "entrada": "La entrada está formada por una serie de casos de prueba. En cada caso, primero se describe una ciudad. La primera línea contiene el número V de intersecciones de la ciudad (numeradas de 1 a V) y la segunda el número E de calles entre intersecciones. A continuación aparecen E líneas, cada una con tres números: las intersecciones que une esa calle, y la anchura máxima que puede tener un camión que transite por ella. Todas las calles son de doble sentido. Tras la descripción de la ciudad, aparece un número K de consultas, seguido de K líneas, cada una con tres números: dos intersecciones distintas, el origen y el destino, y la anchura de un camión, del que estamos interesados en saber si podría viajar desde el origen hasta el destino.",
+  "salida": "Para cada caso de prueba se escribirán K líneas, una por consulta. La respuesta a una consulta será SI si un camión de la anchura correspondiente podría recorrer un camino que le llevara del origen al destino, y NO en caso contrario.",
+  "restricciones": "2 ≤ V ≤ 10.000, 0 ≤ E ≤ 100.000 y 1 ≤ K ≤ 10. Todas las anchuras son números entre 1 y 1.000.000.",
+  "ejemplo": {
+    "input": "5\n5\n1 2 10\n1 3 30\n2 4 20\n3 4 15\n4 5 12\n3\n1 5 8\n1 4 12\n2 5 15",
+    "output": "SI\nSI\nNO"
+  },
+  "tags": ["Union-Find", "Grafos", "Caminos", "Anchura", "Conectividad"],
+  "como_reconocerlo": "Problemas que involucran determinar la conectividad entre nodos con restricciones en las aristas.",
+  "idea_clave": "Usar una estructura de Union-Find para determinar si existe un camino que cumpla con la restricción de anchura.",
+  "estrategia": [
+    "Ordenar las calles por anchura descendente.",
+    "Usar Union-Find para conectar intersecciones mientras se procesan las calles.",
+    "Para cada consulta, verificar si las intersecciones están conectadas con las calles que permiten el paso del camión."
+  ],
+  "plantilla_codigo": "class UnionFind {\npublic:\n    UnionFind(int n);\n    int find(int p);\n    void unite(int p, int q);\n    bool connected(int p, int q);\n};\n\nint main() {\n    int V, E, K;\n    // Leer número de intersecciones y calles\n    while (cin >> V >> E) {\n        vector<tuple<int, int, int>> edges(E);\n        // Leer calles\n        for (int i = 0; i < E; ++i) {\n            int u, v, width;\n            cin >> u >> v >> width;\n            edges[i] = {width, u, v};\n        }\n        // Ordenar calles por anchura\n        sort(edges.begin(), edges.end(), greater<>());\n        cin >> K;\n        vector<tuple<int, int, int>> queries(K);\n        // Leer consultas\n        for (int i = 0; i < K; ++i) {\n            int origin, destination, truck_width;\n            cin >> origin >> destination >> truck_width;\n            queries[i] = {truck_width, origin, destination};\n        }\n        // Procesar consultas\n        UnionFind uf(V);\n        // Implementar lógica de unión y consulta\n    }\n    return 0;\n}",
+  "pistas": [
+    "Considera ordenar las calles por anchura antes de procesar las consultas.",
+    "Usa una estructura de Union-Find para mantener la conectividad de las intersecciones."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo ordena las calles por anchura y utiliza una estructura de Union-Find para mantener la conectividad de las intersecciones. Para cada consulta, verifica si las intersecciones están conectadas considerando solo las calles que permiten el paso del camión. La complejidad está dominada por el ordenamiento de las calles y las operaciones de Union-Find.",
+  "errores_comunes": [
+    "No ordenar las calles por anchura antes de procesar las consultas.",
+    "No actualizar correctamente la estructura de Union-Find al procesar las calles."
+  ]
+}

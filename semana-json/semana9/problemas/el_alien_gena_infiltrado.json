@@ -1,0 +1,36 @@
+{
+  "semana": 9,
+  "tipo": "problema",
+  "archivo": "prob-El alienígena infiltrado.pdf",
+  "id": "el_alienigena_infiltrado",
+  "titulo": "El alienígena infiltrado",
+  "tema": "Greedy II",
+  "dificultad": 4,
+  "enunciado": "Eres un alienígena espía preocupado porque los radiotelescopios terrestres pueden descubrir tu planeta. Después de décadas de trabajo encubierto como estudiante de Físicas, te has convertido en el encargado de planificar los trabajos en el radiotelescopio más importante de la Tierra. Tu planeta será particularmente susceptible de ser encontrado durante el intervalo [C, F). Durante ese tiempo, se han propuesto una serie de trabajos de investigación, donde cada uno, de ser aprobado, utilizará el radiotelescopio en un intervalo [ci, fi). Los intervalos no pueden alargarse o acortarse, pero pueden solapar, es decir, el radiotelescopio puede estar dando servicio simultáneamente a varios trabajos. Tu objetivo es minimizar las posibilidades de que tu planeta sea descubierto, teniendo en cuenta que cuantos más trabajos se lleven a cabo mayor será la posibilidad de que lo descubran. Por otra parte, debes evitar que la planificación resulte sospechosa ya que podrían desenmascararte. Para ello, la planificación debe cubrir todo el intervalo [C, F) de forma que el radiotelescopio esté dando servicio a al menos un trabajo en cada momento.",
+  "entrada": "La entrada consta de una serie de casos de prueba. Cada uno comienza con una línea con tres enteros: C y F, con C < F, que representan el comienzo y la finalización del intervalo en el que tu planeta estará expuesto; y N, que representa el número de trabajos de investigación propuestos (0 ≤N ≤200.000). A continuación aparecerán N líneas cada una con dos enteros [ci, fi), con ci < fi, representando el comienzo y la finalización del intervalo en que cada uno de los trabajos utilizaría el telescopio. Todos los extremos de intervalos son valores entre 0 y 10^9. La entrada terminará con la línea 0 0 0.",
+  "salida": "Para cada caso de prueba se escribirá una línea con el mínimo número de trabajos que es necesario seleccionar para cubrir todo el intervalo [C, F). Si no es posible cubrir el intervalo se escribirá Imposible.",
+  "restricciones": "0 ≤ N ≤ 200,000; 0 ≤ ci, fi ≤ 10^9; C < F; ci < fi",
+  "ejemplo": {
+    "input": "1 10 4\n2 8\n0 5\n7 11\n5 10\n0 3 2\n0 1\n2 3\n0 0 0",
+    "output": "2\nImposible"
+  },
+  "tags": ["intervalos", "cobertura", "greedy", "optimización", "planificación"],
+  "como_reconocerlo": "Problemas que requieren cubrir un intervalo con el mínimo número de subintervalos.",
+  "idea_clave": "Usar un enfoque greedy para seleccionar los intervalos que extienden más el alcance actual.",
+  "estrategia": [
+    "Ordenar los intervalos por su punto de inicio.",
+    "Iterar sobre los intervalos, seleccionando el que extiende más el alcance actual.",
+    "Asegurarse de que el intervalo cubierto alcanza o supera F."
+  ],
+  "plantilla_codigo": "int main() {\n    while (true) {\n        int C, F, N;\n        cin >> C >> F >> N;\n        if (C == 0 && F == 0 && N == 0) break;\n        vector<pair<int, int>> trabajos(N);\n        for (int i = 0; i < N; ++i) {\n            cin >> trabajos[i].first >> trabajos[i].second;\n        }\n        // Implementar el algoritmo greedy aquí\n        // Imprimir el resultado\n    }\n    return 0;\n}",
+  "pistas": [
+    "Considera ordenar los intervalos por su punto de inicio.",
+    "Busca siempre el intervalo que extiende más allá del alcance actual."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo ordena los intervalos por su inicio y selecciona greedymente el que extiende más el alcance actual. Esto garantiza que se cubra el intervalo [C, F) con el mínimo número de trabajos. La complejidad es O(N log N) debido a la ordenación.",
+  "errores_comunes": [
+    "No considerar intervalos que se solapan correctamente.",
+    "No manejar correctamente el caso en que no se puede cubrir todo el intervalo."
+  ]
+}

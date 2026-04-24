@@ -1,0 +1,74 @@
+{
+  "semana": 2,
+  "tipo": "teoria",
+  "archivo": "5 Montículos binarios.pdf",
+  "titulo": "Montículos binarios",
+  "resumen": "El tema aborda la estructura de datos conocida como montículos binarios, su representación y las operaciones básicas que se pueden realizar sobre ellos, como inserción y eliminación. Se detalla la implementación de colas de prioridad utilizando montículos binarios.",
+  "conceptos_clave": ["Montículos binarios", "Árboles binarios completos", "Árboles binarios semicompletos", "Colas de prioridad", "Inserción en montículos", "Eliminación en montículos"],
+  "secciones": [
+    {
+      "id": "arboles-binarios-completos",
+      "titulo": "Árboles binarios completos",
+      "contenido": "Un árbol binario de altura h es completo cuando todos sus nodos internos tienen dos hijos no vacíos, y todas sus hojas están en el nivel h.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "arboles-binarios-semicompletos",
+      "titulo": "Árboles binarios semicompletos",
+      "contenido": "Un árbol binario de altura h es semicompleto si o bien es completo o bien tiene vacantes una serie de posiciones consecutivas del nivel h empezando por la derecha.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "propiedades-arboles-binarios",
+      "titulo": "Propiedades",
+      "contenido": "Un árbol binario completo de altura h ≥ 1 tiene 2^i – 1 nodos en el nivel i, para todo i entre 1 y h. Un árbol binario completo de altura h ≥ 1 tiene 2^h – 1 hojas. Un árbol binario completo de altura h ≥ 0 tiene 2^h – 1 nodos.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "monticulos-binarios",
+      "titulo": "Montículos binarios",
+      "contenido": "Un montículo (binario) de mínimos es un árbol binario semicompleto donde el elemento en la raíz es menor (o igual) que todos los elementos en el hijo izquierdo y en el derecho, y ambos hijos son a su vez montículos de mínimos.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "representacion-monticulo",
+      "titulo": "Representación de un montículo",
+      "contenido": "Los montículos se pueden representar utilizando un vector, donde el primer elemento está en la posición 1. Se utiliza un objeto función para comparar elementos y determinar su prioridad.",
+      "codigo": "template <typename T, typename Comparator = std::less<T>>\nclass PriorityQueue {\nstd::vector<T> array;  // primer elemento en la posición 1\nComparator antes;\npublic:\nPriorityQueue(Comparator c = Comparator()) : array(1), antes(c) {}",
+      "complejidad": null
+    },
+    {
+      "id": "insercion-monticulo",
+      "titulo": "Inserción",
+      "contenido": "Para insertar un elemento en un montículo, se añade al final del vector y se ajusta su posición mediante la operación de flotar, que compara el elemento con su padre y lo intercambia si es necesario.",
+      "codigo": "public:\nvoid push(T const& x) {\narray.push_back(x);\nflotar(array.size() - 1);\n}\nprivate:\nvoid flotar(int i) {\nT elem = array[i];\nint hueco = i;\nwhile (hueco != 1 && antes(elem, array[hueco / 2])) {\narray[hueco] = array[hueco / 2];\nhueco /= 2;\n}\narray[hueco] = elem;\n}",
+      "complejidad": null
+    },
+    {
+      "id": "eliminacion-monticulo",
+      "titulo": "Eliminación del más prioritario",
+      "contenido": "Para eliminar el elemento más prioritario (la raíz) de un montículo, se reemplaza con el último elemento del vector y se ajusta su posición mediante la operación de hundir, que compara el elemento con sus hijos y lo intercambia si es necesario.",
+      "codigo": "public:\nvoid pop() {\nif (empty())\nthrow std::domain_error(\n\"Imposible eliminar el primero de una cola vacia\");\nelse {\narray[1] = array.back();\narray.pop_back();\nif (!empty()) hundir(1);\n}\n}\nprivate:\nvoid hundir(int i) {\nT elem = array[i];\nint hueco = i;\nint hijo = 2 * hueco; // hijo izquierdo, si existe\nwhile (hijo <= size())\n{\nif (hijo < size() && antes(array[hijo + 1], array[hijo]))\n++hijo;\nif (antes(array[hijo], elem)) {\narray[hueco] = array[hijo];\nhueco = hijo; hijo = 2 * hueco;\n} else break;\n}\narray[hueco] = elem;\n}",
+      "complejidad": null
+    }
+  ],
+  "complejidades": {
+    "insercion": "O(log n)",
+    "eliminacion": "O(log n)"
+  },
+  "formulas_importantes": ["2^i – 1", "2^h – 1"],
+  "flashcards_extra": [
+    {"q": "¿Qué es un árbol binario completo?", "a": "Es un árbol donde todos los nodos internos tienen dos hijos no vacíos y todas las hojas están en el nivel h."},
+    {"q": "¿Cómo se representa un montículo binario?", "a": "Se representa usando un vector, con el primer elemento en la posición 1."},
+    {"q": "¿Qué operación se utiliza para ajustar la posición de un elemento insertado en un montículo?", "a": "La operación de flotar."},
+    {"q": "¿Qué operación se utiliza para ajustar la posición de un elemento eliminado en un montículo?", "a": "La operación de hundir."},
+    {"q": "¿Cuál es la complejidad de la inserción en un montículo binario?", "a": "O(log n)."},
+    {"q": "¿Cuál es la complejidad de la eliminación en un montículo binario?", "a": "O(log n)."}
+  ],
+  "errores_frecuentes": ["Confundir la operación de flotar con hundir.", "No ajustar correctamente la posición de los elementos al insertar o eliminar."],
+  "aplicaciones": ["Gestión de colas de prioridad en sistemas operativos.", "Algoritmos de planificación de tareas.", "Implementación de algoritmos de búsqueda como Dijkstra."]
+}

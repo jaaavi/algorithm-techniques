@@ -1,0 +1,77 @@
+{
+  "semana": 6,
+  "tipo": "teoria",
+  "archivo": "17 Grafos valorados.pdf",
+  "titulo": "Grafos valorados",
+  "resumen": "Los grafos valorados son aquellos en los que las aristas tienen un valor asociado, como peso o coste. Se presentan estructuras de datos y algoritmos para manejar grafos valorados, incluyendo la implementación de clases en C++ para representar aristas y grafos, así como métodos para añadir aristas y realizar recorridos en profundidad.",
+  "conceptos_clave": ["Grafo valorado", "Arista", "Listas de adyacencia", "Recorrido en profundidad"],
+  "secciones": [
+    {
+      "id": "introduccion",
+      "titulo": "Grafos valorados",
+      "contenido": "Los grafos valorados son aquellos en los que las aristas tienen un valor asociado, como peso o coste. Estos valores pueden representar diferentes métricas como distancia, tiempo o coste monetario.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "arista",
+      "titulo": "Clase Arista",
+      "contenido": "La clase Arista representa una arista en un grafo valorado. Incluye métodos para obtener los extremos de la arista y su valor, así como operadores para comparar aristas basados en su valor.",
+      "codigo": "template <typename Valor>\nclass Arista {\npublic:\nArista(int v, int w, Valor valor);\nint uno() const;\nint otro(int u) const;\nValor valor() const;\nbool operator<(Arista<Valor> const& b) const;\nbool operator>(Arista<Valor> const& b) const;\n};",
+      "complejidad": null
+    },
+    {
+      "id": "listas-de-adyacencia",
+      "titulo": "Listas de adyacencia",
+      "contenido": "Las listas de adyacencia son una representación común para grafos, donde cada vértice tiene una lista de aristas adyacentes. Esta estructura permite un acceso eficiente a las aristas conectadas a un vértice.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "grafo-valorado",
+      "titulo": "Clase GrafoValorado",
+      "contenido": "La clase GrafoValorado representa un grafo valorado utilizando listas de adyacencia. Proporciona métodos para añadir aristas, obtener el número de vértices y aristas, y acceder a las aristas adyacentes a un vértice.",
+      "codigo": "template <typename Valor>\nclass GrafoValorado {\npublic:\nGrafoValorado(int V);\nvoid ponArista(Arista<Valor> arista);\nint V() const;\nint A() const;\nAdysVal<Valor> const& ady(int v) const;\nstd::vector<Arista<Valor>> aristas() const;\n};",
+      "complejidad": null
+    },
+    {
+      "id": "pon-arista",
+      "titulo": "Método ponArista",
+      "contenido": "El método ponArista añade una arista al grafo. Verifica que los vértices de la arista sean válidos y luego añade la arista a las listas de adyacencia de ambos vértices.",
+      "codigo": "void ponArista(Arista<Valor> arista) {\nint v = arista.uno(), w = arista.otro(v);\nif (v < 0 || v >= _V || w < 0 || w >= _V)\nthrow std::invalid_argument(\"Vertice inexistente\");\n++_A;\n_ady[v].push_back(arista);\n_ady[w].push_back(arista);\n}",
+      "complejidad": null
+    },
+    {
+      "id": "aristas",
+      "titulo": "Método aristas",
+      "contenido": "El método aristas devuelve un vector con todas las aristas del grafo. Recorre las listas de adyacencia y añade cada arista al vector si aún no ha sido añadida.",
+      "codigo": "std::vector<Arista<Valor>> aristas() const {\nstd::vector<Arista<Valor>> ars;\nfor (int v = 0; v < V(); ++v) \nfor (auto arista : ady(v)) \nif (v < arista.otro(v)) \nars.push_back(arista);\nreturn ars;\n}",
+      "complejidad": null
+    },
+    {
+      "id": "construccion-grafo",
+      "titulo": "Construcción de un grafo valorado",
+      "contenido": "Se muestra cómo construir un grafo valorado leyendo el número de vértices y aristas, y luego añadiendo cada arista con sus extremos y valor.",
+      "codigo": "bool resuelveCaso() {\nint V, A;\ncin >> V >> A;\nGrafoValorado<int> grafo(V);\nint u, v, valor;\nfor (int i = 0; i < A; ++i) {\ncin >> u >> v >> valor;\ngrafo.ponArista({u, v, valor});\n}\n...",
+      "complejidad": null
+    },
+    {
+      "id": "dfs",
+      "titulo": "Recorrido en profundidad",
+      "contenido": "El método dfs realiza un recorrido en profundidad en el grafo, visitando los nodos alcanzables desde un vértice dado, respetando un umbral de valor para las aristas.",
+      "codigo": "void dfs(GrafoValorado<int> const& G, int v, int umbral) {\nvisit[v] = true;\nfor (auto a : G.ady(v)) {\nif (a.valor() < umbral) {\nint w = a.otro(v);\nif (!visit[w])\ndfs(G, w, ancho);\n}\n}\n}",
+      "complejidad": null
+    }
+  ],
+  "complejidades": {},
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué es un grafo valorado?", "a": "Un grafo donde las aristas tienen un valor asociado, como peso o coste."},
+    {"q": "¿Qué método se utiliza para añadir una arista en un GrafoValorado?", "a": "El método ponArista."},
+    {"q": "¿Cómo se representa un grafo valorado en C++?", "a": "Usando la clase GrafoValorado con listas de adyacencia."},
+    {"q": "¿Qué hace el método dfs en un grafo valorado?", "a": "Realiza un recorrido en profundidad respetando un umbral de valor para las aristas."},
+    {"q": "¿Qué verifica el método ponArista antes de añadir una arista?", "a": "Que los vértices de la arista sean válidos."}
+  ],
+  "errores_frecuentes": ["No verificar la validez de los vértices antes de añadir una arista.", "Olvidar añadir una arista a ambas listas de adyacencia de los vértices."],
+  "aplicaciones": ["Optimización de rutas en redes de transporte.", "Cálculo de caminos mínimos en redes de comunicación."]
+}

@@ -1,0 +1,58 @@
+{
+  "semana": 5,
+  "tipo": "teoria",
+  "archivo": "14 Ordenación topológica.pdf",
+  "titulo": "Ordenación Topológica",
+  "resumen": "La ordenación topológica es un método para ordenar los vértices de un grafo dirigido acíclico (DAG) de manera que todas las aristas vayan de un vértice a otro posterior en la ordenación. Es útil en la planificación de tareas con restricciones de precedencia.",
+  "conceptos_clave": ["Ordenación topológica", "Grafo dirigido acíclico (DAG)", "Postorden", "DFS (búsqueda en profundidad)"],
+  "secciones": [
+    {
+      "id": "introduccion",
+      "titulo": "Planificación de tareas con precedencia",
+      "contenido": "La ordenación topológica se utiliza para determinar el orden en el que deben planificarse las tareas que tienen restricciones de precedencia. Es aplicable en campos como la criptografía, inteligencia artificial, estructuras de datos, introducción a la informática, algoritmos, programación avanzada y computabilidad.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "definicion",
+      "titulo": "Ordenación topológica",
+      "contenido": "La ordenación topológica de un grafo implica ordenar los vértices de manera que todas las aristas vayan de un vértice a otro posterior en la ordenación. Es imprescindible que el grafo no tenga ciclos, es decir, debe ser un DAG.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "postorden",
+      "titulo": "Postorden",
+      "contenido": "En el proceso de ordenación topológica, se añade el vértice al orden tras las llamadas recursivas en un recorrido en profundidad (DFS). El postorden inverso de un DAG es una ordenación topológica.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "correccion",
+      "titulo": "Corrección",
+      "contenido": "El postorden inverso de un DAG es una ordenación topológica. La demostración se basa en analizar las llamadas DFS para una arista v → w. Si dfs(w) ya se hizo y terminó, o si dfs(w) aún no se ha hecho, la arista v → w provocará que se haga dfs(w) y termine antes de dfs(v). Si dfs(w) comenzó pero aún no ha terminado, esto es imposible ya que implicaría un ciclo en un DAG.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "implementacion",
+      "titulo": "Implementación",
+      "contenido": "La implementación de la ordenación topológica en C++ utiliza una clase OrdenTopologico que realiza un recorrido DFS en el grafo para determinar el orden. Se utiliza un vector para marcar los vértices visitados y una deque para almacenar el orden topológico.",
+      "codigo": "class OrdenTopologico {\npublic:\n// g es DAG\nOrdenTopologico(Digrafo const& g) : visit(g.V(), false) {\nfor (int v = 0; v < g.V(); ++v)\nif (!visit[v])\ndfs(g, v);\n}\n// devuelve la ordenación topológica\nstd::deque<int> const& orden() const { \nreturn _orden; \n}\nprivate:\nstd::vector<bool> visit;\nstd::deque<int> _orden; // ordenación topológica\nvoid dfs(Digrafo const& g, int v) {\nvisit[v] = true;\nfor (int w : g.ady(v))\nif (!visit[w])\ndfs(g, w);\n_orden.push_front(v);\n}\n};",
+      "complejidad": null
+    }
+  ],
+  "complejidades": {
+    "DFS": "O(V + E)"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué es una ordenación topológica?", "a": "Es un orden de los vértices de un DAG donde todas las aristas van de un vértice a otro posterior en la ordenación."},
+    {"q": "¿Qué tipo de grafo es necesario para una ordenación topológica?", "a": "Un grafo dirigido acíclico (DAG)."},
+    {"q": "¿Cómo se relaciona el postorden con la ordenación topológica?", "a": "El postorden inverso de un DAG es una ordenación topológica."},
+    {"q": "¿Qué garantiza que no haya ciclos en un DAG durante la ordenación topológica?", "a": "La estructura del DAG y el proceso de DFS aseguran que no se formen ciclos."},
+    {"q": "¿Cuál es la complejidad del algoritmo de DFS utilizado en la ordenación topológica?", "a": "O(V + E), donde V es el número de vértices y E es el número de aristas."}
+  ],
+  "errores_frecuentes": ["Intentar realizar una ordenación topológica en un grafo con ciclos.", "No considerar el postorden inverso al determinar la ordenación."],
+  "aplicaciones": ["Planificación de tareas con restricciones de precedencia", "Compilación de programas", "Resolución de dependencias en sistemas de paquetes"]
+}

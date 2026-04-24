@@ -1,0 +1,70 @@
+{
+  "semana": 7,
+  "tipo": "teoria",
+  "archivo": "19 Digrafos valorados.pdf",
+  "titulo": "Caminos Mínimos en Dígrafos Valorados",
+  "resumen": "Este tema aborda los dígrafos valorados, que son grafos con aristas orientadas y un valor asociado. Se presentan las estructuras de datos y algoritmos necesarios para manejar estos grafos, incluyendo la implementación de clases en C++ y métodos para manipular y recorrer los dígrafos.",
+  "conceptos_clave": ["Dígrafos valorados", "Aristas dirigidas", "Listas de adyacencia", "Recorrido en profundidad"],
+  "secciones": [
+    {
+      "id": "aristas-dirigidas",
+      "titulo": "Aristas dirigidas",
+      "contenido": "Se define una clase `AristaDirigida` que representa una arista en un dígrafo valorado. Esta clase incluye métodos para obtener los vértices de origen y destino, el valor de la arista, y operadores para comparar aristas.",
+      "codigo": "template <typename Valor>\nclass AristaDirigida {\npublic:\n  AristaDirigida(int v, int w, Valor valor);\n  int desde() const;\n  int hasta() const;\n  Valor valor() const;\n  bool operator<(AristaDirigida<Valor> const& b) const;\n  bool operator>(AristaDirigida<Valor> const& b) const;\n};",
+      "complejidad": null
+    },
+    {
+      "id": "listas-adyacentes",
+      "titulo": "Listas de adyacentes",
+      "contenido": "Se muestra cómo se representan las listas de adyacencia en un dígrafo valorado. Cada vértice tiene una lista de aristas que parten de él, con sus respectivos valores.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "digrafo-valorado",
+      "titulo": "Digrafo valorado",
+      "contenido": "La clase `DigrafoValorado` permite crear y manipular un dígrafo valorado. Incluye métodos para añadir aristas, obtener el número de vértices y aristas, acceder a las adyacencias de un vértice y obtener el grafo inverso.",
+      "codigo": "template <typename Valor>\nclass DigrafoValorado {\npublic:\n  DigrafoValorado(int V);\n  void ponArista(AristaDirigida<Valor> arista);\n  int V() const;\n  int A() const;\n  AdysDirVal<Valor> const& ady(int v) const;\n  DigrafoValorado<Valor> inverso() const;\n};",
+      "complejidad": null
+    },
+    {
+      "id": "pon-arista",
+      "titulo": "Método ponArista",
+      "contenido": "El método `ponArista` añade una arista al dígrafo. Verifica que los vértices de la arista sean válidos y luego la añade a la lista de adyacencias del vértice de origen.",
+      "codigo": "void ponArista(AristaDirigida<Valor> arista) {\n  int v = arista.desde(), w = arista.hasta();\n  if (v < 0 || v >= _V || w < 0 || w >= _V)\n    throw std::invalid_argument(\"Vertice inexistente\");\n  ++_A;\n  _ady[v].push_back(arista);\n}",
+      "complejidad": null
+    },
+    {
+      "id": "inverso",
+      "titulo": "Método inverso",
+      "contenido": "El método `inverso` genera un nuevo dígrafo que es el inverso del actual, es decir, todas las aristas cambian su dirección.",
+      "codigo": "DigrafoValorado<Valor> inverso() const {\n  DigrafoValorado<Valor> inv(_V);\n  for (auto v = 0; v < _V; ++v) {\n    for (auto a : _ady[v]) {\n      inv.ponArista({a.hasta(), a.desde(), a.valor()});\n    }\n  }\n  return inv;\n}",
+      "complejidad": null
+    },
+    {
+      "id": "construccion-digrafo",
+      "titulo": "Construcción de un dígrafo valorado",
+      "contenido": "Se describe cómo construir un dígrafo valorado leyendo el número de vértices y aristas, y luego añadiendo cada arista con su valor correspondiente.",
+      "codigo": "bool resuelveCaso() {\n  int V, A;\n  cin >> V >> A;\n  DigrafoValorado<int> digrafo(V);\n  int v, w, valor;\n  for (int i = 0; i < A; ++i) {\n    cin >> v >> w >> valor;\n    digrafo.ponArista({v, w, valor});\n  }\n  ...\n}",
+      "complejidad": null
+    },
+    {
+      "id": "dfs",
+      "titulo": "Recorrido en profundidad de un dígrafo",
+      "contenido": "Se presenta un algoritmo de recorrido en profundidad (DFS) para visitar los vértices alcanzables desde un vértice dado, respetando un umbral de valor para las aristas.",
+      "codigo": "void dfs(DigrafoValorado<int> const& g, int v, int ancho) {\n  visit[v] = true;\n  for (auto a : g.ady(v)) {\n    if (a.valor() > ancho) {\n      int w = a.hasta();\n      if (!visit[w])\n        dfs(g, w, ancho);\n    }\n  }\n}",
+      "complejidad": null
+    }
+  ],
+  "complejidades": {},
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué es un dígrafo valorado?", "a": "Un grafo con aristas orientadas que tienen un valor asociado."},
+    {"q": "¿Qué método se utiliza para añadir una arista en un dígrafo valorado?", "a": "El método `ponArista`."},
+    {"q": "¿Cómo se obtiene el grafo inverso de un dígrafo valorado?", "a": "Usando el método `inverso` que invierte la dirección de todas las aristas."},
+    {"q": "¿Qué hace el método `ady` en la clase `DigrafoValorado`?", "a": "Devuelve las adyacencias de un vértice dado."},
+    {"q": "¿Qué verifica el método `ponArista` antes de añadir una arista?", "a": "Verifica que los vértices de la arista sean válidos."}
+  ],
+  "errores_frecuentes": ["No verificar la validez de los vértices antes de añadir una arista.", "Olvidar invertir la dirección de las aristas al crear el grafo inverso."],
+  "aplicaciones": ["Modelado de redes de transporte con costos asociados.", "Análisis de rutas en sistemas de navegación."]
+}

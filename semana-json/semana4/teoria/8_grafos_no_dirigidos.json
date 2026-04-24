@@ -1,0 +1,108 @@
+{
+  "semana": 4,
+  "tipo": "teoria",
+  "archivo": "8 Grafos no dirigidos.pdf",
+  "titulo": "Grafos No Dirigidos",
+  "resumen": "Este tema introduce los grafos no dirigidos como un modelo abstracto para representar elementos y sus conexiones. Se discuten las terminologías básicas, problemas comunes asociados con grafos, y diferentes formas de representación, incluyendo matrices de adyacencia y listas de adyacentes. También se presenta un patrón de diseño para el procesamiento de grafos.",
+  "conceptos_clave": ["grafos no dirigidos", "vértice", "arista", "camino", "ciclo", "grafo conexo", "grafo bipartito", "grafo planar", "matriz de adyacencia", "listas de adyacentes"],
+  "secciones": [
+    {
+      "id": "modelo-abstracto",
+      "titulo": "Grafos como modelo abstracto",
+      "contenido": "Los grafos sirven para representar elementos y conexiones uno a uno entre ellos. Ejemplos de aplicaciones incluyen mapas (intersecciones y calles), internet (subredes y cables), web (páginas y enlaces), redes sociales (personas y amistades), juegos (estados del tablero y movimientos legales), circuitos (puertas lógicas y cables), y redes de metro (estaciones y vías).",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "terminologia",
+      "titulo": "Grafos no dirigidos: terminología",
+      "contenido": "Un grafo es un conjunto de vértices y un conjunto de aristas que conectan pares de vértices. Se introducen conceptos como vértice, arista, vértice de grado 3, ciclo de longitud 5, camino de longitud 4, y componentes conexas.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "problemas-grafos",
+      "titulo": "Problemas sobre grafos",
+      "contenido": "Se describen varios problemas comunes sobre grafos: camino s-t, camino más corto s-t, grafo conexo, ciclo, ciclo euleriano, ciclo hamiltoniano, grafo bipartito, grafo planar, y grafos isomorfos.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "representacion-grafo",
+      "titulo": "Representación de un grafo",
+      "contenido": "Los nombres de los vértices no son importantes, pero deben distinguirse, numerándolos de 0 a V-1. Se discuten las anomalías como autoaristas y aristas paralelas.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "tad-grafos",
+      "titulo": "TAD de los grafos",
+      "contenido": "El TAD de los grafos incluye operaciones como crear un grafo vacío, añadir una arista, consultar los adyacentes a un vértice, consultar el número de vértices, y consultar el número de aristas.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "procesamiento-grafo",
+      "titulo": "Procesamiento típico de un grafo",
+      "contenido": "Se presentan funciones para calcular el grado de un vértice y el número de aristas en un grafo. El código C++ correspondiente es:",
+      "codigo": "int grado(Grafo const& g, int v) {\n  int grado = 0;\n  for (int w : g.ady(v))\n    ++grado;\n  return grado;\n}\n\nint aristas(Grafo const& g) {\n  int aristas = 0;\n  for (int v = 0; v < g.V(); ++v)\n    aristas += grado(g, v);\n  return aristas / 2;\n}",
+      "complejidad": "O(V)"
+    },
+    {
+      "id": "matriz-adyacencia",
+      "titulo": "Matriz de adyacencia",
+      "contenido": "La matriz de adyacencia es una matriz de booleanos de tamaño V × V que representa las conexiones entre vértices. Cada arista tiene dos entradas en la matriz.",
+      "codigo": null,
+      "complejidad": "O(V^2)"
+    },
+    {
+      "id": "listas-adyacentes",
+      "titulo": "Listas de adyacentes",
+      "contenido": "Las listas de adyacentes son una representación eficiente para grafos dispersos. Se presenta el código C++ para calcular el grado de un vértice y el número de aristas.",
+      "codigo": "int grado(Grafo const& g, int v) {\n  int grado = 0;\n  for (int w : g.ady(v))\n    ++grado;\n  return grado;\n}\n\nint aristas(Grafo const& g) {\n  int aristas = 0;\n  for (int v = 0; v < g.V(); ++v)\n    aristas += grado(g, v);\n  return aristas / 2;\n}",
+      "complejidad": "O(V + A)"
+    },
+    {
+      "id": "representacion-elegida",
+      "titulo": "Representación elegida",
+      "contenido": "En la práctica, se prefieren las listas de adyacentes para grafos dispersos. Se comparan las complejidades de espacio y operaciones entre matrices de adyacencia y listas de adyacentes.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "implementacion-grafo",
+      "titulo": "Implementación de un grafo",
+      "contenido": "Se presenta la implementación de una clase Grafo en C++ que incluye métodos para añadir aristas y consultar adyacencias.",
+      "codigo": "using Adys = std::vector<int>;\nclass Grafo {\nprivate:\n  int _V;\n  int _A;\n  std::vector<Adys> _ady;\npublic:\n  Grafo(int V) : _V(V), _A(0), _ady(_V) {}\n  int V() const { return _V; }\n  int A() const { return _A; }\n  void ponArista(int v, int w) {\n    if (v < 0 || v >= _V || w < 0 || w >= _V)\n      throw std::domain_error(\"Vertice inexistente\");\n    ++_A;\n    _ady[v].push_back(w);\n    _ady[w].push_back(v);\n  }\n  Adys const& ady(int v) const {\n    if (v < 0 || v >= _V)\n      throw std::domain_error(\"Vertice inexistente\");\n    return _ady[v];\n  }\n};",
+      "complejidad": null
+    },
+    {
+      "id": "patron-diseno",
+      "titulo": "Patrón de diseño para el procesamiento de grafos",
+      "contenido": "Se propone un patrón de diseño donde la resolución de problemas sobre grafos se separa de su representación. Se crea una clase específica para cada problema que maneja el procesamiento y consulta de propiedades del grafo.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "ejemplo-conexion",
+      "titulo": "Ejemplo de conexión de vértices",
+      "contenido": "Se presenta un ejemplo de cómo determinar los vértices conectados a un vértice dado en un grafo. Se utiliza una clase Conexion para manejar las consultas de conexión.",
+      "codigo": "class Conexion {\npublic:\n  Conexion(Grafo const& g, int s);\n  bool conectado(int v) const;\n  int cuantos() const;\n};\n\nvoid resuelve(Grafo const& g, int s) {\n  Conexion conex(g,s);\n  cout << \"Vértices conectados a \" << s << \":\";\n  for (int v = 0; v < g.V(); ++v) {\n    if (v != s && conex.conectado(v))\n      cout << ' ' << v;\n  }\n  cout << '\\n';\n  if (conex.cuantos() != g.V()) cout << \"no \";\n  cout << \"es conexo\\n\";\n}",
+      "complejidad": null
+    }
+  ],
+  "complejidades": {
+    "grado": "O(grado(v))",
+    "aristas": "O(V + A)"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué es un grafo no dirigido?", "a": "Un conjunto de vértices y aristas que conectan pares de vértices sin dirección."},
+    {"q": "¿Cómo se representa un grafo usando listas de adyacentes?", "a": "Usando un vector de listas donde cada lista contiene los vértices adyacentes a un vértice dado."},
+    {"q": "¿Qué es un ciclo euleriano?", "a": "Un ciclo que utiliza cada arista del grafo exactamente una vez."},
+    {"q": "¿Qué es un grafo bipartito?", "a": "Un grafo cuyos vértices pueden dividirse en dos conjuntos donde las aristas solo conectan vértices de conjuntos distintos."},
+    {"q": "¿Cuál es la complejidad de calcular el número de aristas usando listas de adyacentes?", "a": "O(V + A)"}
+  ],
+  "errores_frecuentes": ["Confundir ciclos eulerianos con ciclos hamiltonianos", "No verificar la existencia de vértices antes de añadir aristas"],
+  "aplicaciones": ["Modelado de redes de transporte", "Análisis de redes sociales", "Optimización de rutas en mapas", "Diseño de circuitos electrónicos"]
+}

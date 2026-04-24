@@ -1,0 +1,60 @@
+{
+  "semana": 2,
+  "tipo": "teoria",
+  "archivo": "4_Colas_de_prioridad.pdf",
+  "titulo": "Colas de Prioridad",
+  "resumen": "Las colas de prioridad son estructuras de datos donde los elementos se atienden según su prioridad, no por orden de llegada. Se pueden implementar como colas de prioridad de mínimos o de máximos, y son útiles en diversas aplicaciones como la gestión de tareas o eventos.",
+  "conceptos_clave": ["Cola de prioridad", "FIFO", "Orden total", "STL", "priority_queue"],
+  "secciones": [
+    {
+      "id": "introduccion",
+      "titulo": "Colas de prioridad",
+      "contenido": "En las colas ordinarias se atiende por riguroso orden de llegada (FIFO). Sin embargo, en las colas de prioridad, los elementos se atienden según su prioridad. Cada elemento tiene una prioridad que determina quién va a ser el primero en ser atendido. El primero en ser atendido puede ser el elemento con menor valor o el elemento con mayor valor según se trate de colas de prioridad de mínimos o de máximos.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "ejemplo",
+      "titulo": "Ejemplo: cola de prioridad de máximos",
+      "contenido": "Se presenta un ejemplo de una cola de prioridad de máximos. Se comienza con una cola vacía y se van añadiendo elementos (15, 7, 10, 30, 23) en ese orden. Se muestra cómo el elemento con mayor valor es el primero en salir de la cola.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "tad",
+      "titulo": "TAD de las colas de prioridad",
+      "contenido": "El TAD de las colas de prioridad cuenta con operaciones como crear una cola vacía, insertar un elemento, consultar el elemento más prioritario, eliminar el primer elemento, determinar si la cola es vacía y consultar el número de elementos.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "stl",
+      "titulo": "Colas de prioridad en la STL de C++",
+      "contenido": "La librería queue de la STL contiene la clase priority_queue que implementa colas de prioridad de máximos. Se puede utilizar como colas de mínimos cambiando el objeto comparador, utilizando el operador greater<int>.",
+      "codigo": "priority_queue<int, vector<int>, greater<int>> cola_min;",
+      "complejidad": null
+    },
+    {
+      "id": "ucm",
+      "titulo": "Unidad Curiosa de Monitorización",
+      "contenido": "La Unidad Curiosa de Monitorización (UCM) gestiona el envío de datos a usuarios registrados, cada uno con un identificador único y un periodo de envío. Se utiliza una cola de prioridad para determinar el orden de los envíos, priorizando por el momento del próximo envío y, en caso de empate, por el identificador del usuario.",
+      "codigo": "struct registro {\nint momento;\nint id;\nint periodo;\n};\nbool operator<(registro const& a, registro const& b) {\nreturn b.momento < a.momento || (a.momento == b.momento && b.id < a.id);\n}\nbool resuelveCaso() {\nint N;\ncin >> N;\nif (N == 0) return false;\npriority_queue<registro> cola;\nfor (int i = 0; i < N; ++i) {\nint id_usu, periodo;\ncin >> id_usu >> periodo;\ncola.push({periodo, id_usu, periodo});\n}\nint envios;\ncin >> envios;\nwhile (envios--) {\nauto e = cola.top(); cola.pop();\ncout << e.id << '\\n';\ne.momento += e.periodo;\ncola.push(e);\n}\ncout << \"---\\n\";\nreturn true;\n}",
+      "complejidad": null
+    }
+  ],
+  "complejidades": {
+    "insertar": "O(log n)",
+    "consultar": "O(1)",
+    "eliminar": "O(log n)"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué es una cola de prioridad?", "a": "Es una estructura de datos donde los elementos se atienden según su prioridad."},
+    {"q": "¿Cómo se implementa una cola de prioridad de mínimos en C++?", "a": "Usando priority_queue con un comparador greater<int>."},
+    {"q": "¿Qué operación de una cola de prioridad tiene complejidad O(1)?", "a": "Consultar el elemento más prioritario."},
+    {"q": "¿Qué función de la STL de C++ implementa colas de prioridad?", "a": "La clase priority_queue."},
+    {"q": "¿Cómo se resuelve un empate en la Unidad Curiosa de Monitorización?", "a": "Por el identificador del usuario, en orden creciente."}
+  ],
+  "errores_frecuentes": ["Confundir el orden de prioridad en colas de mínimos y máximos", "No utilizar el comparador adecuado en la STL"],
+  "aplicaciones": ["Gestión de tareas en sistemas operativos", "Procesamiento de eventos en simulaciones", "Planificación de envíos en sistemas de monitoreo"]
+}

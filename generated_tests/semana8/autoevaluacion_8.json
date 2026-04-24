@@ -1,0 +1,160 @@
+[
+  {
+    "id": "semana8_autoevaluacion_q001",
+    "semana": 8,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "En un algoritmo voraz se llega a una solución mediante una secuencia de decisiones que más adelante podrían rectificarse en el caso de no obtenerse la solución óptima.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Las decisiones tomadas en cada paso de un algoritmo voraz nunca se rectifican. Es necesario demostrar previamente que dicha secuencia de decisiones conducen siempre a la solución óptima.",
+    "fuente": "Cuestionario de autoevaluación (semana 8)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_autoevaluacion_q002",
+    "semana": 8,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "Indica cuáles de los siguientes algoritmos sobre grafos son voraces:",
+    "opciones": {
+      "a": "Algoritmo de búsqueda en profundidad.",
+      "b": "Algoritmo de búsqueda en anchura.",
+      "c": "Algoritmo de Dijkstra.",
+      "d": "Algoritmo de Kruskal."
+    },
+    "correcta": "c",
+    "explicacion": "Los algoritmos de Kruskal y Dijkstra son voraces. Las decisiones que toman nunca se reconsideran y se garantiza que conducen a la solución óptima. El algoritmo de Kruskal encuentra el árbol de recubrimiento mínimo en un grafo valorado seleccionando las aristas por orden creciente de coste, siempre que no creen ciclos, hasta obtener un árbol de recubrimiento. El algoritmo de Dijkstra calcula los caminos mínimos en un digrafo valorado desde un vértice origen a todos los demás considerando los vértices en orden creciente de distancia al origen.",
+    "fuente": "Cuestionario de autoevaluación (semana 8)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_autoevaluacion_q003",
+    "semana": 8,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "El algoritmo voraz para resolver el problema de la mochila con n objetos que se pueden fraccionar y peso límite también tiende un coste en:",
+    "opciones": {
+      "a": "O(n log n)",
+      "b": "O(n²)",
+      "c": "O(n³)",
+      "d": "O(n)"
+    },
+    "correcta": "a",
+    "explicacion": "El coste del algoritmo voraz que resuelve el problema de la mochila real es independiente del peso límite. El coste está dominado por la fase de ordenar los objetos de mayor a menor valor por unidad de peso, que está en O(n log n) siendo n el número de objetos. La segunda fase, de selección de los objetos, los recorre todos en el caso peor y tiene coste en O(n).",
+    "fuente": "Cuestionario de autoevaluación (semana 8)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_autoevaluacion_q004",
+    "semana": 8,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "Indica la fracción (no nula) del último objeto elegido por el algoritmo voraz que resuelve el problema de la mochila real en el caso en que el peso límite es 75 y los objetos tienen los siguientes pesos y valores:",
+    "opciones": {
+      "a": "2/3",
+      "b": "1/2",
+      "c": "1/3",
+      "d": "1"
+    },
+    "correcta": "a",
+    "explicacion": "Aplicando la estrategia voraz, se consideran por orden los objetos 1, 2 y por último el 3. Los objetos 1 y 2 caben completos y del objeto 3 solamente cabe 2/3.",
+    "fuente": "Cuestionario de autoevaluación (semana 8)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_autoevaluacion_q005",
+    "semana": 8,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "Indica el valor de la solución óptima que devuelve el algoritmo voraz que resuelve el problema de la mochila real en el caso en que el peso límite es 75 y los objetos tienen los siguientes pesos y valores:",
+    "opciones": {
+      "a": "345",
+      "b": "420",
+      "c": "360",
+      "d": "330"
+    },
+    "correcta": "c",
+    "explicacion": "Aplicando la estrategia voraz, se consideran por orden los objetos 1, 2 y por último el 3. Los objetos 1 y 2 caben completos y del objeto 3 solamente cabe 2/3 por lo que el valor es 90 + 150 + 2*180/3 = 360.",
+    "fuente": "Cuestionario de autoevaluación (semana 8)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_autoevaluacion_q006",
+    "semana": 8,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "El valor de la mochila devuelto por la estrategia voraz que resuelve el problema de la mochila real es mayor o igual que el valor de la mochila de la solución óptima del problema de la mochila en que los objetos no se pueden fraccionar.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. Puesto que hemos demostrado que el valor de la mochila que devuelve la estrategia voraz es óptimo, dicho valor es superior de cualquier solución que respete la restricción de peso límite del problema. En particular, lo es del valor de todas aquellas soluciones en las que los objetos no se fraccionan y por tanto también del valor de la mejor de ellas.",
+    "fuente": "Cuestionario de autoevaluación (semana 8)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_autoevaluacion_q007",
+    "semana": 8,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "Una estrategia óptima para resolver la versión del problema de la mochila real consiste en seleccionar los objetos de mayor a menor valor.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Supongamos peso límite 2 y los objetos con valores {6, 5, 3} y respectivos pesos {2, 1, 1}. La estrategia mencionada seleccionaría solo el objeto de valor 6, pero la solución que selecciona el segundo y tercer objeto tiene valor 8.",
+    "fuente": "Cuestionario de autoevaluación (semana 8)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_autoevaluacion_q008",
+    "semana": 8,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "El algoritmo voraz que resuelve el problema de la mochila real considera los objetos ordenados de mayor a menor valor por unidad de peso.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. Se puede demostrar mediante el método de reducción de diferencias que dicha estrategia es óptima para resolver el problema.",
+    "fuente": "Cuestionario de autoevaluación (semana 8)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_autoevaluacion_q009",
+    "semana": 8,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "Supongamos una versión del problema de la mochila real en que todos los objetos tienen el mismo peso, entonces la estrategia que elige los objetos de mayor a menor valor es óptima para ese problema.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. Si todos los objetos tienen el mismo peso, su ordenación de mayor a menor valor coincide con su ordenación de mayor a menor valor por unidad de peso (salvo por las posibles permutaciones entre objetos del mismo valor), por lo que en tal caso la estrategia coincide con la óptima.",
+    "fuente": "Cuestionario de autoevaluación (semana 8)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_autoevaluacion_q010",
+    "semana": 8,
+    "tipo": "autoevaluacion",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "En el problema de la mochila real la solución óptima es única.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Si hay varios objetos con el mismo valor por unidad de peso, puede haber varias soluciones. Por ejemplo, supongamos peso límite 3 y objetos con valores {4, 8} y pesos respectivos {2, 4}. Tanto la solución que consiste en coger el primer objeto completo y 1/4 del segundo, como la que toma 3/4 del segundo objeto, o la que consiste en coger la mitad de cada uno de los objetos, son soluciones óptimas con valor 6.",
+    "fuente": "Cuestionario de autoevaluación (semana 8)_ Revisión del intento - C_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  }
+]

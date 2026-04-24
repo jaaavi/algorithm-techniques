@@ -1,0 +1,36 @@
+{
+  "semana": 3,
+  "tipo": "problema",
+  "archivo": "prob-12 points go to….pdf",
+  "id": "12_points_go_to",
+  "titulo": "12 points go to…",
+  "tema": "Heapsort/IndexPQ",
+  "dificultad": 4,
+  "enunciado": "Eurovisión es un festival que cada año reúne a decenas de países en torno a un mismo escenario. Las votaciones, que combinan el veredicto de jurados profesionales y del público, se han convertido en uno de los momentos más emocionantes de la velada. No es raro que la clasificación dé giros inesperados: en 2016, por ejemplo, Australia parecía encaminada a la victoria con gran ventaja tras el voto de los jurados, pero Ucrania remontó en el último momento gracias al televoto. En 2022, España pasó de posiciones intermedias a rozar el podio final tras recibir una avalancha de puntos del público. No siempre, sin embargo, los puntos van en positivo. A veces el jurado impone penalizaciones: una actuación con errores técnicos, un fallo en la puesta en escena o un incumplimiento del reglamento pueden restar puntos al marcador de un país. Así, la clasificación puede dar giros todavía más inesperados: lo que parecía una victoria segura puede convertirse en derrota si llegan varias sanciones seguidas. Estos vuelcos mantienen en vilo a millones de espectadores, que no saben quién será finalmente coronado ganador hasta el último instante. Tenemos el encargo de desarrollar un software que gestione una votación de Eurovisión. Cada país empieza con cero puntos, y durante el concurso recibe incrementos o decrementos de puntuación. Además, en cualquier momento puede necesitarse conocer qué país va en cabeza y cuántos puntos tiene en ese momento. El software debe procesar los eventos de forma que permita responder a esas consultas.",
+  "entrada": "La entrada está formada por diversos casos de prueba. Para cada caso, la primera línea contiene un número positivo N, el número de eventos (como mucho 500.000). A continuación siguen N líneas, cada una describiendo un evento según uno de los dos formatos siguientes: • nombre entero, que indica que el país nombre recibe (o pierde, si el entero es negativo) esa cantidad de puntos. • ?, que representa una consulta: qué país ocupa la primera posición en ese momento y cuál es su puntuación actual. Los valores de los incrementos o decrementos son como mucho 100 en valor absoluto. Se garantiza que habrá al menos un país con puntuación cuando se realice una consulta. La entrada termina con el último caso.",
+  "salida": "Para cada caso de prueba, por cada línea con una ? en la entrada, el programa debe escribir en una línea el nombre del país que va primero en ese momento, seguido de un espacio y su puntuación actual. En caso de empate en la puntuación máxima, se considerará líder el país cuyo nombre sea lexicográficamente menor (comparación estándar de cadenas). Tras la salida de cada caso de prueba se escribirá una línea más con tres guiones, ---.",
+  "restricciones": "N como mucho 500.000, incrementos o decrementos como mucho 100 en valor absoluto.",
+  "ejemplo": {
+    "input": "6\nSpain 12\nItaly 10\n?\nFrance 18\nSpain -5\n?\n10\nGermany 8\nFrance 8\n?\nSpain 12\n?\nSpain 8\nItaly 22\n?\nItaly -7\n?",
+    "output": "Spain 12\nFrance 18\n---\nFrance 8\nSpain 12\nItaly 22\nSpain 20\n---"
+  },
+  "tags": ["Eurovisión", "votación", "consulta", "puntuación", "gestión de eventos"],
+  "como_reconocerlo": "Problemas que requieren gestionar puntuaciones dinámicas y responder a consultas de máximo.",
+  "idea_clave": "Usar una estructura de datos que permita actualizar puntuaciones y obtener el máximo eficientemente.",
+  "estrategia": [
+    "Inicializar una estructura de datos para almacenar las puntuaciones de los países.",
+    "Procesar cada evento: actualizar la puntuación o realizar una consulta.",
+    "Para consultas, determinar el país con la puntuación máxima y manejar empates lexicográficamente."
+  ],
+  "plantilla_codigo": "class Eurovision {\npublic:\n    void addPoints(const std::string& country, int points) {\n        // Actualizar la puntuación del país\n    }\n    std::pair<std::string, int> getLeader() {\n        // Devolver el país con la puntuación máxima\n    }\n};\n\nint main() {\n    // Leer entrada y procesar eventos\n    return 0;\n}",
+  "pistas": [
+    "Considera cómo manejar eficientemente las actualizaciones y consultas de máximos.",
+    "Piensa en cómo resolver empates usando el orden lexicográfico de los nombres."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo gestiona las puntuaciones de los países usando una estructura de datos eficiente para actualizaciones y consultas. Se asegura de que las consultas devuelvan el país con la puntuación más alta, manejando empates mediante comparación lexicográfica. La complejidad está dominada por las operaciones de actualización y consulta, que deben ser rápidas para manejar hasta 500,000 eventos.",
+  "errores_comunes": [
+    "No manejar correctamente los empates lexicográficos.",
+    "Usar una estructura de datos ineficiente para las actualizaciones y consultas."
+  ]
+}

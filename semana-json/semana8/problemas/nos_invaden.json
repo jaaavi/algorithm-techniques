@@ -1,0 +1,36 @@
+{
+  "semana": 8,
+  "tipo": "problema",
+  "archivo": "prob-¡Nos invaden!.pdf",
+  "id": "nos_invaden",
+  "titulo": "¡Nos invaden!",
+  "tema": "Greedy I",
+  "dificultad": 3,
+  "enunciado": "¡Nos invaden! El enemigo, armado hasta los dientes con palos y piedras, ha desembarcado en barcas hinchables en las costas de nuestra patria invadiendo una serie de ciudades. Los servicios de inteligencia están informados del número de efectivos enemigos que se encuentran en cada una de las ciudades invadidas. Para contraatacar, nuestra Unidad de Combate Militar dispone de tantos equipos listos para intervenir como ciudades invadidas. Cada uno de estos equipos consta de un número de efectivos completamente equipados y entrenados. Para garantizar el éxito de la intervención en una ciudad es necesario que contemos al menos con tantos efectivos de defensa como el enemigo. ¿Puedes ayudarles a decidir la forma en la que repartir los equipos de defensa entre las ciudades invadidas (un equipo por ciudad) de tal forma que se maximice el número de éxitos garantizados?",
+  "entrada": "La entrada consta de una serie de casos de prueba. Para cada caso, primero aparece el número N (entre 1 y 100.000) de ciudades invadidas y equipos de defensa. A continuación aparecen dos líneas con N enteros cada una, la primera con los números de efectivos enemigos en cada una de las ciudades invadidas y la segunda con los números de efectivos de cada uno de los equipos de defensa (todos ellos números entre 1 y 1.000.000).",
+  "salida": "Para cada caso de prueba debe escribirse una línea con el número máximo de ciudades donde se puede garantizar la victoria.",
+  "restricciones": "N entre 1 y 100.000; efectivos entre 1 y 1.000.000",
+  "ejemplo": {
+    "input": "4\n40 20 80 30\n25 50 35 40\n4\n40 50 60 70\n99 25 30 50",
+    "output": "3\n2"
+  },
+  "tags": ["greedy", "sorting", "matching", "optimization"],
+  "como_reconocerlo": "Problemas que requieren maximizar un conteo de éxitos bajo restricciones de recursos.",
+  "idea_clave": "Ordenar ambos conjuntos y emparejar de manera óptima para maximizar el número de éxitos.",
+  "estrategia": [
+    "Ordenar los efectivos enemigos de menor a mayor.",
+    "Ordenar los equipos de defensa de menor a mayor.",
+    "Usar un enfoque de dos punteros para emparejar equipos con ciudades."
+  ],
+  "plantilla_codigo": "int maxVictorias(vector<int>& enemigos, vector<int>& defensas) {\n    sort(enemigos.begin(), enemigos.end());\n    sort(defensas.begin(), defensas.end());\n    int victorias = 0;\n    int i = 0, j = 0;\n    while (i < enemigos.size() && j < defensas.size()) {\n        if (defensas[j] >= enemigos[i]) {\n            victorias++;\n            i++;\n        }\n        j++;\n    }\n    return victorias;\n}",
+  "pistas": [
+    "Considera ordenar ambos conjuntos de efectivos.",
+    "Intenta emparejar los equipos de defensa más pequeños posibles que puedan vencer a los enemigos."
+  ],
+  "solucion_codigo": "int maxVictorias(vector<int>& enemigos, vector<int>& defensas) {\n    sort(enemigos.begin(), enemigos.end());\n    sort(defensas.begin(), defensas.end());\n    int victorias = 0;\n    int i = 0, j = 0;\n    while (i < enemigos.size() && j < defensas.size()) {\n        if (defensas[j] >= enemigos[i]) {\n            victorias++;\n            i++;\n        }\n        j++;\n    }\n    return victorias;\n}",
+  "explicacion": "El algoritmo ordena ambos conjuntos de efectivos y utiliza un enfoque de dos punteros para emparejar cada equipo de defensa con el enemigo más débil que pueda vencer. Esto maximiza el número de victorias garantizadas. La complejidad es O(N log N) debido a la ordenación.",
+  "errores_comunes": [
+    "No ordenar los efectivos antes de emparejar.",
+    "Intentar emparejar sin usar un enfoque de dos punteros, lo que puede llevar a soluciones subóptimas."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "semana": 3,
+  "tipo": "teoria",
+  "archivo": "7 IndexPQ.pdf",
+  "titulo": "Colas con prioridades variables",
+  "resumen": "El tema aborda las colas de prioridad con prioridades variables, donde se pueden modificar las prioridades de los elementos ya presentes en la cola. Se introduce la clase IndexPQ que permite gestionar estas operaciones de manera eficiente.",
+  "conceptos_clave": ["Colas de prioridad", "Prioridades variables", "IndexPQ", "Flotar", "Hundir"],
+  "secciones": [
+    {
+      "id": "introduccion",
+      "titulo": "Colas de prioridad con prioridades variables",
+      "contenido": "En ocasiones, es necesario referirse a elementos que ya están en la cola de prioridad para cambiarles su prioridad. Para ello, se asocia un número distinto a cada elemento y se utiliza ese índice para referirse a él. Se asume que el número de elementos es fijo, N, y que están identificados con índices de 0 a N – 1.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "indexpq",
+      "titulo": "IndexPQ",
+      "contenido": "La clase IndexPQ<T> permite crear una cola de prioridad vacía, insertar elementos, modificar la prioridad de un elemento, consultar el elemento más prioritario, eliminar el primer elemento, determinar si la cola está vacía y consultar el número de elementos. Las operaciones principales son: IndexPQ(int N), void push(int e, T const& p), void update(int e, T const& p), Par const& top() const, void pop(), bool empty() const, int size() const.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "representacion",
+      "titulo": "Representación",
+      "contenido": "La clase IndexPQ utiliza un vector para almacenar los pares <elem, prioridad> y otro vector para las posiciones de los elementos en el array. Un objeto función Comparator se utiliza para comparar prioridades.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "implementacion",
+      "titulo": "Implementación",
+      "contenido": "La implementación de IndexPQ incluye métodos como push, pop, update, flotar y hundir. El método push inserta un elemento y ajusta su posición mediante flotar. El método pop elimina el elemento más prioritario y ajusta la estructura mediante hundir. El método update modifica la prioridad de un elemento y ajusta su posición mediante flotar o hundir según sea necesario.",
+      "codigo": "template <typename T, typename Comparator = std::less<T>>\nclass IndexPQ {\npublic:\n    struct Par { int elem; T prioridad; };\nprivate:\n    std::vector<Par> array;\n    std::vector<int> posiciones;\n    Comparator antes;\npublic:\n    IndexPQ(int N, Comparator c = Comparator()) :\n        array(1), posiciones(N, 0), antes(c) {}\n    Par const& top() const {\n        if (size() == 0)\n            throw std::domain_error(\"No se puede consultar el primero de una cola vacia\");\n        else\n            return array[1];\n    }\n    void push(int e, T const& p) {\n        if (posiciones.at(e) != 0)\n            throw std::invalid_argument(\"No se pueden insertar elementos repetidos.\");\n        else {\n            array.push_back({e, p});\n            posiciones[e] = size();\n            flotar(size());\n        }\n    }\n    void pop() {\n        if (size() == 0)\n            throw std::domain_error(\"No se puede eliminar el primero de una cola vacía.\");\n        else {\n            posiciones[array[1].elem] = 0;\n            if (size() > 1) {\n                array[1] = array.back(); array.pop_back();\n                posiciones[array[1].elem] = 1;\n                hundir(1);\n            } else\n                array.pop_back();\n        }\n    }\n    void update(int e, T const& p) {\n        int i = posiciones.at(e);\n        if (i == 0)\n            push(e, p);\n        else {\n            array[i].prioridad = p;\n            if (i != 1 && antes(array[i].prioridad, array[i/2].prioridad))\n                flotar(i);\n            else\n                hundir(i);\n        }\n    }\nprivate:\n    void flotar(int i) {\n        Par parmov = array[i];\n        int hueco = i;\n        while (hueco != 1 && antes(parmov.prioridad, array[hueco/2].prioridad)) {\n            array[hueco] = array[hueco/2];\n            posiciones[array[hueco].elem] = hueco;\n            hueco /= 2;\n        }\n        array[hueco] = parmov;\n        posiciones[array[hueco].elem] = hueco;\n    }\n    void hundir(int i) {\n        Par parmov = array[i];\n        int hueco = i;\n        int hijo = 2*hueco;\n        while (hijo <= size()) {\n            if (hijo < size() && antes(array[hijo + 1].prioridad, array[hijo].prioridad))\n                ++hijo;\n            if (antes(array[hijo].prioridad, parmov.prioridad)) {\n                array[hueco] = array[hijo];\n                posiciones[array[hueco].elem] = hueco;\n                hueco = hijo; hijo = 2*hueco;\n            } else break;\n        }\n        array[hueco] = parmov;\n        posiciones[array[hueco].elem] = hueco;\n    }\n};",
+      "complejidad": null
+    }
+  ],
+  "complejidades": {
+    "push": "O(log N)",
+    "pop": "O(log N)",
+    "update": "O(log N)"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué es una cola de prioridad con prioridades variables?", "a": "Es una estructura que permite modificar las prioridades de los elementos ya presentes en la cola."},
+    {"q": "¿Cómo se identifica a los elementos en una IndexPQ?", "a": "Se identifican mediante índices únicos de 0 a N-1."},
+    {"q": "¿Qué hace el método push en IndexPQ?", "a": "Inserta un elemento en la cola y ajusta su posición mediante el método flotar."},
+    {"q": "¿Qué sucede si intentas insertar un elemento repetido en IndexPQ?", "a": "Se lanza una excepción std::invalid_argument."},
+    {"q": "¿Cómo se ajusta la posición de un elemento al modificar su prioridad en IndexPQ?", "a": "Se utiliza el método flotar o hundir según sea necesario."}
+  ],
+  "errores_frecuentes": ["Intentar insertar elementos repetidos en la cola.", "Consultar o eliminar elementos de una cola vacía."],
+  "aplicaciones": ["Gestión de tareas con prioridades cambiantes en sistemas operativos.", "Sistemas de planificación donde las prioridades de las tareas pueden cambiar."]
+}

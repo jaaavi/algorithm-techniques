@@ -1,0 +1,38 @@
+{
+  "semana": 3,
+  "tipo": "problema",
+  "archivo": "prob-Tridente de temas candentes.pdf",
+  "id": "tridente_de_temas_candentes",
+  "titulo": "Tridente de temas candentes",
+  "tema": "Heapsort/IndexPQ",
+  "dificultad": 4,
+  "enunciado": "Corría el año 2006 cuando el joven Jack Dorsey inventó, no se sabe si en un garaje o en un observatorio ornitológico, un servicio de mensajes cortos públicos de no más de 140 caracteres. Unos cuantos de esos 140 caracteres se pueden emplear en citar a otros usuarios escribiendo @nombre o hacer referencia a temas con #etiqueta donde etiqueta es una cadena de texto sin espacios. La plataforma ofrecía en directo una lista de los temas candentes, aquellos que habían sido citados más veces en los últimos minutos. Sin embargo, hace unos años, un siniestro multimillonario tiró de chequera para comprar la red social, cambiarla de nombre a X y manejarla a su antojo. Entre otros cambios, empezó a cobrar por todo, incluso por el servicio que ofrecía los tres temas más citados. Con el propósito de seguir enterado de las tendencias sin contribuir a engrosar la ya abultada faltriquera del magnate, estás elaborando un sistema para calcular los temas más candentes por ti mismo. Has programado un web scraper que proporciona periódicamente actualizaciones del número de citas de cada tema y ahora quieres calcular con ellas el podio de los tres temas más citados en los últimos 15 minutos. Estas actualizaciones pueden ser C tema n cuando el tema tema ha recibido n citas desde la última actualización o E tema n cuando han expirado n citas del tema tema de las comunicadas anteriormente por haber pasado los 15 minutos. Cuando se reciba el comando TC se desea obtener el podio de las tres palabras más citadas en la última franja. En caso de empate, queremos priorizar las tendencias más recientes, así que quedarán primero los temas cuyo último evento C haya llegado más tarde. Los temas sin ninguna cita no aparecerán en ningún caso.",
+  "entrada": "La entrada está formada por diversos casos de prueba. Para cada caso, primero aparece en una línea el número n de eventos (como mucho 1.000.000) y a continuación aparecen n líneas que describen cada uno de estos eventos. La descripción de un evento comienza por una palabra que indica su tipo (TC, C o E), que en el caso de los eventos C y E el tipo viene seguido de dos argumentos: el tema citado (una palabra) y el número de citas que aumentan o disminuyen (un entero positivo). La entrada termina con el último caso.",
+  "salida": "Para cada consulta TC se escribirá el podio de temas más citados de mayor a menor. Cada entrada del podio se escribirá en una línea formada por el número de orden (1, 2 o 3), un espacio y el tema correspondiente. Si hubieran aparecido menos de tres temas, se escribirán solo los primeros puestos (que podrían ser ninguno). Cada caso de prueba terminará con tres guiones ---.",
+  "restricciones": "n <= 1.000.000",
+  "ejemplo": {
+    "input": "9\nC quickSort 31\nC mergeSort 40\nC burbuja 17\nC quickSort 8\nTC\nC heapSort 19\nC burbuja 1\nE mergeSort 6\nTC\n5\nC Hulk 1000\nC Ironman 3000\nE Hulk 1000\nC Superman 3000\nTC",
+    "output": "1 mergeSort\n2 quickSort\n3 burbuja\n1 quickSort\n2 mergeSort\n3 heapSort\n---\n1 Superman\n2 Ironman\n---"
+  },
+  "tags": ["heaps", "priority queue", "sorting", "stream processing", "data structures"],
+  "como_reconocerlo": "Problemas que requieren mantener un top-k de elementos dinámicamente actualizados.",
+  "idea_clave": "Usar una cola de prioridad para mantener los temas más citados y actualizarla eficientemente con cada evento.",
+  "estrategia": [
+    "Inicializar una estructura de datos para almacenar los temas y sus conteos.",
+    "Procesar cada evento, actualizando los conteos de los temas.",
+    "Para cada consulta TC, usar una cola de prioridad para obtener los tres temas más citados.",
+    "Considerar el tiempo del último evento C para resolver empates."
+  ],
+  "plantilla_codigo": "class Tema {\npublic:\n    string nombre;\n    int citas;\n    int tiempoUltimoC;\n    // Constructor y otros métodos\n};\n\nint main() {\n    int n;\n    while (cin >> n) {\n        // Mapa para almacenar temas y sus citas\n        map<string, Tema> temas;\n        for (int i = 0; i < n; ++i) {\n            string tipo, tema;\n            int num;\n            cin >> tipo;\n            if (tipo == \"C\") {\n                cin >> tema >> num;\n                // Actualizar citas\n            } else if (tipo == \"E\") {\n                cin >> tema >> num;\n                // Reducir citas\n            } else if (tipo == \"TC\") {\n                // Obtener y mostrar el podio\n            }\n        }\n        cout << \"---\" << endl;\n    }\n    return 0;\n}",
+  "pistas": [
+    "Considera cómo podrías usar una cola de prioridad para mantener los temas más citados.",
+    "Piensa en cómo manejar los empates usando el tiempo del último evento C."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza una cola de prioridad para mantener los temas más citados, actualizando eficientemente con cada evento. La complejidad está dominada por las operaciones de inserción y eliminación en la cola de prioridad, que son logarítmicas respecto al número de temas.",
+  "errores_comunes": [
+    "No manejar correctamente los empates en el conteo de citas.",
+    "Olvidar actualizar el tiempo del último evento C para cada tema.",
+    "No considerar temas con cero citas en el podio."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "semana": 4,
+  "tipo": "problema",
+  "archivo": "prob-¡Las noticias vuelan!.pdf",
+  "id": "las_noticias_vuelan",
+  "titulo": "¡Las noticias vuelan!",
+  "tema": "Grafos No Dirigidos",
+  "dificultad": 4,
+  "enunciado": "En una red social hay una serie de usuarios que se comunican entre ellos dentro de una serie de grupos de amigos. Queremos analizar el proceso de distribución de noticias entre estos usuarios. Inicialmente, algún usuario recibe una noticia de una fuente externa. Entonces envía la noticia a sus amigos en la red (dos usuarios son amigos si hay al menos un grupo al que pertenezcan ambos). Los amigos envían a su vez esa noticia a sus amigos y el proceso continua así hasta que no exista una pareja de amigos tal que uno de ellos conozca la noticia y el otro no. Para cada usuario de la red, queremos saber cuántos usuarios terminarían conociendo la noticia si inicialmente solamente ese usuario la conocía.",
+  "entrada": "La entrada está formada por una serie de casos, cada uno de los cuales ocupa varías líneas. En la primera línea de cada caso aparecen dos números: el número N de usuarios de la red y el número M de grupos (1 ≤N, M ≤100.000). A continuación aparecen M líneas describiendo esos grupos. Para cada grupo, la descripción comienza con el número de usuarios del grupo (entre 0 y N) seguido de los identificadores de esos usuarios (todos distintos), números entre 1 y N. La suma de los tamaños de todos los grupos no es mayor que 500.000.",
+  "salida": "Para cada caso se escribirá una línea con N números. El número i-ésimo indicará el número de usuarios que terminarían conociendo la noticia si el usuario i fuera quien comenzara a distribuirla.",
+  "restricciones": "1 ≤ N, M ≤ 100.000; La suma de los tamaños de todos los grupos no es mayor que 500.000.",
+  "ejemplo": {
+    "input": "7 5\n3 2 5 4\n0\n2 1 2\n1 1\n2 6 7\n4 2\n1 1\n1 3",
+    "output": "4 4 1 4 4 2 2\n1 1 1 1"
+  },
+  "tags": ["grafos", "conectividad", "componentes conexas", "búsqueda en anchura", "búsqueda en profundidad"],
+  "como_reconocerlo": "Problemas que involucran la propagación de información en una red social o grupos de usuarios.",
+  "idea_clave": "Determinar las componentes conexas del grafo implícito formado por los usuarios y grupos.",
+  "estrategia": [
+    "Construir un grafo donde los nodos son usuarios y hay una arista entre dos nodos si pertenecen al mismo grupo.",
+    "Usar un algoritmo de búsqueda (BFS o DFS) para encontrar todas las componentes conexas del grafo.",
+    "Para cada usuario, determinar el tamaño de la componente conexa a la que pertenece."
+  ],
+  "plantilla_codigo": "void resolverCaso() {\n    int N, M;\n    cin >> N >> M;\n    // Leer los grupos y construir el grafo\n    // Vector para marcar componentes\n    vector<int> componente(N, -1);\n    // BFS o DFS para encontrar componentes conexas\n    for (int i = 0; i < N; ++i) {\n        if (componente[i] == -1) {\n            // Iniciar búsqueda desde el nodo i\n        }\n    }\n    // Imprimir el tamaño de la componente para cada usuario\n}",
+  "pistas": [
+    "Piensa en cómo los grupos de usuarios pueden formar un grafo no dirigido.",
+    "Considera usar una estructura de datos para representar componentes conexas."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo construye un grafo donde cada nodo representa un usuario y las aristas representan la pertenencia a un mismo grupo. Luego, utiliza BFS o DFS para identificar las componentes conexas del grafo. La complejidad es O(N + M) debido a la exploración de todos los nodos y aristas.",
+  "errores_comunes": [
+    "No considerar que un usuario puede pertenecer a múltiples grupos.",
+    "No manejar correctamente la entrada cuando un grupo tiene cero usuarios."
+  ]
+}

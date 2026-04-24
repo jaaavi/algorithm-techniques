@@ -1,0 +1,36 @@
+{
+  "semana": 8,
+  "tipo": "problema",
+  "archivo": "prob-Planificación de conferencias.pdf",
+  "id": "planificacion_de_conferencias",
+  "titulo": "Planificación de conferencias",
+  "tema": "Greedy I",
+  "dificultad": 3,
+  "enunciado": "En la Universidad de Conocimientos Magníficos, la semana de la ciencia es uno de los eventos más esperados del año. Cientos de investigadores, estudiantes y curiosos llenan los pasillos para asistir a conferencias sobre los temas más diversos: desde inteligencia artificial y energías renovables hasta filosofía de la ciencia y arqueología digital. Durante varios días, el campus se convierte en un hervidero de ideas, debates y descubrimientos compartidos. Sin embargo, detrás del entusiasmo del público hay un enorme trabajo de organización. Cada conferencia tiene una hora de inicio y una de fin que no se pueden modificar, y las salas disponibles son limitadas. Si dos conferencias se solapan en el tiempo, no pueden celebrarse en la misma sala. El éxito del evento depende de que todas encuentren un espacio adecuado, sin conflictos de horario. Tu misión es ayudar al comité organizador a planificar el uso de las salas de forma impecable. Para ello, deberás determinar cuántas salas se necesitan como mínimo para acomodar todas las conferencias y, además, proporcionar una asignación válida que indique en qué sala se celebra cada una. En otras palabras, tendrás que diseñar una planificación eficiente que permita que cada charla tenga su lugar y su momento, sin solapamientos y con el menor uso posible de recursos.",
+  "entrada": "La entrada contiene varios casos de prueba. Cada caso comienza con una línea con el número N de conferencias (1 ≤N ≤250.000). A continuación vienen N líneas, cada una con dos números que representan la hora de comienzo y de finalización de una de las conferencias (la hora de comienzo siempre es estrictamente menor que la de finalización). Estos tiempos son números enteros entre 0 y 10^9. La entrada terminará con un caso sin conferencias (N = 0), que no debe procesarse.",
+  "salida": "Para cada caso de prueba se escribirá una planificación posible que use el mínimo número de salas, de forma que no se solapen conferencias dentro de una misma sala. El formato es el siguiente: Una línea con un entero R: el número mínimo de salas necesarias. Una línea con N enteros r1 r2 … rN (1 ≤ri ≤R), donde ri es el identificador de la sala asignada a la conferencia i (las conferencias se numeran de 1 a N por el orden en que aparecen en la entrada).",
+  "restricciones": "1 ≤ N ≤ 250,000, 0 ≤ tiempo ≤ 10^9",
+  "ejemplo": {
+    "input": "3\n1 5\n3 10\n6 12\n2\n5 10\n1 5\n3\n1 5\n2 6\n3 7\n0",
+    "output": "2\n1 2 1\n1\n1 1\n3\n1 3 2"
+  },
+  "tags": ["Greedy", "Interval Scheduling", "Conference Room Allocation", "Event Planning"],
+  "como_reconocerlo": "Problemas que requieren asignar recursos limitados a eventos con restricciones de tiempo.",
+  "idea_clave": "Usar un enfoque greedy para asignar salas a conferencias basándose en el orden de finalización.",
+  "estrategia": [
+    "Ordenar las conferencias por hora de inicio.",
+    "Usar una estructura de datos para rastrear las salas disponibles y sus tiempos de finalización.",
+    "Asignar cada conferencia a la primera sala disponible o abrir una nueva sala si es necesario."
+  ],
+  "plantilla_codigo": "struct Conferencia {\n    int inicio, fin;\n};\n\nint main() {\n    int N;\n    while (cin >> N && N != 0) {\n        vector<Conferencia> conferencias(N);\n        for (int i = 0; i < N; ++i) {\n            cin >> conferencias[i].inicio >> conferencias[i].fin;\n        }\n        // Ordenar conferencias por hora de inicio\n        // Implementar algoritmo greedy para asignar salas\n        // Imprimir el número mínimo de salas y la asignación\n    }\n    return 0;\n}",
+  "pistas": [
+    "Considera ordenar las conferencias por su hora de inicio.",
+    "Piensa en cómo podrías usar una estructura de datos para mantener un seguimiento de las salas y sus tiempos de finalización."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo ordena las conferencias por hora de inicio y utiliza una estructura de datos para asignar salas de manera eficiente. Al mantener un seguimiento de los tiempos de finalización de las salas, se puede determinar rápidamente si una conferencia puede ser asignada a una sala existente o si se necesita una nueva. La complejidad es O(N log N) debido a la ordenación inicial.",
+  "errores_comunes": [
+    "No ordenar las conferencias correctamente antes de asignar salas.",
+    "No actualizar adecuadamente los tiempos de finalización de las salas, lo que lleva a asignaciones incorrectas."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "semana": 3,
+  "tipo": "problema",
+  "archivo": "prob-La batalla de las audiencias.pdf",
+  "id": "la_batalla_de_las_audiencias",
+  "titulo": "La batalla de las audiencias",
+  "tema": "Heapsort/IndexPQ",
+  "dificultad": 4,
+  "enunciado": "Telémaco Cámara ha empezado sus prácticas en la empresa de análisis de audiencias televisivas Cajatonta S.L. En su nuevo trabajo ha descubierto que en unos pocos miles de casas hay instalados unos aparatos llamados audímetros que registran y transmiten qué canal de televisión se está viendo. Esa información luego se extrapola para calcular el dato de audiencia final. La franja de máxima audiencia o prime time, justo después del telediario nocturno, es la más emocionante. Numerosos espectadores cambian de canal como revoltosos insectos sin esperar siquiera al intermedio y así queda reflejado en los datos en tiempo real que llegan a la oficina. A partir de estos datos, Telémaco y sus nuevos compañeros calculan diversas estadísticas como el share, el minuto de oro, etc. Nuestro amigo ha recibido un nuevo encargo para ponerle a prueba: ha de programar un algoritmo que calcule qué canal ha sido el más visto durante más tiempo en una franja horaria. Por ejemplo, ayer La 1 fue el canal más visto durante 90 de los 120 minutos del prime time, Antena 3 lo fue durante la media hora restante y los demás nunca lideraron las audiencias: 15 30 45 60 100 120 1000 5000 10000 15000 Los datos de los que dispone Telémaco son los reportes extrapolados de los audímetros, que permiten saber cuántos espectadores estaban viendo cada canal en cada minuto. Siempre se recibirá un reporte para el minuto 0 de la franja con los datos de audiencia de todos los canales, y a continuación llegarán sucesivos reportes (no más de uno por minuto) con el número de espectadores actualizado de aquellos canales en los que haya cambiado. Nunca dos canales han empatado con el máximo número de espectadores. A Telémaco todo esto se le está volviendo demasiado complicado. Por favor, ayúdale, que le va a dar un telele.",
+  "entrada": "La entrada se compone de diversos casos de prueba. Cada caso comienza con una línea en la que aparecen separados por espacios la duración D en minutos de la franja (entre 1 y 106), el número C de canales (entre 1 y 106) y el número N de actualizaciones (entre 0 y D - 1). A continuación aparece otra línea con C números indicando las audiencias en el minuto cero de todos los canales. Siguen N líneas describiendo sendas actualizaciones con el formato m c1 e1 ⋯cu eu -1, donde m identifica el minuto [m, m + 1) al que se refieren los datos (entre 1 y D - 1, desde el inicio de la franja), ck es un número de canal (entre 1 y C) y ek el número de televidentes en el minuto m y en adelante hasta que vuelva a cambiar (ambos repetidos una o más veces). Un canal no aparece más de una vez en una actualización y estas están ordenadas cronológicamente. La entrada termina con el último caso.",
+  "salida": "Para cada caso se escribirán múltiples líneas, cada una con el identificador de un canal seguido del número de minutos que ha permanecido como el más visto, ordenadas por este segundo número de mayor a menor y en caso de empate por el número del canal, de menor a mayor. No aparecerán canales que no hayan sido nunca los más vistos. Cada caso de prueba terminará con tres guiones ---.",
+  "restricciones": "D entre 1 y 106, C entre 1 y 106, N entre 0 y D - 1.",
+  "ejemplo": {
+    "input": "120 3 5\n9000 1000 15000\n15 1 13000\n3\n8000 -1\n30\n3 11000 -1\n45 1\n9000 2 3500\n-1\n60 1 14000\n-1\n100 1 13000 2 5000 3 10000 -1",
+    "output": "1 90\n3 30\n---"
+  },
+  "tags": ["audiencias", "heaps", "ordenación", "actualizaciones", "tiempo real"],
+  "como_reconocerlo": "Problemas que requieren mantener y actualizar el máximo de un conjunto de valores con cambios frecuentes.",
+  "idea_clave": "Usar una estructura de datos que permita actualizar y consultar el máximo eficientemente, como un heap.",
+  "estrategia": [
+    "Inicializar un heap con las audiencias del minuto cero.",
+    "Procesar cada actualización, modificando el heap según los cambios de audiencia.",
+    "Mantener un contador de tiempo para el canal con mayor audiencia en cada intervalo.",
+    "Al final, ordenar y mostrar los resultados según el tiempo de liderazgo."
+  ],
+  "plantilla_codigo": "struct Canal {\n    int id;\n    int audiencia;\n};\n\nint main() {\n    // Leer número de casos\n    while (/* hay más casos */) {\n        // Leer D, C, N\n        // Leer audiencias iniciales\n        // Inicializar heap\n        for (int i = 0; i < N; ++i) {\n            // Leer actualización\n            // Actualizar heap\n        }\n        // Calcular y mostrar resultados\n    }\n    return 0;\n}",
+  "pistas": [
+    "Considera cómo mantener el canal con mayor audiencia de manera eficiente.",
+    "Piensa en cómo actualizar las audiencias sin recorrer todos los canales cada vez."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo utiliza un heap para mantener el canal con la mayor audiencia en tiempo real. Cada actualización se procesa en tiempo logarítmico respecto al número de canales, lo que permite manejar grandes volúmenes de datos eficientemente. La complejidad es O(N log C) por caso de prueba, siendo N el número de actualizaciones y C el número de canales.",
+  "errores_comunes": [
+    "No actualizar correctamente el heap al recibir una nueva audiencia.",
+    "No manejar correctamente el caso en que no hay actualizaciones.",
+    "Olvidar ordenar los resultados finales según las reglas especificadas."
+  ]
+}

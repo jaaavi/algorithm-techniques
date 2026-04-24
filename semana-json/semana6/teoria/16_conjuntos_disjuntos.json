@@ -1,0 +1,76 @@
+{
+  "semana": 6,
+  "tipo": "teoria",
+  "archivo": "16 Conjuntos disjuntos.pdf",
+  "titulo": "Conjuntos Disjuntos",
+  "resumen": "El tema aborda la representación y manejo de relaciones de equivalencia mediante conjuntos disjuntos. Se presentan diferentes técnicas de implementación como la búsqueda rápida, unión rápida, unión por tamaños y compresión de caminos, cada una con sus respectivas complejidades.",
+  "conceptos_clave": ["Relación de equivalencia", "Conjuntos disjuntos", "Unión rápida", "Compresión de caminos", "Unión por tamaños"],
+  "secciones": [
+    {
+      "id": "relacion-equivalencia",
+      "titulo": "Relación de equivalencia",
+      "contenido": "Una relación de equivalencia R es reflexiva, simétrica y transitiva. Se puede representar mediante particiones de conjuntos, donde cada conjunto representa una clase de equivalencia.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "tad-conjuntos-disjuntos",
+      "titulo": "TAD de conjuntos disjuntos",
+      "contenido": "El TAD de conjuntos disjuntos permite crear una partición unitaria, unir dos conjuntos, buscar un elemento, consultar si dos elementos pertenecen al mismo conjunto, consultar el cardinal de un conjunto y el número de conjuntos.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "busqueda-rapida",
+      "titulo": "Posible implementación: búsqueda rápida",
+      "contenido": "En la búsqueda rápida, cada elemento apunta a su representante. Las uniones se realizan actualizando el representante de un conjunto.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "union-rapida",
+      "titulo": "Unión rápida",
+      "contenido": "Cada conjunto se representa mediante un árbol. Las uniones se realizan uniendo las raíces de los árboles.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "union-por-tamanos",
+      "titulo": "Unión por tamaños",
+      "contenido": "Se mantiene el tamaño de los árboles y al unir, el árbol más pequeño se convierte en hijo del árbol más grande. Esto ayuda a mantener la profundidad de los árboles acotada.",
+      "codigo": null,
+      "complejidad": "O(log N)"
+    },
+    {
+      "id": "union-compresion-caminos",
+      "titulo": "Unión por tamaños y compresión de caminos",
+      "contenido": "Después de buscar la raíz de un elemento, se cambia su padre para que sea esa raíz, lo que optimiza futuras búsquedas.",
+      "codigo": null,
+      "complejidad": "O(N + M lg* N)"
+    },
+    {
+      "id": "implementacion-cpp",
+      "titulo": "Implementación en C++",
+      "contenido": "Se presenta una implementación en C++ del TAD de conjuntos disjuntos, incluyendo las funciones de unir, buscar, verificar si dos elementos están unidos, obtener el cardinal de un conjunto y el número de conjuntos.",
+      "codigo": "class ConjuntosDisjuntos {\nprotected:\nint ncjtos;\nmutable std::vector<int> p;\nstd::vector<int> tam;\npublic:\nConjuntosDisjuntos(int N) : ncjtos(N), p(N), tam(N,1) {\nfor (int i = 0; i < N; ++i)\np[i] = i;\n}\nvoid unir(int a, int b) {\nint i = buscar(a);\nint j = buscar(b);\nif (i == j) return;\nif (tam[i] >= tam[j]) {\ntam[i] += tam[j]; p[j] = i;\n} else {\ntam[j] += tam[i]; p[i] = j;\n}\n--ncjtos;\n}\nint buscar(int a) const {\nif (p.at(a) == a)\nreturn a;\nelse\nreturn p[a] = buscar(p[a]);\n}\nbool unidos(int a, int b) const {\nreturn buscar(a) == buscar(b);\n}\nint cardinal(int a) const {\nreturn tam[buscar(a)];\n}\nint num_cjtos() const {\nreturn ncjtos;\n}\n};",
+      "complejidad": null
+    }
+  ],
+  "complejidades": {
+    "búsqueda rápida": "N M",
+    "unión rápida": "N M",
+    "unión rápida por tamaños": "N + M log N",
+    "unión rápida con compresión de caminos": "N + M log N",
+    "unión rápida por tamaños y compresión de caminos": "N + M lg* N"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué propiedades tiene una relación de equivalencia?", "a": "Reflexiva, simétrica y transitiva."},
+    {"q": "¿Qué es la compresión de caminos?", "a": "Es una técnica que, después de buscar la raíz de un elemento, cambia su padre para que sea esa raíz."},
+    {"q": "¿Cuál es la complejidad de la unión por tamaños y compresión de caminos?", "a": "O(N + M lg* N)"},
+    {"q": "¿Qué operación se realiza en la unión rápida?", "a": "Se unen las raíces de los árboles que representan los conjuntos."},
+    {"q": "¿Cómo se representa cada conjunto en la unión rápida?", "a": "Mediante un árbol."}
+  ],
+  "errores_frecuentes": ["Confundir la unión rápida con la búsqueda rápida.", "No actualizar correctamente los padres en la compresión de caminos."],
+  "aplicaciones": ["Gestión de redes de computadoras", "Agrupamiento de datos en análisis de imágenes", "Sistemas de archivos para unir directorios"]
+}

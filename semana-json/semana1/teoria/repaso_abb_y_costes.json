@@ -1,0 +1,60 @@
+{
+  "semana": 1,
+  "tipo": "teoria",
+  "archivo": "Repaso_ABB_y_costes.pdf",
+  "titulo": "Repaso de ABB y Costes",
+  "resumen": "Este documento repasa las operaciones básicas en árboles binarios de búsqueda (ABB), incluyendo búsqueda, inserción y eliminación. También se analiza la complejidad del caso medio de estas operaciones.",
+  "conceptos_clave": ["Árboles binarios de búsqueda", "Operación de búsqueda", "Operación de inserción", "Operación de eliminación", "Análisis del caso medio"],
+  "secciones": [
+    {
+      "id": "arboles-binarios-busqueda",
+      "titulo": "Árboles binarios de búsqueda",
+      "contenido": "Los árboles binarios de búsqueda cumplen que, o bien el árbol es vacío, o bien el elemento en la raíz es mayor que los elementos del hijo izquierdo y menor que los elementos del hijo derecho, y recursivamente los dos hijos son a su vez árboles binarios de búsqueda.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "operacion-busqueda",
+      "titulo": "Operación de búsqueda",
+      "contenido": "Se presentan ejemplos de búsqueda de elementos en un árbol binario de búsqueda, específicamente buscando los valores 40 y 39.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "operacion-insercion",
+      "titulo": "Operación de inserción",
+      "contenido": "Se muestran ejemplos de inserción de elementos en un árbol binario de búsqueda, insertando los valores 39, 38, 37, 36, 35, 34, 33, 32, etc.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "operacion-eliminacion",
+      "titulo": "Operación de eliminación",
+      "contenido": "Se presentan ejemplos de eliminación de elementos en un árbol binario de búsqueda, eliminando los valores 20, 50 y 60.",
+      "codigo": null,
+      "complejidad": null
+    },
+    {
+      "id": "analisis-caso-medio",
+      "titulo": "Análisis del caso medio",
+      "contenido": "Si todas las posibles ordenaciones de la entrada son igualmente probables, la profundidad media sobre todos los nodos está en O(log N). Se menciona un ABB generado aleatoriamente con 500 hojas y una profundidad media de 9.98. También se discute que si hay borrados, no está claro que todos los ABBs sean igualmente probables, y el efecto exacto de esta estrategia aún se desconoce.",
+      "codigo": null,
+      "complejidad": "O(log N)"
+    }
+  ],
+  "complejidades": {
+    "búsqueda": "O(log N)",
+    "inserción": "O(log N)",
+    "eliminación": "O(log N)"
+  },
+  "formulas_importantes": [],
+  "flashcards_extra": [
+    {"q": "¿Qué propiedad define a un árbol binario de búsqueda?", "a": "El elemento en la raíz es mayor que los elementos del hijo izquierdo y menor que los del hijo derecho, y recursivamente los hijos son árboles binarios de búsqueda."},
+    {"q": "¿Cuál es la complejidad del caso medio para operaciones en un ABB?", "a": "O(log N)"},
+    {"q": "¿Qué sucede con la probabilidad de los ABBs si se incluyen operaciones de borrado?", "a": "No está claro que todos los ABBs sean igualmente probables."},
+    {"q": "¿Qué se busca en la operación de búsqueda en un ABB?", "a": "Se busca un elemento específico, como 40 o 39 en los ejemplos."},
+    {"q": "¿Qué se analiza en el caso medio de un ABB?", "a": "La profundidad media sobre todos los nodos."}
+  ],
+  "errores_frecuentes": ["Asumir que la complejidad es siempre O(log N) sin considerar el balance del árbol.", "No considerar el efecto de las eliminaciones en la estructura del ABB."],
+  "aplicaciones": ["Los árboles binarios de búsqueda se utilizan en bases de datos y sistemas de archivos para operaciones eficientes de búsqueda, inserción y eliminación."]
+}

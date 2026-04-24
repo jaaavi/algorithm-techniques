@@ -1,0 +1,38 @@
+{
+  "semana": 4,
+  "tipo": "problema",
+  "archivo": "prob-Detección de manchas negras.pdf",
+  "id": "deteccion_de_manchas_negras",
+  "titulo": "Detección de manchas negras",
+  "tema": "Grafos No Dirigidos",
+  "dificultad": 3,
+  "enunciado": "Dado un bitmap de píxeles blancos y negros, queremos saber el número de manchas negras que contiene y el tamaño (número de píxeles) de la mancha negra más grande. Dos píxeles negros pertenecen a la misma mancha si se puede pasar de uno a otro atravesando solamente píxeles negros y moviéndonos píxel a píxel solamente en horizontal o vertical. Por ejemplo, en el siguiente dibujo (donde los píxeles se han representado mediante cuadrados) aparecen 4 manchas y la mancha más grande (marcada con puntos blancos) tiene 10 píxeles.",
+  "entrada": "La entrada estará compuesta por diversos casos de prueba. Para cada caso, la primera línea contendrá el número F de filas y el número C de columnas del bitmap (números entre 1 y 1.000). A continuación aparecerán F líneas, cada una con C caracteres. El carácter - representa un píxel blanco y el carácter # representa un píxel negro.",
+  "salida": "Por cada caso de prueba se escribirá una línea con el número de manchas y el tamaño de la mancha más grande, separados por un espacio.",
+  "restricciones": "1 <= F, C <= 1000",
+  "ejemplo": {
+    "input": "8 8\n-#-#---#\n-###---#\n----####\n-#------\n-#-#----\n-###-##-\n###--##-\n--#-----\n4 10\n#-#-#-###-\n#-#-#-#-#-\n#-#-#-#-#-\n#-#-#-#-#-",
+    "output": "4 10\n4 9"
+  },
+  "tags": ["grafos", "búsqueda en profundidad", "componentes conexas", "manchas", "bitmap"],
+  "como_reconocerlo": "Problemas que involucran encontrar componentes conexas en una matriz de caracteres.",
+  "idea_clave": "Usar búsqueda en profundidad (DFS) o búsqueda en anchura (BFS) para identificar componentes conexas de píxeles negros.",
+  "estrategia": [
+    "Inicializar un contador de manchas y una variable para el tamaño máximo.",
+    "Recorrer cada píxel del bitmap.",
+    "Si se encuentra un píxel negro no visitado, iniciar una búsqueda en profundidad desde ese píxel.",
+    "Marcar todos los píxeles conectados como visitados y contar el tamaño de la mancha.",
+    "Actualizar el contador de manchas y el tamaño máximo si es necesario."
+  ],
+  "plantilla_codigo": "void detectarManchas(const vector<string>& bitmap, int F, int C) {\n    vector<vector<bool>> visitado(F, vector<bool>(C, false));\n    int numManchas = 0;\n    int tamanoMaximo = 0;\n    \n    for (int i = 0; i < F; ++i) {\n        for (int j = 0; j < C; ++j) {\n            if (bitmap[i][j] == '#' && !visitado[i][j]) {\n                int tamanoActual = 0;\n                // Realizar DFS o BFS desde (i, j)\n                // Actualizar numManchas y tamanoMaximo\n            }\n        }\n    }\n    // Imprimir resultados\n}",
+  "pistas": [
+    "Considera usar una estructura de datos para marcar los píxeles visitados.",
+    "Implementa una función recursiva para explorar píxeles conectados."
+  ],
+  "solucion_codigo": "",
+  "explicacion": "El algoritmo recorre cada píxel del bitmap y utiliza una búsqueda en profundidad para identificar y contar los píxeles conectados de cada mancha negra. La complejidad es O(F * C) ya que cada píxel se visita una vez.",
+  "errores_comunes": [
+    "No marcar correctamente los píxeles como visitados, lo que lleva a contar manchas múltiples veces.",
+    "No considerar todos los movimientos posibles (horizontal y vertical) al explorar una mancha."
+  ]
+}

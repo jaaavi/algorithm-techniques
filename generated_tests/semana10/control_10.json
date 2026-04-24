@@ -1,0 +1,128 @@
+[
+  {
+    "id": "semana10_control_q001",
+    "semana": 10,
+    "tipo": "control",
+    "tema": "Programación Dinámica",
+    "pregunta": "El problema del cambio de monedas de una cantidad C con un número ilimitado de monedas de n tipos, resuelto por programación dinámica, puede tener un coste en espacio adicional en Θ(C) incluso cuando queremos saber cuántas monedas de cada tipo utilizar.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. En el problema del cambio de monedas, al contrario que en otros problemas, toda la información necesaria para reconstruir la solución se encuentra en la última fila debido a que el número de monedas de cada tipo es ilimitado. Por ello, se puede reconstruir la solución incluso cuando optimizamos el espacio usando del orden de Θ(C) memoria adicional.",
+    "fuente": "Cuestionario de control (semana 10).png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_control_q002",
+    "semana": 10,
+    "tipo": "control",
+    "tema": "Programación Dinámica",
+    "pregunta": "Supongamos una función recursiva que está definida de la siguiente manera: f(1) = e1 f(i) = max(ei, f(i − 1) + ei) para i > 1 siendo e1, ..., en expresiones numéricas y que queremos implementar un algoritmo de programación dinámica ascendente que calcule max1≤i≤n f(i). ¿Qué cantidad de memoria adicional óptima necesita el algoritmo?",
+    "opciones": {
+      "a": "Θ(logn)",
+      "b": "Θ(n)",
+      "c": "Θ(n²)",
+      "d": "Θ(1)"
+    },
+    "correcta": "b",
+    "explicacion": "Basta con utilizar una variable para guardar el valor de f(i) que vamos calculando (desde 1 hasta n por ser ascendente), y otra para guardar el máximo de los valores de f calculados hasta el momento. Luego la respuesta correcta es Θ(1).",
+    "fuente": "Cuestionario de control (semana 10).png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_control_q003",
+    "semana": 10,
+    "tipo": "control",
+    "tema": "Programación Dinámica",
+    "pregunta": "Al calcular el número combinatorio (n k) utilizando recursión sin memoria, el número total de llamadas recursivas realizadas está en Θ(n²).",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. El número de veces que se repiten los términos (i j) que hacen falta para calcular (n k) está representado por un número combinatorio. Por ejemplo, el término (i j) se calcula (n−i i) veces. Se puede demostrar que (n i) ∈ Θ(2^n).",
+    "fuente": "Cuestionario de control (semana 10).png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_control_q004",
+    "semana": 10,
+    "tipo": "control",
+    "tema": "Programación Dinámica",
+    "pregunta": "La versión que optimiza la cantidad de memoria utilizada del algoritmo de programación dinámica ascendente que calcula un número combinatorio acaba de rellenar el vector C que corresponde a los números combinatorios (8 i) (8 i) queda de la siguiente forma: 0 1 2 8 56 70 28 1 Indica qué valores de este vector suma el algoritmo para calcular (9 2)",
+    "opciones": {
+      "a": "C[0] + C[2] = 1 + 28",
+      "b": "C[1] + C[2] = 8 + 28",
+      "c": "Con este vector aún no se puede calcular",
+      "d": "C[1] + C[1] = 8 + 8"
+    },
+    "correcta": "b",
+    "explicacion": "Para calcular (9 2) son necesarios los valores (8 1) y (8 2), situados en las posiciones 1 y 2 respectivamente por lo que la respuesta es C[1] + C[2] = 8 + 28.",
+    "fuente": "Cuestionario de control (semana 10).png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_control_q005",
+    "semana": 10,
+    "tipo": "control",
+    "tema": "Programación Dinámica",
+    "pregunta": "En el problema del cambio de monedas con un sistema monetario de valores {1, 2, 3}, ¿de cuántas formas posibles se puede pagar la cantidad 10 con el menor número de monedas?",
+    "opciones": {
+      "a": "0",
+      "b": "3",
+      "c": "2",
+      "d": "4"
+    },
+    "correcta": "c",
+    "explicacion": "El mínimo número de monedas para pagar dicha cantidad es 4. A medida que construimos la tabla de programación dinámica ascendente, aquí mostrada podemos rellenar una matriz que en cada posición (i, j) guarda el número de formas de obtener la cantidad j con el menor número de monedas usando los tipos 1 a i. La columna 0 la rellenamos con unos y el resto de la fila 0 con ceros. Para el resto de casos si monedas[i−1][j] coincide con monedas[i−1][j−M[i−1]] + 1, entonces el número de formas para pagar j (usando el menor número de monedas) con las monedas de tipos 1 a i es el número de formas de pagar j sin usar la moneda i más el número de formas para pagar j−M[i−1] usando los tipos 1 a i de nuevo. En este caso obtenemos la siguiente tabla: Y por tanto la solución es: 2",
+    "fuente": "Cuestionario de control (semana 10).png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_control_q006",
+    "semana": 10,
+    "tipo": "control",
+    "tema": "Programación Dinámica",
+    "pregunta": "Se suele utilizar programación dinámica en lugar de recursión sin memoria cuando hay una gran cantidad de subproblemas repetidos.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. En algunos algoritmos recursivos se generan muchas llamadas repetidas, lo que redunda en un coste elevado. La programación dinámica utiliza una tabla para almacenar los valores de los subproblemas ya calculados, de forma que en caso de requerirse varias veces no sea necesario volver a calcularlos sino solamente recuperarlos de la tabla.",
+    "fuente": "Cuestionario de control (semana 10).png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_control_q007",
+    "semana": 10,
+    "tipo": "control",
+    "tema": "Programación Dinámica",
+    "pregunta": "Al calcular el número combinatorio (n k) mediante programación dinámica descendente, el número de veces que se repite cada subproblema está en Θ(1).",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. Cada subproblema (i j) se calcula una sola vez a partir de los valores de sus subproblemas. Una vez calculado su valor se guardará y se utilizará la suma para calcular (j+1 i) y (j+1 i+1). Por tanto el número de veces que se repite cada subproblema está en Θ(1).",
+    "fuente": "Cuestionario de control (semana 10).png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana10_control_q008",
+    "semana": 10,
+    "tipo": "control",
+    "tema": "Programación Dinámica",
+    "pregunta": "Al calcular el número combinatorio (n k) mediante programación dinámica ascendente, el número de subproblemas distintos que se resuelven es (n + 1) * (r + 1).",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. Se calculan todos los números combinatorios (i j) con 0 ≤ i ≤ n y 0 ≤ j ≤ r, por tanto (n + 1) * (r + 1) subproblemas distintos.",
+    "fuente": "Cuestionario de control (semana 10).png",
+    "revision_manual": false
+  }
+]

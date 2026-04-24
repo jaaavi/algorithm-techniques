@@ -1,0 +1,158 @@
+[
+  {
+    "id": "semana8_control_q001",
+    "semana": 8,
+    "tipo": "control",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "El algoritmo voraz que resuelve el problema de la mochila real también puede utilizarse para resolver el caso en que los objetos no pueden fraccionarse.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. El algoritmo voraz que resuelve el problema real fracciona el objeto de mayor valor por unidad de peso de los que aún quedan por considerar y que cabe completamente en la mochila. En la versión entera los objetos no pueden fraccionarse. Aún así, la estrategia que escoge los objetos de mayor a menor valor por unidad de peso sin fraccionar objetos no es óptima para la versión entera del problema de la mochila. Supongamos peso límite 3 y objetos con valores {9,10} y respectivos pesos {1,3}. Aplicando la estrategia, la solución tomará solamente el primer objeto con valor 9 mientras que la solución que escoge solamente el segundo objeto tiene valor 10.",
+    "fuente": "Cuestionario de control (semana 8)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_control_q002",
+    "semana": 8,
+    "tipo": "control",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "En el problema de la mochila real, si hay un subconjunto de objetos cuya suma de pesos es igual al peso límite, con seguridad dicha solución es óptima.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Supongamos peso límite 4 y dos objetos con valores {4,10} y respectivos pesos {4,2}. El subconjunto formado únicamente por el primer objeto alcanza exactamente el peso límite. Sin embargo no es una solución óptima, ya que su valor es 4 mientras que la solución formada por el segundo objeto completo y la mitad del primero alcanza el valor 12. Las soluciones óptimas del problema de la mochila real siempre llenan la mochila pero no todas las soluciones que la llenan son óptimas.",
+    "fuente": "Cuestionario de control (semana 8)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_control_q003",
+    "semana": 8,
+    "tipo": "control",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "Supongamos una versión del problema de la mochila real en que todos los objetos tienen el mismo valor, entonces la estrategia que elige los objetos de menor a mayor peso es óptima para ese problema.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. Si todos los objetos tienen el mismo valor, su ordenación de menor a mayor peso coincide con su ordenación de mayor a menor valor por unidad de peso (salvo por las posibles permutaciones entre objetos del mismo peso), por lo que en tal caso la estrategia coincide con la óptima.",
+    "fuente": "Cuestionario de control (semana 8)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_control_q004",
+    "semana": 8,
+    "tipo": "control",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "Indica la fracción (no nula) del último objeto elegido por el algoritmo voraz que resuelve el problema de la mochila real en el caso en que el peso límite es 200 y los objetos tienen los siguientes pesos y valores: \n\n| Objetos | Valores | Pesos |\n|---------|---------|-------|\n| 1       | 10      | 60    |\n| 2       | 20      | 100   |\n| 3       | 30      | 120   |",
+    "opciones": {
+      "a": "1",
+      "b": "1/3",
+      "c": "1/5",
+      "d": "4/5"
+    },
+    "correcta": "d",
+    "explicacion": "Aplicando la estrategia voraz, se consideran por orden los objetos 3, 2 y por último el 1. El objeto 3 cabe completo y del objeto 2 solamente cabe un 80%, es decir una fracción de 4/5.",
+    "fuente": "Cuestionario de control (semana 8)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_control_q005",
+    "semana": 8,
+    "tipo": "control",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "En la facultad de Informática tenemos una sala para tutorías que hay que reservar. Cada persona que quiere usarla pone la hora a la que quiere empezar en la sala y a la hora a la que saldrá. Queremos maximizar el número de usos de la sala en el día y para ello nos planteamos la siguiente estrategia voraz: ordenamos de menor a mayor todas las peticiones por su hora de inicio y después vamos asignando por orden comprobando que la sala está vacía. \n\n¿Es una estrategia voraz correcta?",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "b",
+    "explicacion": "Falso. Por ejemplo considera estas peticiones: 9:00 — 20:00; 9:15 — 9:30 y 10:00 — 11:00. Con la estrategia propuesta únicamente cogeríamos la primera petición y, con ello, sólo tendríamos un uso de la sala. La estrategia óptima elegiría las otras dos peticiones.",
+    "fuente": "Cuestionario de control (semana 8)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_control_q006",
+    "semana": 8,
+    "tipo": "control",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "Suponiendo que se dispone de una cantidad inagotable de monedas de euro de todos los valores, ¿cuántas monedas son necesarias para devolver 1.74 euros de forma exacta?",
+    "opciones": {
+      "a": "5",
+      "b": ""
+    },
+    "correcta": "a",
+    "explicacion": "La solución es 5 monedas (1 de 1 euro, 1 de 50 céntimos, 1 de 20 céntimos y 2 de 2 céntimos).",
+    "fuente": "Cuestionario de control (semana 8)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_control_q007",
+    "semana": 8,
+    "tipo": "control",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "El peso límite de la mochila no influye en el coste asintótico del algoritmo voraz que lo resuelve cuando los objetos pueden fraccionarse.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. El coste del algoritmo voraz que resuelve el problema de la mochila está dominado por el coste de la fase de ordenar los objetos de mayor a menor por valor por unidad de peso, que está en O(n log n) siendo n el número de objetos. La segunda fase, de selección de los objetos, los recorre todos en el caso peor y tiene coste en O(n).",
+    "fuente": "Cuestionario de control (semana 8)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_control_q008",
+    "semana": 8,
+    "tipo": "control",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "Tenemos una pared en la que queremos colocar el mayor número de rollos con papel pintado sin que se solapen. Los tramos de papel pintado los colocaremos en vertical. \n\nConsiderando que la longitud de cada rollo de papel es la misma (y la necesaria para cubrir completamente de arriba a abajo la altura de la pared), pero su anchura no. ¿Cuál de las siguientes estrategias voraces es correcta para resolver el problema anterior?",
+    "opciones": {
+      "a": "No existe una estrategia voraz correcta para este problema",
+      "b": "Ordenamos los rollos por orden creciente de anchura y cogemos el primero libre que quepa",
+      "c": "Elegimos cada vez un rollo cualquiera de los que tenemos disponibles",
+      "d": "Ninguna de las anteriores."
+    },
+    "correcta": "b",
+    "explicacion": "Cierto. Intuitivamente estamos cogiendo aquellos rollos que más hueco libre nos dejan para después. Se puede demostrar mediante el método de reducción de diferencias que dicha estrategia es óptima para resolver el problema.",
+    "fuente": "Cuestionario de control (semana 8)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_control_q009",
+    "semana": 8,
+    "tipo": "control",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "El algoritmo voraz que resuelve el problema del cambio de monedas (con monedas ilimitadas de cada tipo) a base de elegir la moneda no elegida de mayor valor que no se pase de la cantidad a pagar no siempre produce soluciones óptimas.",
+    "opciones": {
+      "a": "Verdadero",
+      "b": "Falso"
+    },
+    "correcta": "a",
+    "explicacion": "Verdadero. En algunos sistemas monetarios la estrategia de elegir la moneda no elegida de mayor valor que no se pase de la cantidad a pagar es óptima, por ejemplo en aquellos en los que los valores de las monedas forman una secuencia a_1, ..., a_n, en la que cada uno es múltiplo del anterior. Sin embargo, hay sistemas monetarios para los que la estrategia no es óptima. Por ejemplo, si las monedas tienen valores {25,10,1} y deseamos pagar 30, la solución obtenida con la estrategia consistiría en elegir una moneda de 25 y 5 de 1, cuando la mejor solución consiste en elegir 3 monedas de 10.",
+    "fuente": "Cuestionario de control (semana 8)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  },
+  {
+    "id": "semana8_control_q010",
+    "semana": 8,
+    "tipo": "control",
+    "tema": "Algoritmos Voraces I",
+    "pregunta": "Indica el valor de la solución óptima que devuelve el algoritmo voraz que resuelve el problema de la mochila real en el caso en que el peso límite es 300 y los objetos tienen los siguientes pesos y valores: \n\n| Objetos | Valores | Pesos |\n|---------|---------|-------|\n| 1       | 15      | 90    |\n| 2       | 30      | 150   |\n| 3       | 45      | 180   |",
+    "opciones": {
+      "a": "75",
+      "b": "60",
+      "c": "45",
+      "d": "69"
+    },
+    "correcta": "d",
+    "explicacion": "Aplicando la estrategia voraz, se consideran por orden los objetos 3, 2 y por último el 1. El objeto 3 cabe completo y del objeto 2 solamente cabe un 80% por lo que el valor es 45 + 30 * 0.8 = 69.",
+    "fuente": "Cuestionario de control (semana 8)_ Revisión del intento - CVUCM-Mo_ - [cvex1.ucm.es].png",
+    "revision_manual": false
+  }
+]
